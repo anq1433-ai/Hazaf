@@ -1829,6 +1829,12 @@ function hzLetter(cx,cy,k,a=1,b=5.2){const m=HZL[k],col=HZLC[k],g=b*0.1,sz=5*b,x
 function hzWord(cx,cy,a=1,b=1.7){const W=29*b,x0=cx-W/2,y0=cy-2.5*b,bob=0;
  HZL.forEach((m,k)=>{const col=HZLC[k],lx=x0+k*6*b;m.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')rect(lx+c*b,y0+r*b,b*0.86,b*0.86,hzShade(col,((r+c)%3-1)*0.08),a,b*0.25)}))});
  rect(x0-2*b,y0+6.4*b,W+4*b,b*0.8,'#F2D3CC',0.9*a,b*0.4)}
+function hzRing(cx,cy,a=1,t=0,b=1.75,R=12.5){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*2)*0.12);
+ ctx.globalAlpha=0.9*a;ctx.fillStyle='#FFF6F4';ctx.beginPath();ctx.arc(0,0,R+5*b,0,7);ctx.fill();ctx.globalAlpha=1;
+ const st=Math.PI*2/6;HZL.forEach((m,k)=>{const ang=-Math.PI/2+(k-2)*st;ctx.save();ctx.rotate(ang+Math.PI/2);ctx.translate(-2.5*b,-R-2.5*b);
+  m.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')rect(c*b,r*b,b*0.86,b*0.86,hzShade(HZLC[k],((r+c)%3-1)*0.08),a,b*0.25)}));ctx.restore()});
+ [Math.PI/2-st*0.5,Math.PI/2,Math.PI/2+st*0.5].forEach((q,i)=>{ctx.save();ctx.rotate(q);rect(R-b*0.6,-b*0.6,b*1.2,b*1.2,['#F5C04A','#C83A62','#2E86DE'][i],a,b*0.3);ctx.restore()});
+ rect(-2.2*b,-2.2*b,4.4*b,4.4*b,'#C83A62',a,b);rect(-0.9*b,-0.9*b,1.8*b,1.8*b,'#FFFFFF',a,0.5*b);ctx.restore()}
 /* animated start logo */
 function heroAnim(draw){const img=document.getElementById('startHero');if(!img)return;const cv=document.createElement('canvas');cv.className=img.className;cv.id='startHeroC';cv.width=600;cv.height=240;cv.setAttribute('role','img');cv.setAttribute('aria-label',img.alt);img.replaceWith(cv);const c2=cv.getContext('2d');const t0=performance.now();
  const fr=now=>{if(cv.isConnected&&cv.offsetParent!==null){const keep=ctx;ctx=c2;ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,300,120);try{draw((now-t0)/1000)}catch(e){}ctx.setTransform(1,0,0,1,0,0);ctx=keep;giraffe.wob=giraffe.jx=giraffe.jy=0}requestAnimationFrame(fr)};requestAnimationFrame(fr)}
@@ -1839,7 +1845,7 @@ heroAnim(t=>{const G=108,S=0.17,gx=34,cx=gx+46,sp=95,cy=G-74,JT=0.36;
  const n0=Math.floor((t*sp-170)/78)-2;let y=0,air=false;
  for(let i=n0;i<n0+6;i++){const tc=(250+i*78-cx)/sp,d=t-tc;if(Math.abs(d)<JT){air=true;y=Math.sin((d+JT)/(2*JT)*Math.PI)*30}}
  for(let i=n0;i<n0+6;i++){const x=250+i*78-t*sp,tc=(250+i*78-cx)/sp,d=t-tc,col=CUPC[((i%5)+5)%5];
-  if(d<0){if(x<250)hzWord(x,cy,Math.min(1,(250-x)/24))}
+  if(d<0){if(x<250)hzRing(x,cy,Math.min(1,(250-x)/24),t)}
   else if(d<0.6){const k=d/0.6;ctx.globalAlpha=1-k;ctx.fillStyle='#C83A62';ctx.beginPath();ctx.roundRect(cx-2,cy-26-k*16,26,13,6);ctx.fill();ctx.fillStyle='#fff';ctx.font="11px 'Lalezar',sans-serif";ctx.textAlign='center';ctx.fillText('+10',cx+11,cy-16-k*16);
    [[-10,-6],[12,-10],[2,8],[-14,6]].forEach(([dx,dy],j)=>rect(cx+dx*(1+k*1.6)-2,cy+dy*(1+k*1.6)-2,4,4,['#F5C04A','#E2533A','#C83A62','#E2A13A'][j],1-k,1));ctx.globalAlpha=1}}
  giraffe(gx,G-y,S,t*11,air)});
