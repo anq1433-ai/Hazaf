@@ -314,7 +314,7 @@ function share(text,url){return 'https://wa.me/?text='+encodeURIComponent(text+'
 return{init,startRun,prog,collect,addXp,skin,earn,chal,chalHTML,albumHTML,streak,toast,share,code,hadCodeToday,isOpen:()=>!$('hzxPanel').hidden,esc}})();
 </script>
 
-<div class="hzx-ov" id="over" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="hzx-card" dir="rtl" id="overBody"></div></div>
+<div class="hzx-ov" id="over" hidden role="dialog" aria-modal="true" aria-label="نهاية الجولة"><div class="hzx-card" dir="rtl" id="overBody"></div></div>
 <script>
 {
 const cv=document.getElementById('c'),stage=document.getElementById('stage');let ctx=cv.getContext('2d');
@@ -501,9 +501,9 @@ function meow(){
 const GAME_URL='https://anq1433-ai.github.io/Hazaf/';
 function showOver(sc,nb){HZX.prog('score',sc,'max');HZX.addXp(sc);
  const top=Math.max(best,sc,1),pc=Math.max(12,Math.min(100,sc/top*100));
- document.getElementById('overBody').innerHTML=`<h2 id="ovT">${nb?'رقم قياسي جديد! 🏆':'خلصت الجولة!'}</h2><div class="sc"><span class="tm">⭐ ${sc} نقطة</span></div>
- <ol class="rank1"><li class="me"><span class="n">☕</span><span class="nm">أنت · ${st.got} كوب</span><span class="lane" dir="ltr"><i class="trk"></i><i class="fin"></i><img alt="" src="${miniGir1()}" style="left:calc(${pc}% - 30px)"></span></li>
- <li><span class="n bst">🏆</span><span class="nm">الأفضل · ${top}</span><span class="lane" dir="ltr"><i class="trk"></i><i class="fin"></i></span></li></ol>
+ document.getElementById('overBody').innerHTML=`${nb?'<h2 id="ovT">رقم قياسي جديد! 🏆</h2>':''}<div class="sc"><span class="tm">⭐ ${sc}</span></div>
+ <ol class="rank1"><li class="me"><span class="n">☕</span><span class="nm">${HZX.esc(pname1())} · ${st.got} ☕</span><span class="lane" dir="ltr"><i class="trk"></i><i class="fin"></i><img alt="" src="${miniGir1()}" style="left:calc(${pc}% - 30px)"></span></li>
+ <li><span class="n bst">🏆</span><span class="nm">${top}</span><span class="lane" dir="ltr"><i class="trk"></i><i class="fin"></i></span></li></ol>
  <button class="go fr em" type="button" id="inv" aria-expanded="false" aria-label="دعوة صديق">📨</button>
  <div class="invs" id="invS" hidden><button class="btn shr" type="button" id="invShare" aria-label="مشاركة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn shr alt" type="button" id="invQR" aria-label="امسح الباركود"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4z"/><path d="M13 13h3v3h-3zM18 13h3v3h-3zM16 16h2v2h-2zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg></button><div class="qrbox" id="invQRbox" hidden><canvas id="invQRc" width="220" height="220"></canvas><b>امسح وابدأ اللعب</b></div></div>
  <div class="btnrow" style="margin-top:10px"><button class="go dark" type="button" id="again" aria-label="العب مرة ثانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button class="go alt" type="button" id="home" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div>`;
@@ -1867,6 +1867,7 @@ module.exports = QRRSBlock;
 var r=req('.');var Q=r('./index'),L=r('./QRErrorCorrectLevel');return function(t,ec){var q=new Q(t||-1,L[ec||'M']);return q}})();
 function paintQR(cv,url){const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),pad=3,k=Math.floor(220/(n+pad*2)),off=Math.floor((220-k*n)/2),c=cv.getContext('2d');
  c.fillStyle='#fff';c.fillRect(0,0,220,220);c.fillStyle='#7A1F2B';for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))c.fillRect(off+col*k,off+r*k,k,k)}
+function pname1(){let n='';try{n=localStorage.getItem('hazaf-name')||''}catch(e){}return n||'أنت'}
 let _mg1=null;function miniGir1(){if(_mg1)return _mg1;const c=document.createElement('canvas');c.width=72;c.height=72;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);try{giraffe(-2,35,0.072,0.8,false)}catch(e){}ctx=keep;return _mg1=c.toDataURL()}
 resize();requestAnimationFrame(step);
 }
