@@ -1838,7 +1838,7 @@ function cupsHero(){const c=document.createElement('canvas');c.width=600;c.heigh
 /* animated start logo */
 const HZMC=['#D3293A','#2E86DE','#C83A62','#14A39A','#F0703A','#962027'];
 function hzMark(cx,cy,w,a,col){const h=w*0.62,x=cx-w/2,y=cy-h/2;ctx.save();ctx.globalAlpha=a;
- ctx.fillStyle='#FFFFFF';ctx.beginPath();ctx.roundRect(x,y,w,h,h*0.28);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=Math.max(1,w*0.045);ctx.stroke();
+ 
  const fs=w*0.2;ctx.fillStyle=col;ctx.font='800 '+fs+'px Tajawal,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
  const L='HAZAF',sp=w*0.165,x0=cx-sp*2;for(let i=0;i<5;i++)ctx.fillText(L[i],x0+i*sp,y+h*0.47);
  const dw=w*0.6,dx=cx-dw/2,n=6,g=dw*0.04,seg=(dw-g*(n-1))/n;for(let i=0;i<n;i++){ctx.fillStyle=HZMC[(i+HZMC.indexOf(col)+1)%HZMC.length];ctx.beginPath();ctx.roundRect(dx+i*(seg+g),y+h*0.56,seg,h*0.07,h*0.035);ctx.fill()}
