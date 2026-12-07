@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache"><title>منيو هزف</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="منيو هزف"><meta name="theme-color" content="#F6E4DE"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="menu.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&display=swap">
 <style>html,body{margin:0;height:100%;background:#F6E4DE;font-family:'El Messiri',sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
-#stage{position:fixed;left:0;right:0;top:0;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;perspective:2600px}
+#stage{position:fixed;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;perspective:2600px}
 #book{position:relative}
 .pg{position:absolute;inset:0;visibility:hidden;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .pg.cur{visibility:visible;z-index:2}
@@ -11,6 +11,7 @@
 .inner{position:absolute;left:0;top:0;width:1024px;height:1366px;transform-origin:0 0}
 .inner iframe{width:1024px;height:1366px;border:0;display:block;background:#fff}
 .shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(60,20,10,.0) 0%,rgba(60,20,10,.18) 55%,rgba(60,20,10,.45) 100%)}
+#fsb{position:fixed;top:10px;left:10px;z-index:50;width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.88);color:#A83226;box-shadow:0 2px 8px rgba(110,40,30,.15);display:flex;align-items:center;justify-content:center;transition:opacity .3s}body.fs #fsb{opacity:0;pointer-events:none}
 #bar{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom);height:58px;display:flex;align-items:center;justify-content:center;gap:10px}
 .dot{font-family:inherit;font-size:17px;font-weight:600;border:0;border-radius:20px;padding:7px 16px;background:#fff;color:#A83226;box-shadow:0 2px 6px rgba(110,40,30,.12);transition:background .25s,color .25s}
 .dot.on{background:#A83226;color:#fff}
@@ -3376,10 +3377,10 @@ addEventListener(&#x27;touchmove&#x27;,e=&gt;{e.preventDefault()},{passive:false
 &lt;/html&gt;
 "></iframe></div><div class="shade"></div></div><div class="face back"><div class="bshade"></div></div></div>
 </div></div>
-<div id="bar"><button class="arw" id="next" aria-label="التالية">›</button><button class="dot" data-i="0" aria-label="الحلا">الحلا</button><button class="dot" data-i="1" aria-label="المشروبات">المشروبات</button><button class="dot" data-i="2" aria-label="صباح هزف">صباح هزف</button><button class="arw" id="prev" aria-label="السابقة">‹</button></div>
+<button id="fsb" aria-label="ملء الشاشة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <script>
 const book=document.getElementById('book'),pgs=[...document.querySelectorAll('.pg')],dots=[...document.querySelectorAll('.dot')],n=pgs.length;let cur=0,busy=false;
-function fit(){const st=document.getElementById('stage');const s=Math.min((st.clientWidth-8)/1024,(st.clientHeight-8)/1366);book.style.width=1024*s+'px';book.style.height=1366*s+'px';pgs.forEach(p=>p.querySelector('.inner').style.transform='scale('+s+')')}
+function fit(){const st=document.getElementById('stage');const s=Math.min(st.clientWidth/1024,st.clientHeight/1366);book.style.width=1024*s+'px';book.style.height=1366*s+'px';pgs.forEach(p=>p.querySelector('.inner').style.transform='scale('+s+')')}
 addEventListener('resize',fit);fit();
 function mark(){pgs.forEach((p,i)=>p.classList.toggle('cur',i===cur));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))}mark();
 const D=900,E='cubic-bezier(.4,.05,.2,1)';
@@ -3392,12 +3393,14 @@ function go(to,side){if(busy||to===cur)return;busy=true;const a=pgs[cur],b=pgs[t
  b.animate([{filter:'brightness(.8)'},{filter:'brightness(1)'}],{duration:D,easing:E});
  setTimeout(()=>{a.style.visibility='';a.style.zIndex='';a.style.transformOrigin='';b.style.visibility='';b.style.zIndex='';cur=to;mark();busy=false},D);}
 const next=()=>go((cur+1)%n,1),prev=()=>go((cur-1+n)%n,-1);
-document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
-dots.forEach((d,i)=>d.onclick=()=>go(i,i>cur?1:-1));
 addEventListener('message',e=>{if(e.data&&e.data.hz==='flip')(e.data.dir>0?next:prev)()});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
 let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)(dx>0?next:prev)()},{passive:true});
 
 try{localStorage.removeItem('hzKiosk')}catch(e){}
+const FB=document.getElementById('fsb');const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+FB.onclick=()=>{const d=document.documentElement;try{const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){const r=f.call(d);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+const upd=()=>{document.body.classList.toggle('fs',isFS());setTimeout(fit,120)};document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);
+if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)FB.style.display='none';
 document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
 </script></body></html>
