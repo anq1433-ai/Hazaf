@@ -841,9 +841,12 @@ const LEGPIC=(()=>{
  const badgeShield=()=>{ctx.save();ctx.translate(63-24*1.05,56-25*1.05);ctx.scale(1.05,1.05);const p=new Path2D('M24 4l17 6v12c0 11-8 18-17 22C15 40 7 33 7 22V10z');const g=ctx.createLinearGradient(0,4,0,44);g.addColorStop(0,'#FFF1F3');g.addColorStop(1,'#F6C3CC');ctx.fillStyle=g;ctx.fill(p);ctx.strokeStyle='#C83A62';ctx.lineWidth=3;ctx.stroke(p);ctx.strokeStyle='#C83A6255';ctx.lineWidth=1.3;ctx.stroke(new Path2D('M24 8l13 4.6v9.4c0 8.6-6.2 14-13 17.2C17.2 36 11 30.6 11 22v-9.4z'));ctx.restore();realCup(56,47,14,18,'#C83A62')};
  const P={
   boost:()=>{badge(badgeCups);chev();scene(()=>{gg(108,G,1.6,'#3F718C',0.35);boostLines(178,G);gg(178,G,0.9,'#C83A62')})},
-  bean:()=>{badge(badgeBean);chev();scene(()=>{gg(106,G,0.3,'#C83A62');ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(140,32);ctx.quadraticCurveTo(196,0,222,70);ctx.stroke();ctx.restore();bean(186,18,0.6,0.9);
-   ctx.save();ctx.translate(166,G-3);ctx.rotate(Math.PI/2);giraffe(-230*S2,0,S2,0.2,false,'#3F718C','#7E3B3A');ctx.restore();
-   [[0,'#DA4131'],[2.1,'#C83A62'],[4.2,'#E2A13A']].forEach(([a,c])=>rect(216+Math.cos(a)*10-2.5,G-16+Math.sin(a)*4-2.5,5,5,c,1,1.5))})},
+  bean:()=>{badge(badgeBean);chev();scene(()=>{gg(104,G,0.3,'#C83A62');
+   ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.2;ctx.setLineDash([4,4]);ctx.globalAlpha=0.85;ctx.beginPath();ctx.moveTo(136,34);ctx.quadraticCurveTo(168,0,198,40);ctx.stroke();ctx.restore();
+   const px=158+200*S2;ctx.save();ctx.translate(px,G);ctx.rotate(0.5);ctx.translate(-px,-G);gg(158,G,0.2,'#3F718C');ctx.restore();
+   const hx=216,hy=62;ctx.save();ctx.fillStyle='#E2A13A';ctx.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8,r=k%2?4:10;ctx.lineTo(hx-9+Math.cos(a)*r,hy-12+Math.sin(a)*r)}ctx.closePath();ctx.globalAlpha=0.9;ctx.fill();ctx.restore();
+   bean(203,46,0.6,1.1);
+   [[0,'#DA4131'],[2.1,'#C83A62'],[4.2,'#E2A13A']].forEach(([a,c])=>rect(hx+4+Math.cos(a)*10-2.5,hy-16+Math.sin(a)*3.5-2.5,5,5,c,1,1.5))})},
   shield:()=>{badge(badgeShield);chev();scene(()=>{gg(152,G,0.6,'#C83A62');gameShield(152,G)})}
  };
  if(typeof drawItem==='function'){
