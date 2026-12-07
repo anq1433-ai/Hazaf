@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache"><title>منيو هزف</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache"><title>منيو هزف</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="منيو هزف"><meta name="theme-color" content="#F6E4DE"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="menu.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&display=swap">
 <style>html,body{margin:0;height:100%;background:#F6E4DE;font-family:'El Messiri',sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 #stage{position:fixed;left:0;right:0;top:0;bottom:64px;display:flex;align-items:center;justify-content:center;perspective:2600px}
@@ -13,7 +13,7 @@
 .shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(60,20,10,.0) 0%,rgba(60,20,10,.18) 55%,rgba(60,20,10,.45) 100%)}
 #kbtn{position:fixed;top:12px;left:12px;z-index:50;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.9);color:#A83226;box-shadow:0 2px 8px rgba(110,40,30,.15);display:flex;align-items:center;justify-content:center}
 #kzone{position:fixed;top:0;left:0;width:90px;height:90px;z-index:60;display:none}
-body.kiosk #kbtn{display:none}body.kiosk #kzone{display:block}body.kiosk #stage{bottom:64px}
+body.kiosk #kbtn,body.app #kbtn{display:none}body.app #kzone{display:block}body.kiosk #kzone{display:block}body.kiosk #stage{bottom:64px}
 #ktoast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#3A160E;color:#fff;border-radius:14px;padding:8px 16px;font-size:15px;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}#ktoast.on{opacity:.92}
 #bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
 .dot{font-family:inherit;font-size:17px;font-weight:600;border:0;border-radius:20px;padding:7px 16px;background:#fff;color:#A83226;box-shadow:0 2px 6px rgba(110,40,30,.12);transition:background .25s,color .25s}
@@ -214,7 +214,7 @@ if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLo
 addEventListener(&#x27;touchstart&#x27;,e=&gt;{const z=document.getElementById(&#x27;hzZ&#x27;);ok=!(z&amp;&amp;z.classList.contains(&#x27;on&#x27;))&amp;&amp;e.touches.length===1;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
 addEventListener(&#x27;touchend&#x27;,e=&gt;{if(!ok)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)&gt;50&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4&amp;&amp;Date.now()-t0&lt;900){parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&gt;0?1:-1},&#x27;*&#x27;)}},{passive:true});
 let mx=null;addEventListener(&#x27;mousedown&#x27;,e=&gt;{mx=[e.clientX,e.clientY]});addEventListener(&#x27;mouseup&#x27;,e=&gt;{if(!mx)return;const dx=e.clientX-mx[0],dy=e.clientY-mx[1];mx=null;if(Math.abs(dx)&gt;80&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4)parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&gt;0?1:-1},&#x27;*&#x27;)});
-addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
+addEventListener(&#x27;touchmove&#x27;,e=&gt;{e.preventDefault()},{passive:false});addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div><div class="shade"></div></div><div class="face back"><div class="bshade"></div></div></div>
 <div class="pg" data-i="1"><div class="face front"><div class="inner"><iframe title="المشروبات" srcdoc="&lt;!DOCTYPE html&gt;
@@ -1847,7 +1847,7 @@ if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLo
 addEventListener(&#x27;touchstart&#x27;,e=&gt;{const z=document.getElementById(&#x27;hzZ&#x27;);ok=!(z&amp;&amp;z.classList.contains(&#x27;on&#x27;))&amp;&amp;e.touches.length===1;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
 addEventListener(&#x27;touchend&#x27;,e=&gt;{if(!ok)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)&gt;50&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4&amp;&amp;Date.now()-t0&lt;900){parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&gt;0?1:-1},&#x27;*&#x27;)}},{passive:true});
 let mx=null;addEventListener(&#x27;mousedown&#x27;,e=&gt;{mx=[e.clientX,e.clientY]});addEventListener(&#x27;mouseup&#x27;,e=&gt;{if(!mx)return;const dx=e.clientX-mx[0],dy=e.clientY-mx[1];mx=null;if(Math.abs(dx)&gt;80&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4)parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&gt;0?1:-1},&#x27;*&#x27;)});
-addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
+addEventListener(&#x27;touchmove&#x27;,e=&gt;{e.preventDefault()},{passive:false});addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div><div class="shade"></div></div><div class="face back"><div class="bshade"></div></div></div>
 <div class="pg" data-i="2"><div class="face front"><div class="inner"><iframe title="صباح هزف" srcdoc="&lt;!DOCTYPE html&gt;
@@ -3376,7 +3376,7 @@ if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLo
 addEventListener(&#x27;touchstart&#x27;,e=&gt;{const z=document.getElementById(&#x27;hzZ&#x27;);ok=!(z&amp;&amp;z.classList.contains(&#x27;on&#x27;))&amp;&amp;e.touches.length===1;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
 addEventListener(&#x27;touchend&#x27;,e=&gt;{if(!ok)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)&gt;50&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4&amp;&amp;Date.now()-t0&lt;900){parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&gt;0?1:-1},&#x27;*&#x27;)}},{passive:true});
 let mx=null;addEventListener(&#x27;mousedown&#x27;,e=&gt;{mx=[e.clientX,e.clientY]});addEventListener(&#x27;mouseup&#x27;,e=&gt;{if(!mx)return;const dx=e.clientX-mx[0],dy=e.clientY-mx[1];mx=null;if(Math.abs(dx)&gt;80&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4)parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&gt;0?1:-1},&#x27;*&#x27;)});
-addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
+addEventListener(&#x27;touchmove&#x27;,e=&gt;{e.preventDefault()},{passive:false});addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div><div class="shade"></div></div><div class="face back"><div class="bshade"></div></div></div>
 </div></div>
@@ -3410,5 +3410,6 @@ function kiosk(on){document.body.classList.toggle('kiosk',on);try{localStorage.s
 KB.onclick=()=>{kiosk(true);fsOn();toast('وضع العرض — للخروج اضغط ٣ مرات في الزاوية العلوية اليسرى')};
 let taps=[];KZ.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<1200);taps.push(t);if(taps.length>=3){taps=[];kiosk(false);fsOff();toast('خرجت من وضع العرض')}});
 try{if(localStorage.getItem('hzKiosk'))kiosk(true)}catch(e){}
-document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(e.touches.length>1||document.body.classList.contains('kiosk'))e.preventDefault()},{passive:false});
+if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.body.classList.add('app');
 </script></body></html>
