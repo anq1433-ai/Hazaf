@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>فن رن الزرافات</title>
+<title>سباق الزرافات</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@800&display=swap">
 <style>
 /* VOICE arcade toy, playful and quick, made for the wait at the counter
@@ -92,7 +92,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .item:focus-visible,.mute:focus-visible,.go:focus-visible,.sec:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 </style>
-<div class="stage" id="stage"><canvas id="c" aria-label="فن رن الزرافات: اضغط للقفز"></canvas>
+<div class="stage" id="stage"><canvas id="c" aria-label="سباق الزرافات: اضغط للقفز"></canvas>
  <div class="hud">
   <div class="bar" id="bar" dir="ltr" aria-hidden="true"></div>
   <div class="row">
@@ -269,7 +269,7 @@ h1{font-size:44px}h2{font-size:34px}
 <div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #E2533A"></div>
 <div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #D3293A"></div>
 </div>
-</div></div></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3.7px"><div style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26.0px; line-height: 0.9; letter-spacing: 3.7px; color: #A83226; padding-left: 0.6px">HAZAF</div><div style="display: flex; gap: 1.9px"><div style="width: 11.8px; height: 3.7px; border-radius: 1.2px; background: #E2533A; opacity: 1"></div><div style="width: 6.2px; height: 3.7px; border-radius: 1.2px; background: #962027; opacity: 1"></div><div style="width: 14.9px; height: 3.7px; border-radius: 1.2px; background: #D3293A; opacity: 1"></div><div style="width: 8.1px; height: 3.7px; border-radius: 1.2px; background: #EA5169; opacity: 1"></div><div style="width: 11.2px; height: 3.7px; border-radius: 1.2px; background: #F0703A; opacity: 1"></div><div style="width: 6.2px; height: 3.7px; border-radius: 1.2px; background: #962027; opacity: 1"></div><div style="width: 13.0px; height: 3.7px; border-radius: 1.2px; background: #F5354A; opacity: 1"></div><div style="width: 6.8px; height: 3.7px; border-radius: 1.2px; background: #E2533A; opacity: 1"></div></div><div style="font-family: 'Tajawal', sans-serif; font-size: 7.4px; line-height: 1.2; font-weight: 800; letter-spacing: 2.2px; color: #C83A62; padding-left: 0.6px">SPECIALTY COFFEE</div></div></div></div><div class="hzTitle"><h1>فن رن الزرافات</h1></div><div class="hzCups" aria-hidden="true"><i style="--c:#DA4131"></i><i style="--c:#C83A62"></i><i style="--c:#3F718C"></i><i style="--c:#E2533A"></i><i style="--c:#A34D66"></i></div></div>
+</div></div></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3.7px"><div style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26.0px; line-height: 0.9; letter-spacing: 3.7px; color: #A83226; padding-left: 0.6px">HAZAF</div><div style="display: flex; gap: 1.9px"><div style="width: 11.8px; height: 3.7px; border-radius: 1.2px; background: #E2533A; opacity: 1"></div><div style="width: 6.2px; height: 3.7px; border-radius: 1.2px; background: #962027; opacity: 1"></div><div style="width: 14.9px; height: 3.7px; border-radius: 1.2px; background: #D3293A; opacity: 1"></div><div style="width: 8.1px; height: 3.7px; border-radius: 1.2px; background: #EA5169; opacity: 1"></div><div style="width: 11.2px; height: 3.7px; border-radius: 1.2px; background: #F0703A; opacity: 1"></div><div style="width: 6.2px; height: 3.7px; border-radius: 1.2px; background: #962027; opacity: 1"></div><div style="width: 13.0px; height: 3.7px; border-radius: 1.2px; background: #F5354A; opacity: 1"></div><div style="width: 6.8px; height: 3.7px; border-radius: 1.2px; background: #E2533A; opacity: 1"></div></div><div style="font-family: 'Tajawal', sans-serif; font-size: 7.4px; line-height: 1.2; font-weight: 800; letter-spacing: 2.2px; color: #C83A62; padding-left: 0.6px">SPECIALTY COFFEE</div></div></div></div><div class="hzTitle"><h1>سباق الزرافات</h1></div><div class="hzCups" aria-hidden="true"><i style="--c:#DA4131"></i><i style="--c:#C83A62"></i><i style="--c:#3F718C"></i><i style="--c:#E2533A"></i><i style="--c:#A34D66"></i></div></div>
   <p id="startMsg">سابق زرافات هزف لين خط النهاية. اضغط في أي مكان عشان تقفز، واضغط مرتين للقفزة العالية.</p>
   <ul class="legend" id="legend"></ul>
   <label class="mpname" for="pname">اسمك في السباق</label>
@@ -663,8 +663,8 @@ async function fb(){if(MP.db)return MP.db;if(!window.firebase){await loadJS('htt
  MP.db.ref('.info/serverTimeOffset').on('value',s=>{MP.off=s.val()||0});return MP.db}
 const nameOf=()=>(($('pname').value||'').replace(/[\u0000-\u001f<>]/g,'').trim()||'لاعب هزف').slice(0,12);
 const PAGE_URL=/^https?:$/.test(location.protocol)&&!/(claude\.ai|claudeusercontent\.com)/.test(location.hostname)?location.origin+location.pathname:'https://anq1433-ai.github.io/Hazaf/race-live.html';
-async function invite(url,txt){url=url||PAGE_URL;txt=txt||'تعال نتسابق في فن رن الزرافات 🦒☕';
- try{if(navigator.share){await navigator.share({title:'فن رن الزرافات',text:txt,url});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+async function invite(url,txt){url=url||PAGE_URL;txt=txt||'تعال نتسابق في سباق الزرافات 🦒☕';
+ try{if(navigator.share){await navigator.share({title:'سباق الزرافات',text:txt,url});return true}}catch(e){if(e&&e.name==='AbortError')return false}
  try{await navigator.clipboard.writeText(txt+' '+url);alertNote('انسخ الرابط ✓ — الصقه في سناب أو واتساب أو انستقرام')}catch(e){alertNote(url)}return true}
 function alertNote(t){const el=$('lob').hidden?$('mpnote'):$('lobNote');if(el)el.textContent=t}
 async function joinRoom(roomId){const db=MP.db,room=db.ref('race/rooms/'+roomId),me_=room.child('players/'+MP.pid);
@@ -689,7 +689,7 @@ let FR_SIZE=4;
 async function frCreate(){if(!await prep($('frGo')))return;MP.priv=true;const code='f'+Math.random().toString(36).slice(2,8);
  try{MP.size=FR_SIZE;MP.bots=$('frBots').checked;MP.seed=1+Math.floor(Math.random()*2e9);MP.hostId=MP.pid;MP.created=nowS();
   await MP.db.ref('race/rooms/'+code+'/meta').set({size:MP.size,bots:MP.bots,seed:MP.seed,host:MP.pid,created:MP.created});await joinRoom(code);$('mpnote').textContent='';
-  invite(PAGE_URL+'#join-'+code,'انضم لغرفتي في فن رن الزرافات 🦒☕')}catch(e){$('mpnote').textContent='ما قدرت أنشئ الغرفة، جرّب مرة ثانية';MP.on=false}}
+  invite(PAGE_URL+'#join-'+code,'انضم لغرفتي في سباق الزرافات 🦒☕')}catch(e){$('mpnote').textContent='ما قدرت أنشئ الغرفة، جرّب مرة ثانية';MP.on=false}}
 async function frJoin(code){if(!await prep($('mp')))return;MP.priv=true;
  try{const m=(await MP.db.ref('race/rooms/'+code+'/meta').once('value')).val();if(!m){$('mpnote').textContent='صاحب الكود مو موجود الحين — خله يفتح اللعبة';return}
   MP.size=m.size||4;MP.bots=!!m.bots;MP.seed=m.seed;MP.hostId=m.host;MP.created=m.created||nowS();
@@ -725,10 +725,10 @@ $('mp').addEventListener('click',()=>{try{ac()}catch(e){}const j=/^#join-([a-z0-
 $('fr').addEventListener('click',()=>{const p=$('frp');p.hidden=!p.hidden;$('fr').setAttribute('aria-expanded',String(!p.hidden))});
 document.querySelectorAll('.frs button').forEach(b=>b.addEventListener('click',()=>{FR_SIZE=+b.dataset.sz;document.querySelectorAll('.frs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
 $('frGo').addEventListener('click',()=>{try{ac()}catch(e){}frCreate()});
-$('lobInvite').addEventListener('click',()=>invite(PAGE_URL+'#join-'+MP.room,'انضم لغرفتي في فن رن الزرافات 🦒☕'));
+$('lobInvite').addEventListener('click',()=>invite(PAGE_URL+'#join-'+MP.room,'انضم لغرفتي في سباق الزرافات 🦒☕'));
 $('lobStart').addEventListener('click',()=>{if(Object.keys(MP.players).length<2&&!MP.bots){$('lobNote').textContent='تحتاج لاعب ثاني على الأقل، أو فعّل زرافات الكمبيوتر';return}setStart()});
 ['fr','frp','frGo','lobInvite','lobStart'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
-{const j=/^#join-([a-z0-9]{3,12})$/.exec(location.hash||'');if(j){$('mp').textContent='انضم لسباق صاحبك 👥';$('startMsg').textContent='صاحبك يدعوك لفن رن الزرافات! اكتب اسمك واضغط انضم.';$('fr').hidden=true;setTimeout(()=>{if(!MP.on)frJoin(j[1])},400)}}
+{const j=/^#join-([a-z0-9]{3,12})$/.exec(location.hash||'');if(j){$('mp').textContent='انضم لسباق صاحبك 👥';$('startMsg').textContent='صاحبك يدعوك لسباق الزرافات! اكتب اسمك واضغط انضم.';$('fr').hidden=true;setTimeout(()=>{if(!MP.on)frJoin(j[1])},400)}}
 $('lobCancel').addEventListener('click',()=>{mpLeave();$('start').hidden=false});
 try{$('pname').value=localStorage.getItem('hazaf-name')||''}catch(e){}
 ['pname','mp','lobCancel'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
@@ -779,7 +779,7 @@ function showResults(){const m=me(),list=runners.map(r=>({r,t:r.fin!==null?r.fin
 
 $('mk').addEventListener('click',()=>{const name=($('nm').value.trim()||'لاعب هزف').slice(0,12);try{localStorage.setItem('hazaf-name',name)}catch(e){}
  const link=SHARE_BASE+'#'+enc(name);$('lnk').value=link;
- $('wa').onclick=()=>invite(link,'خلصت فن رن الزرافات بوقت '+me().fin.toFixed(1)+' ثانية، تقدر تسبق زرافتي؟');
+ $('wa').onclick=()=>invite(link,'خلصت سباق الزرافات بوقت '+me().fin.toFixed(1)+' ثانية، تقدر تسبق زرافتي؟');
  $('linkBox').hidden=false;$('cpMsg').textContent='صديقك يفتح الرابط ويسابق زرافتك على نفس المسار.'});
 $('cp').addEventListener('click',async()=>{const v=$('lnk').value;try{await navigator.clipboard.writeText(v);$('cpMsg').textContent='تم النسخ. الصقه لصديقك.'}catch(e){$('lnk').select();$('cpMsg').textContent='حدد الرابط وانسخه يدوياً.'}});
 try{$('nm').value=localStorage.getItem('hazaf-name')||''}catch(e){}
@@ -2140,7 +2140,7 @@ async function hostPre(){if(MP.on||!PRE)return;const code=PRE;if(preRef){preRef.
 const _frCreate=frCreate;frCreate=async function(){if(PRE&&!MP.on){if(preRef){preRef.off();preRef=null}if(!await prep($('frGo')))return;MP.priv=true;const code=PRE;
  try{MP.size=FR_SIZE;MP.bots=$('frBots').checked;MP.seed=1+Math.floor(Math.random()*2e9);MP.hostId=MP.pid;MP.created=nowS();
   await MP.db.ref('race/rooms/'+code+'/meta').set({size:MP.size,bots:MP.bots,seed:MP.seed,host:MP.pid,created:MP.created});await joinRoom(code);$('mpnote').textContent='';
-  invite(PAGE_URL+'#join-'+code,'انضم لغرفتي في فن رن الزرافات 🦒☕')}catch(e){MP.on=false}return}return _frCreate()};
+  invite(PAGE_URL+'#join-'+code,'انضم لغرفتي في سباق الزرافات 🦒☕')}catch(e){MP.on=false}return}return _frCreate()};
 const _mpLeave=mpLeave;mpLeave=function(){const was=MP.on;_mpLeave();if(was){PRE=null;setTimeout(setupPre,600)}};
 
 /* one name = one person = one personal room code */
