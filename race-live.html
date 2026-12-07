@@ -676,7 +676,7 @@ async function fb(){if(MP.db)return MP.db;if(!window.firebase){await loadJS('htt
  const app=firebase.apps.length?firebase.app():firebase.initializeApp({databaseURL:FB_URL,projectId:'hazaf-a8ce3'});MP.db=app.database();
  MP.db.ref('.info/serverTimeOffset').on('value',s=>{MP.off=s.val()||0});return MP.db}
 const nameOf=()=>(($('pname').value||'').replace(/[\u0000-\u001f<>]/g,'').trim()||'لاعب هزف').slice(0,12);
-const PAGE_URL=/^https?:$/.test(location.protocol)&&!/(claude\.ai|claudeusercontent\.com)/.test(location.hostname)?location.origin+location.pathname:'https://anq1433-ai.github.io/Hazaf/race-live.html';
+const PAGE_URL=/^https?:$/.test(location.protocol)&&!/(claude\.ai|claudeusercontent\.com)/.test(location.hostname)?location.origin+location.pathname:'https://anq1433-ai.github.io/Hazaf/race.html';
 async function invite(url,txt){url=url||PAGE_URL;txt=txt||'تعال نتسابق في سباق الزرافات 🦒☕';
  try{if(navigator.share){await navigator.share({title:'سباق الزرافات',text:txt,url});return true}}catch(e){if(e&&e.name==='AbortError')return false}
  try{await navigator.clipboard.writeText(txt+' '+url);alertNote('انسخ الرابط ✓ — الصقه في سناب أو واتساب أو انستقرام')}catch(e){alertNote(url)}return true}
