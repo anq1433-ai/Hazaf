@@ -814,8 +814,9 @@ const LEGPIC=(()=>{
  // chevron
  function chev(){ctx.fillStyle='#C83A62';[0,9].forEach(o=>{ctx.beginPath();ctx.moveTo(94+o,44);ctx.lineTo(102+o,55);ctx.lineTo(94+o,66);ctx.lineTo(98+o,66);ctx.lineTo(106+o,55);ctx.lineTo(98+o,44);ctx.closePath();ctx.fill()})}
  // scene (right): soft panel with container ribs + brand-colour ground strip
- function scene(fn){const x=114,y=4,w=122,h=102;ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,20);ctx.clip();ctx.fillStyle='#FBF1EF';ctx.fillRect(x,y,w,h);ctx.fillStyle='#F4DDD7';for(let i=x+10;i<x+w;i+=14)ctx.fillRect(i,y,3,h);
-  let bx=x;const ws=[18,9,22,11,16,8,20,18];ws.forEach((bw,i)=>{ctx.fillStyle=BAND[i];ctx.fillRect(bx,y+h-9,bw,9);bx+=bw});fn();ctx.restore();rr(x,y,w,h,20,null,'#F2D3CC',3)}
+ function scene(fn){const x=114,y=4,w=122,h=102,GB=['#DA4131','#E2533A','#D63F6A','#A83226','#C8402C','#C83A62','#E0483A','#A34D66'];ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,16);ctx.clip();ctx.fillStyle='#FFFFFF';ctx.fillRect(x,y,w,h);
+  [[8,10],[40,26],[78,8],[104,30],[22,44],[64,48]].forEach(([a,b])=>{rect(x+a,y+b+2,6,1.5,'#BFDDEE');rect(x+a+2.25,y+b,1.5,6,'#BFDDEE')});
+  strip(x*3+10,G-5,0.22);rect(x,G-5,w,5,'#A83226',0.5);let bx=x-6,i=0;while(bx<x+w){rect(bx,G+3,25,y+h-G,GB[i%GB.length]);bx+=24;i++}rect(x,G,w,3,'#FFFFFF');fn();ctx.restore()}
  const G=97; // ground line inside scene
  const speed=(x,y)=>{[['#DA4131',0,30],['#C83A62',12,22],['#E2533A',24,30]].forEach(([c,o,l])=>rr(x+(30-l),y+o,l,6,3,c))};
  const star=(x,y,r,c='#E2A13A')=>{ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?r*0.4:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fill()};
