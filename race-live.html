@@ -81,7 +81,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .btn.shr{min-height:50px;font:19px Lalezar,Tajawal,sans-serif;display:flex;gap:6px;align-items:center;justify-content:center}.btn.shr svg{width:22px;height:22px}
 .btn.shr.alt{background:#fff;color:#A83226;box-shadow:inset 0 0 0 3px #E7B9B2}
 #invQRbox{grid-column:1/-1;margin:4px auto 0}
-</style></head><body>
+</style><style>#preBox{display:none!important}#frBack{margin-top:10px}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -297,6 +297,7 @@ h1{font-size:44px}h2{font-size:34px}
    <label class="frc"><input type="checkbox" id="frBots" checked> كمّل الأماكن الفاضية بزرافات الكمبيوتر</label>
    <button class="go" id="frGo" type="button">أنشئ الغرفة وادعُ أصحابك</button>
    <button class="go alt" id="scanBtn" type="button">امسح كود صاحبك 📷</button>
+   <button class="go alt" id="frBack" type="button">↩ رجوع للصفحة الرئيسية</button>
   </div>
   <p class="mpnote" id="mpnote"></p>
   <button class="go alt" id="go" type="button">ابدأ السباق</button>
@@ -2194,6 +2195,9 @@ function resInviteWire(){const b=$('resInvite'),sh=$('invS');b.onclick=()=>{cons
  $('invShare').onclick=()=>invite(joinLink(),'تعال نتسابق في سباق الزرافات 🦒☕');
  $('invQR').onclick=()=>{const bx=$('invQRbox');bx.hidden=!bx.hidden;if(!bx.hidden){try{paintQR($('invQRc'),joinLink())}catch(e){}}};
  ['pointerdown','touchstart'].forEach(ev=>sh.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
+
+$('frBack').addEventListener('click',e=>{e.stopPropagation();$('frp').hidden=true;$('fr').setAttribute('aria-expanded','false');$('start').scrollTop=0;try{$('start').querySelector('.card').scrollIntoView({block:'start'})}catch(x){}});
+['pointerdown','touchstart'].forEach(ev=>$('frBack').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 setupPre();
 resize();requestAnimationFrame(step);
 }
