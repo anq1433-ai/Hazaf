@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache"><title>منيو هزف</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="منيو هزف"><meta name="theme-color" content="#F6E4DE"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="menu.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&display=swap">
 <style>html,body{margin:0;height:100%;background:#F6E4DE;font-family:'El Messiri',sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
-#stage{position:fixed;left:0;right:0;top:0;bottom:64px;display:flex;align-items:center;justify-content:center;perspective:2600px}
+#stage{position:fixed;left:0;right:0;top:0;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;perspective:2600px}
 #book{position:relative}
 .pg{position:absolute;inset:0;visibility:hidden;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .pg.cur{visibility:visible;z-index:2}
@@ -11,16 +11,12 @@
 .inner{position:absolute;left:0;top:0;width:1024px;height:1366px;transform-origin:0 0}
 .inner iframe{width:1024px;height:1366px;border:0;display:block;background:#fff}
 .shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(60,20,10,.0) 0%,rgba(60,20,10,.18) 55%,rgba(60,20,10,.45) 100%)}
-#kbtn{position:fixed;top:12px;left:12px;z-index:50;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.9);color:#A83226;box-shadow:0 2px 8px rgba(110,40,30,.15);display:flex;align-items:center;justify-content:center}
-#kzone{position:fixed;top:0;left:0;width:90px;height:90px;z-index:60;display:none}
-body.kiosk #kbtn,body.app #kbtn{display:none}body.app #kzone{display:block}body.kiosk #kzone{display:block}body.kiosk #stage{bottom:64px}
-#ktoast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#3A160E;color:#fff;border-radius:14px;padding:8px 16px;font-size:15px;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}#ktoast.on{opacity:.92}
-#bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+#bar{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom);height:58px;display:flex;align-items:center;justify-content:center;gap:10px}
 .dot{font-family:inherit;font-size:17px;font-weight:600;border:0;border-radius:20px;padding:7px 16px;background:#fff;color:#A83226;box-shadow:0 2px 6px rgba(110,40,30,.12);transition:background .25s,color .25s}
 .dot.on{background:#A83226;color:#fff}
 .arw{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#A83226;font-size:24px;line-height:44px;box-shadow:0 2px 6px rgba(110,40,30,.12)}
 </style></head><body>
-<button id="kbtn" aria-label="عرض كامل"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div id="kzone"></div><div id="ktoast"></div><div id="stage"><div id="book"><div class="pg" data-i="0"><div class="face front"><div class="inner"><iframe title="الحلا" srcdoc="&lt;!DOCTYPE html&gt;
+<div id="stage"><div id="book"><div class="pg" data-i="0"><div class="face front"><div class="inner"><iframe title="الحلا" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -3383,7 +3379,7 @@ addEventListener(&#x27;touchmove&#x27;,e=&gt;{e.preventDefault()},{passive:false
 <div id="bar"><button class="arw" id="next" aria-label="التالية">›</button><button class="dot" data-i="0" aria-label="الحلا">الحلا</button><button class="dot" data-i="1" aria-label="المشروبات">المشروبات</button><button class="dot" data-i="2" aria-label="صباح هزف">صباح هزف</button><button class="arw" id="prev" aria-label="السابقة">‹</button></div>
 <script>
 const book=document.getElementById('book'),pgs=[...document.querySelectorAll('.pg')],dots=[...document.querySelectorAll('.dot')],n=pgs.length;let cur=0,busy=false;
-function fit(){const st=document.getElementById('stage');const s=Math.min((st.clientWidth-16)/1024,(st.clientHeight-16)/1366);book.style.width=1024*s+'px';book.style.height=1366*s+'px';pgs.forEach(p=>p.querySelector('.inner').style.transform='scale('+s+')')}
+function fit(){const st=document.getElementById('stage');const s=Math.min((st.clientWidth-8)/1024,(st.clientHeight-8)/1366);book.style.width=1024*s+'px';book.style.height=1366*s+'px';pgs.forEach(p=>p.querySelector('.inner').style.transform='scale('+s+')')}
 addEventListener('resize',fit);fit();
 function mark(){pgs.forEach((p,i)=>p.classList.toggle('cur',i===cur));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))}mark();
 const D=900,E='cubic-bezier(.4,.05,.2,1)';
@@ -3402,14 +3398,6 @@ addEventListener('message',e=>{if(e.data&&e.data.hz==='flip')(e.data.dir>0?next:
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
 let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)(dx>0?next:prev)()},{passive:true});
 
-const KB=document.getElementById('kbtn'),KZ=document.getElementById('kzone'),KT=document.getElementById('ktoast');
-function toast(t){KT.textContent=t;KT.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>KT.classList.remove('on'),2200)}
-function fsOn(){const d=document.documentElement;try{const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f)f.call(d)}catch(e){}}
-function fsOff(){try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
-function kiosk(on){document.body.classList.toggle('kiosk',on);try{localStorage.setItem('hzKiosk',on?'1':'')}catch(e){}}
-KB.onclick=()=>{kiosk(true);fsOn();toast('وضع العرض — للخروج اضغط ٣ مرات في الزاوية العلوية اليسرى')};
-let taps=[];KZ.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<1200);taps.push(t);if(taps.length>=3){taps=[];kiosk(false);fsOff();toast('خرجت من وضع العرض')}});
-try{if(localStorage.getItem('hzKiosk'))kiosk(true)}catch(e){}
-document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(e.touches.length>1||document.body.classList.contains('kiosk'))e.preventDefault()},{passive:false});
-if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.body.classList.add('app');
+try{localStorage.removeItem('hzKiosk')}catch(e){}
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
 </script></body></html>
