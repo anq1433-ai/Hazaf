@@ -88,7 +88,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .ic svg{width:30px;height:30px}.ic:focus-visible{outline:3px solid #C83A62;outline-offset:2px}
 .ic[aria-pressed=true]{background:#C83A62;color:#fff;box-shadow:inset 0 -6px 0 #9E2A4C}
 #myQRbox{margin:10px auto 0}#myQRbox[hidden]{display:none}
-</style><style>#mp{font-size:34px!important;line-height:1}#go{display:grid;place-items:center}#go svg{width:34px;height:34px}</style><style id="hzIcons2">.go svg,.btn.shr svg{width:32px;height:32px}.go{display:grid;place-items:center}.go.em{font-size:32px!important;line-height:1}.go.dark{background:#7A1F2B!important;color:#fff!important;box-shadow:inset 0 -6px 0 #4E1219!important}.btnrow{display:flex;gap:8px;margin-top:4px}.btnrow>.go{flex:1;margin-top:0!important;min-height:64px}.btnrow>.go[hidden]{display:none}#start.frOpen .btnrow #mp{display:none!important}</style><style>.chip.ic2{display:flex;align-items:center;gap:4px;padding:6px 10px 9px}.chip.ic2 small{font-size:17px;opacity:1}@media (max-width:560px){.chip.ic2{padding:5px 8px 8px}.chip.ic2 b{font-size:19px}.chip.ic2 small{font-size:14px}}.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style><style>.item small{display:none!important}</style><style id="hzInv3">.invs{display:flex!important;flex-wrap:wrap;gap:8px;max-width:300px;margin:8px auto 0!important}.invs[hidden]{display:none!important}.invs .btn.shr{flex:1 1 0}#invQRbox{flex:0 0 100%;max-width:none!important;background:none!important;box-shadow:none!important;padding:0!important;margin:2px 0 0!important}#invQRbox canvas{background:#fff;padding:8px;border-radius:16px;box-shadow:inset 0 0 0 3px #E7B9B2,inset 0 -5px 0 #E7B9B2;box-sizing:content-box}.invs .btn.shr{min-height:52px}#invQRbox canvas{width:140px!important;height:140px!important}#invQRbox b{display:none}</style></head><body>
+</style><style>#mp{font-size:34px!important;line-height:1}#go{display:grid;place-items:center}#go svg{width:34px;height:34px}</style><style id="hzIcons2">.go svg,.btn.shr svg{width:32px;height:32px}.go{display:grid;place-items:center}.go.em{font-size:32px!important;line-height:1}.go.dark{background:#7A1F2B!important;color:#fff!important;box-shadow:inset 0 -6px 0 #4E1219!important}.btnrow{display:flex;gap:8px;margin-top:4px}.btnrow>.go{flex:1;margin-top:0!important;min-height:64px}.btnrow>.go[hidden]{display:none}#start.frOpen .btnrow #mp{display:none!important}</style><style>.chip.ic2{display:flex;align-items:center;gap:4px;padding:6px 10px 9px}.chip.ic2 small{font-size:17px;opacity:1}@media (max-width:560px){.chip.ic2{padding:5px 8px 8px}.chip.ic2 b{font-size:19px}.chip.ic2 small{font-size:14px}}.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style><style>.item small{display:none!important}</style><style id="hzInv3">.invs{display:flex!important;flex-wrap:wrap;gap:8px;max-width:300px;margin:8px auto 0!important}.invs[hidden]{display:none!important}.invs .btn.shr{flex:1 1 0}#invQRbox{flex:0 0 100%;max-width:none!important;background:none!important;box-shadow:none!important;padding:0!important;margin:2px 0 0!important}#invQRbox canvas{background:#fff;padding:8px;border-radius:16px;box-shadow:inset 0 0 0 3px #E7B9B2,inset 0 -5px 0 #E7B9B2;box-sizing:content-box}.invs .btn.shr{min-height:52px}#invQRbox canvas{width:140px!important;height:140px!important}#invQRbox b{display:none}</style><style>#invQRbox[hidden]{display:none!important}#resTitle[hidden],#resSub[hidden]{display:none!important}#resHero{display:block;width:min(300px,100%);height:auto;margin:0 auto 6px}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -337,8 +337,9 @@ h1{font-size:44px}h2{font-size:34px}
 </div>
 <div class="ov" id="res" hidden>
  <div class="card">
-  <h2 id="resTitle">المركز الأول!</h2>
-  <p id="resSub"></p>
+  <h2 id="resTitle" hidden>المركز الأول!</h2>
+  <p id="resSub" hidden></p>
+  <img id="resHero" alt="سباق الزرافات" width="300" height="120">
   <ol class="rank" id="rank"></ol>
   <div id="hzxRes"></div>
   <div class="share">
@@ -2225,6 +2226,16 @@ $('myQRBtn').addEventListener('click',async e=>{e.stopPropagation();const bx=$('
  $('myQRnote').textContent='';if(!(MINE&&MINE.c)){if(!($('pname').value||'').trim()){$('myQRnote').textContent='اكتب اسمك فوق أول';$('pname').focus();return}const ok=await claimName();if(!ok||!(MINE&&MINE.c)){$('myQRnote').textContent=NAME_OK===false?'الاسم محجوز، اختر اسم ثاني':'ما قدرت أجهز الكود، جرّب مرة ثانية';return}}
  try{paintQR($('myQRc'),PAGE_URL+'#join-'+MINE.c);bx.hidden=false;b.setAttribute('aria-pressed','true')}catch(x){}});
 ['pointerdown','touchstart'].forEach(ev=>['myQRBtn','scanBtn','myQRbox'].forEach(id=>$(id).addEventListener(ev,e=>e.stopPropagation(),{passive:true})));
+
+/* results header: the four giraffes racing to the flag */
+let _hero=null;function heroPic(){if(_hero)return _hero;const c=document.createElement('canvas');c.width=600;c.height=240;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);
+ try{const G=108,S=0.17,list=[[GPAL[3],'#2E7D7A',0.2],[GPAL[2],'#E2A13A',1.1],[GPAL[1],'#A34D66',2.0],[GP0,'#C83A62',2.9]];
+  rect(0,G,300,4,'#E7B9B2');for(let i=0;i<14;i++)rect(8+i*16,G+8,9,3,'#F2D3CC');
+  [[-10,0],[36,0],[82,0],[128,0]].forEach(([dx],k)=>{const [P,sc,ph]=list[k];giraffe(dx,G,S,ph,false,sc,'#7E3B3A',P)});
+  const fx=250;rect(fx,G-96,4,96,'#7A1F2B');for(let r=0;r<4;r++)for(let q=0;q<5;q++)rect(fx+4+q*8,G-96+r*8,8,8,(r+q)%2?'#FFFFFF':'#A83226');
+  ctx.strokeStyle='#A83226';ctx.lineWidth=1.5;ctx.strokeRect(fx+4,G-96,40,32);}catch(e){console.warn(e)}
+ ctx=keep;return _hero=c.toDataURL()}
+try{document.getElementById('resHero').src=heroPic()}catch(e){}
 setupPre();
 resize();requestAnimationFrame(step);
 }
