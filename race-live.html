@@ -88,7 +88,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .ic svg{width:30px;height:30px}.ic:focus-visible{outline:3px solid #C83A62;outline-offset:2px}
 .ic[aria-pressed=true]{background:#C83A62;color:#fff;box-shadow:inset 0 -6px 0 #9E2A4C}
 #myQRbox{margin:10px auto 0}#myQRbox[hidden]{display:none}
-</style><style>#mp{font-size:34px!important;line-height:1}#go{display:grid;place-items:center}#go svg{width:34px;height:34px}</style></head><body>
+</style><style>#mp{font-size:34px!important;line-height:1}#go{display:grid;place-items:center}#go svg{width:34px;height:34px}</style><style id="hzIcons2">.go svg,.btn.shr svg{width:32px;height:32px}.go{display:grid;place-items:center}.go.em{font-size:32px!important;line-height:1}.go.dark{background:#7A1F2B!important;color:#fff!important;box-shadow:inset 0 -6px 0 #4E1219!important}.btnrow{display:flex;gap:8px;margin-top:4px}.btnrow>.go{flex:1;margin-top:0!important;min-height:64px}.btnrow>.go[hidden]{display:none}#start.frOpen .btnrow #mp{display:none!important}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -295,8 +295,7 @@ h1{font-size:44px}h2{font-size:34px}
   <label class="mpname" for="pname">اسمك في السباق</label>
   <div class="nmrow"><input class="mpin" id="pname" maxlength="12" placeholder="اكتب اسمك" autocomplete="nickname"><span id="nmMark" aria-live="polite"></span></div>
   <small id="nmMsg"></small>
-  <button class="go" id="mp" type="button" aria-label="سباق جماعي أونلاين">🌍</button>
-  <button class="go fr" id="fr" type="button" aria-expanded="false" aria-label="العب مع أصدقائك">👥</button>
+  <div class="btnrow"><button class="go dark" id="go" type="button" aria-label="ابدأ السباق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg></button><button class="go em" id="mp" type="button" aria-label="سباق جماعي أونلاين">🌍</button><button class="go fr em" id="fr" type="button" aria-expanded="false" aria-label="العب مع أصدقائك">👥</button></div>
   <div class="qrbox" id="preBox" hidden><p id="preHint" hidden>اكتب اسمك فوق عشان يطلع كودك الخاص</p><canvas id="preQR" width="220" height="220" aria-label="كود الغرفة"></canvas><b>امسح لدخول الغرفة واللعب 📷</b><small>صاحبك يوجّه كاميرا جواله على الكود ويدخل معك</small></div>
   <div class="frp" id="frp" hidden>
    <div class="frl">كم لاعب في الغرفة؟</div>
@@ -308,7 +307,6 @@ h1{font-size:44px}h2{font-size:34px}
    <p class="mpnote" id="myQRnote"></p>
   </div>
   <p class="mpnote" id="mpnote"></p>
-  <button class="go alt" id="go" type="button" aria-label="ابدأ السباق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg></button>
   
   <ol id="lb1" hidden></ol>
   <button class="sec" id="plain1" type="button" hidden>سباق عادي بدون تحدي</button>
@@ -330,11 +328,11 @@ h1{font-size:44px}h2{font-size:34px}
   <div class="lobbar"><i id="lobFill"></i></div>
   <div id="lobPriv" hidden>
    <div class="qrbox"><canvas id="lobQR" width="220" height="220" aria-label="كود الغرفة"></canvas><b>امسح الكود وادخل الغرفة 📷</b><small>صاحبك يوجّه كاميرا جواله على الكود</small></div>
-   <button class="go fr" id="lobInvite" type="button">دعوة صديق 📨</button>
-   <button class="go" id="lobStart" type="button">ابدأ السباق الحين</button>
+   <button class="go fr em" id="lobInvite" type="button" aria-label="دعوة صديق">📨</button>
+   <button class="go dark" id="lobStart" type="button" aria-label="ابدأ السباق الحين"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg></button>
    <p class="mpnote" id="lobNote"></p>
   </div>
-  <button class="sec" id="lobCancel" type="button">إلغاء</button>
+  <button class="go alt" id="lobCancel" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
  </div>
 </div>
 <div class="ov" id="res" hidden>
@@ -352,8 +350,7 @@ h1{font-size:44px}h2{font-size:34px}
     <small id="cpMsg">صديقك يفتح الرابط ويسابق زرافتك على نفس المسار.</small>
    </div>
   </div>
-  <button class="go" id="again" type="button">سباق جديد</button>
-  <button class="go alt" id="home" type="button">الصفحة الرئيسية</button>
+  <div class="btnrow" style="margin-top:10px"><button class="go dark" id="again" type="button" aria-label="العب مرة ثانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button class="go alt" id="home" type="button" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div>
   <ol id="lb2" hidden></ol>
   <button class="sec" id="plain2" type="button" hidden>سباق عادي بدون تحدي</button>
  </div>
@@ -795,11 +792,11 @@ function showResults(){const m=me(),list=runners.map(r=>({r,t:r.fin!==null?r.fin
   const t0=list[0].t,span=Math.max(3,list[list.length-1].t-t0),pc=i===0?100:Math.max(14,100-(e.t-t0)/span*78);
   const lane=document.createElement('span');lane.className='lane';lane.dir='ltr';lane.innerHTML='<i class="trk"></i><i class="fin"></i><img alt="" src="'+miniGir(e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc)+'" style="left:calc('+pc+'% - 30px)">';
   li.append(n,nm,lane);ol.append(li)});
- $('again').textContent=MP.on?'العب مرة ثانية 🌍':challenge?'عيد التحدي':'العب مرة ثانية';$('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=true;
+ $('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=true;
 
  {const won=p===1,ba=list.find(e=>e.r.name==='الباريستا'),beatB=ba&&list.indexOf(ba)>list.findIndex(e=>e.r===m),S2=STAGES[THEME];
   HZX.prog('races',1);if(won){HZX.prog('win',1);HZX.collect(S2.id)}if(beatB)HZX.prog('barista',1);if(m.fin<48)HZX.prog('fast',1);HZX.collect('box');HZX.addXp(won?600:Math.max(150,400-p*80));
-  $('hzxRes').innerHTML=`${beatB?'<div class="hzx-row"><span class="hzx-pill">سبقت الباريستا ☕</span></div>':''}<button class="go fr" type="button" id="resInvite" aria-expanded="false">دعوة صديق 📨</button><div class="invs" id="invS" hidden><button class="btn shr" type="button" id="invShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> مشاركة</button><button class="btn shr alt" type="button" id="invQR">امسح الباركود 📷</button><div class="qrbox" id="invQRbox" hidden><canvas id="invQRc" width="220" height="220"></canvas><b>امسح لدخول الغرفة واللعب</b></div></div>`;resInviteWire();}
+  $('hzxRes').innerHTML=`${beatB?'<div class="hzx-row"><span class="hzx-pill">سبقت الباريستا ☕</span></div>':''}<button class="go fr em" type="button" id="resInvite" aria-expanded="false" aria-label="دعوة صديق">📨</button><div class="invs" id="invS" hidden><button class="btn shr" type="button" id="invShare" aria-label="مشاركة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn shr alt" type="button" id="invQR" aria-label="امسح الباركود"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4z"/><path d="M13 13h3v3h-3zM18 13h3v3h-3zM16 16h2v2h-2zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg></button><div class="qrbox" id="invQRbox" hidden><canvas id="invQRc" width="220" height="220"></canvas><b>امسح لدخول الغرفة واللعب</b></div></div>`;resInviteWire();}
  lbAdd(p);lbStart();
  $('res').hidden=false}
 
