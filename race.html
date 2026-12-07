@@ -81,7 +81,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .btn.shr{min-height:50px;font:19px Lalezar,Tajawal,sans-serif;display:flex;gap:6px;align-items:center;justify-content:center}.btn.shr svg{width:22px;height:22px}
 .btn.shr.alt{background:#fff;color:#A83226;box-shadow:inset 0 0 0 3px #E7B9B2}
 #invQRbox{grid-column:1/-1;margin:4px auto 0}
-</style><style>#preBox{display:none!important}#frBack{margin-top:10px}</style></head><body>
+</style><style>#preBox{display:none!important}#frBack{margin-top:10px}</style><style>#startMsg{display:none!important}#start.frOpen #mp{display:none!important}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -673,7 +673,8 @@ const FB_URL='https://hazaf-a8ce3-default-rtdb.europe-west1.firebasedatabase.app
 const MP={on:false,db:null,room:null,pid:null,name:'',players:{},start:0,off:0,sent:0,created:0,seed:0,refs:[],tick:null,began:false};
 const nowS=()=>Date.now()+MP.off;
 function loadJS(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-async function fb(){if(MP.db)return MP.db;if(!window.firebase){await loadJS('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');await loadJS('https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js')}
+let _fbP=null;function fb(){if(MP.db)return Promise.resolve(MP.db);if(!_fbP)_fbP=_fb().catch(e=>{_fbP=null;throw e});return _fbP}
+async function _fb(){if(MP.db)return MP.db;if(!window.firebase||!firebase.database){await loadJS('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');await loadJS('https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js')}
  const app=firebase.apps.length?firebase.app():firebase.initializeApp({databaseURL:FB_URL,projectId:'hazaf-a8ce3'});MP.db=app.database();
  MP.db.ref('.info/serverTimeOffset').on('value',s=>{MP.off=s.val()||0});return MP.db}
 const nameOf=()=>(($('pname').value||'').replace(/[\u0000-\u001f<>]/g,'').trim()||'لاعب هزف').slice(0,12);
@@ -694,7 +695,7 @@ async function joinRoom(roomId){const db=MP.db,room=db.ref('race/rooms/'+roomId)
 function showLobby(){$('start').hidden=true;$('res').hidden=true;$('lob').hidden=false;$('lobPriv').hidden=!MP.priv;$('lobStart').hidden=!(MP.priv&&MP.hostId===MP.pid);
  $('lobT').textContent=MP.priv?'غرفة أصحابك':'غرفة الانتظار';$('lobNote').textContent='';clearInterval(MP.tick);MP.tick=setInterval(()=>{lobbyUI();maybeStart()},500);lobbyUI()}
 async function prep(btn){if(($('pname').value||'').trim()&&typeof claimName==='function'){const ok=await claimName();if(!ok&&NAME_OK===false){$('mpnote').textContent='الاسم محجوز، اختر اسم ثاني';return false}}MP.name=nameOf();try{localStorage.setItem('hazaf-name',MP.name)}catch(e){}$('mpnote').textContent='جاري الاتصال…';btn.disabled=true;
- try{await fb();MP.pid=MP.pid||'p'+Math.random().toString(36).slice(2,9);return true}catch(e){$('mpnote').textContent='ما قدرت أتصل — تقدر تلعب ضد الكمبيوتر';return false}finally{btn.disabled=false}}
+ try{await fb();MP.pid=MP.pid||'p'+Math.random().toString(36).slice(2,9);return true}catch(e){$('mpnote').textContent='ما قدرت أتصل — جرّب مرة ثانية ('+String(e&&e.message||e).slice(0,60)+')';return false}finally{btn.disabled=false}}
 async function mpJoin(){if(!await prep($('mp')))return;MP.priv=false;
  try{const tr=await MP.db.ref('race/lobby').transaction(cur=>{const t=nowS();if(cur&&cur.room&&!cur.full&&t-cur.created<LOBBY_MS-2500&&(cur.count||1)<MAXP){cur.count=(cur.count||1)+1;if(cur.count>=MAXP)cur.full=true;return cur}
    return{room:'r'+t.toString(36)+Math.random().toString(36).slice(2,6),created:t,count:1,seed:1+Math.floor(Math.random()*2e9)}});
@@ -737,7 +738,7 @@ function mpAgain(){if(!MP.on)return;if(MP.priv){if(MP.hostId===MP.pid){const ns=
 function mpLeave(){if(!MP.on)return;clearInterval(MP.tick);MP.refs.forEach(r=>r.off());MP.refs=[];
  try{MP.db.ref('race/rooms/'+MP.room+'/players/'+MP.pid).remove()}catch(e){}MP.on=false;MP.priv=false;MP.room=null;MP.finSent=false;$('lob').hidden=true}
 $('mp').addEventListener('click',()=>{try{ac()}catch(e){}const j=/^#join-([a-z0-9]{3,12})$/.exec(location.hash||'');if(j)frJoin(j[1]);else mpJoin()});
-$('fr').addEventListener('click',()=>{const p=$('frp');p.hidden=!p.hidden;$('fr').setAttribute('aria-expanded',String(!p.hidden))});
+$('fr').addEventListener('click',()=>{const p=$('frp');p.hidden=!p.hidden;$('fr').setAttribute('aria-expanded',String(!p.hidden));$('start').classList.toggle('frOpen',!p.hidden)});
 document.querySelectorAll('.frs button').forEach(b=>b.addEventListener('click',()=>{FR_SIZE=+b.dataset.sz;document.querySelectorAll('.frs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
 $('frGo').addEventListener('click',()=>{try{ac()}catch(e){}frCreate()});
 $('lobInvite').addEventListener('click',()=>invite(PAGE_URL+'#join-'+MP.room,'انضم لغرفتي في سباق الزرافات 🦒☕'));
@@ -2196,7 +2197,7 @@ function resInviteWire(){const b=$('resInvite'),sh=$('invS');b.onclick=()=>{cons
  $('invQR').onclick=()=>{const bx=$('invQRbox');bx.hidden=!bx.hidden;if(!bx.hidden){try{paintQR($('invQRc'),joinLink())}catch(e){}}};
  ['pointerdown','touchstart'].forEach(ev=>sh.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
 
-$('frBack').addEventListener('click',e=>{e.stopPropagation();$('frp').hidden=true;$('fr').setAttribute('aria-expanded','false');$('start').scrollTop=0;try{$('start').querySelector('.card').scrollIntoView({block:'start'})}catch(x){}});
+$('frBack').addEventListener('click',e=>{e.stopPropagation();$('frp').hidden=true;$('start').classList.remove('frOpen');$('fr').setAttribute('aria-expanded','false');$('start').scrollTop=0;try{$('start').querySelector('.card').scrollIntoView({block:'start'})}catch(x){}});
 ['pointerdown','touchstart'].forEach(ev=>$('frBack').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 setupPre();
 resize();requestAnimationFrame(step);
