@@ -11,12 +11,16 @@
 .inner{position:absolute;left:0;top:0;width:1024px;height:1366px;transform-origin:0 0}
 .inner iframe{width:1024px;height:1366px;border:0;display:block;background:#fff}
 .shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(60,20,10,.0) 0%,rgba(60,20,10,.18) 55%,rgba(60,20,10,.45) 100%)}
+#kbtn{position:fixed;top:12px;left:12px;z-index:50;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.9);color:#A83226;box-shadow:0 2px 8px rgba(110,40,30,.15);display:flex;align-items:center;justify-content:center}
+#kzone{position:fixed;top:0;left:0;width:90px;height:90px;z-index:60;display:none}
+body.kiosk #kbtn{display:none}body.kiosk #kzone{display:block}body.kiosk #stage{bottom:64px}
+#ktoast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#3A160E;color:#fff;border-radius:14px;padding:8px 16px;font-size:15px;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}#ktoast.on{opacity:.92}
 #bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
 .dot{font-family:inherit;font-size:17px;font-weight:600;border:0;border-radius:20px;padding:7px 16px;background:#fff;color:#A83226;box-shadow:0 2px 6px rgba(110,40,30,.12);transition:background .25s,color .25s}
 .dot.on{background:#A83226;color:#fff}
 .arw{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#A83226;font-size:24px;line-height:44px;box-shadow:0 2px 6px rgba(110,40,30,.12)}
 </style></head><body>
-<div id="stage"><div id="book"><div class="pg" data-i="0"><div class="face front"><div class="inner"><iframe title="الحلا" srcdoc="&lt;!DOCTYPE html&gt;
+<button id="kbtn" aria-label="عرض كامل"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div id="kzone"></div><div id="ktoast"></div><div id="stage"><div id="book"><div class="pg" data-i="0"><div class="face front"><div class="inner"><iframe title="الحلا" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -43,7 +47,7 @@ a{color:#A83226}a:hover{color:#7A2418}
 &lt;/style&gt;
 
 &lt;style&gt;html,body{margin:0;background:#fff}body{width:1024px;height:1366px;overflow:hidden}&lt;/style&gt;
-&lt;style id=&quot;hzTypo&quot;&gt;h2[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important;font-size:24px!important}span[style*=&quot;Baloo&quot;]+span{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:500!important}&lt;/style&gt;&lt;link id=&quot;hzFontL&quot; rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&amp;display=swap&quot;&gt;&lt;style id=&quot;hzFont&quot;&gt;[dir=rtl] :is(h1,h2,h3,p,span,div,li,small,b,strong):not([dir=ltr]):not([dir=ltr] *){font-family:&#x27;El Messiri&#x27;,sans-serif!important}[dir=rtl] h1:not([dir=ltr] *){font-weight:600!important}[dir=rtl] h2:not([dir=ltr] *){font-weight:600!important}[dir=rtl] p:not([dir=ltr] *){font-weight:400!important}&lt;/style&gt;&lt;/head&gt;
+&lt;style id=&quot;hzTypo&quot;&gt;h2[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important;font-size:24px!important}span[style*=&quot;Baloo&quot;]+span{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:500!important}&lt;/style&gt;&lt;link id=&quot;hzFontL&quot; rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&amp;display=swap&quot;&gt;&lt;style id=&quot;hzFont&quot;&gt;[dir=rtl] :is(h1,h2,h3,p,span,div,li,small,b,strong):not([dir=ltr]):not([dir=ltr] *){font-family:&#x27;El Messiri&#x27;,sans-serif!important}[dir=rtl] h1:not([dir=ltr] *){font-weight:600!important}[dir=rtl] h2:not([dir=ltr] *){font-weight:600!important}[dir=rtl] p:not([dir=ltr] *){font-weight:400!important}li&gt;span[style*=&quot;#7A4A3E&quot;]{width:76px!important;height:auto!important;text-align:center!important;white-space:nowrap!important;background:#FBEFEA;border-radius:9px;padding:2px 0!important;font-size:13.5px!important}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div dir=&quot;rtl&quot; style=&quot;width: 1024px; height: 1366px; position: relative; overflow: hidden; background: #FFFFFF; font-family: &#x27;Tajawal&#x27;, sans-serif; color: #3A160E&quot;&gt;
 &lt;div aria-hidden=&quot;true&quot; style=&quot;position: absolute; right: 22px; top: 190px; width: 16px; height: 3px; background: #BFDDEE&quot;&gt;&lt;/div&gt;
@@ -240,7 +244,7 @@ a{color:#A83226}a:hover{color:#7A2418}
 &lt;/style&gt;
 
 &lt;style&gt;html,body{margin:0;background:#fff}body{width:1024px;height:1366px;overflow:hidden}&lt;/style&gt;
-&lt;style id=&quot;hzTypo&quot;&gt;h2[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important;font-size:24px!important}span[style*=&quot;Baloo&quot;]+span{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:500!important}&lt;/style&gt;&lt;link id=&quot;hzFontL&quot; rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&amp;display=swap&quot;&gt;&lt;style id=&quot;hzFont&quot;&gt;[dir=rtl] :is(h1,h2,h3,p,span,div,li,small,b,strong):not([dir=ltr]):not([dir=ltr] *){font-family:&#x27;El Messiri&#x27;,sans-serif!important}[dir=rtl] h1:not([dir=ltr] *){font-weight:600!important}[dir=rtl] h2:not([dir=ltr] *){font-weight:600!important}[dir=rtl] p:not([dir=ltr] *){font-weight:400!important}&lt;/style&gt;&lt;/head&gt;
+&lt;style id=&quot;hzTypo&quot;&gt;h2[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important;font-size:24px!important}span[style*=&quot;Baloo&quot;]+span{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:500!important}&lt;/style&gt;&lt;link id=&quot;hzFontL&quot; rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&amp;display=swap&quot;&gt;&lt;style id=&quot;hzFont&quot;&gt;[dir=rtl] :is(h1,h2,h3,p,span,div,li,small,b,strong):not([dir=ltr]):not([dir=ltr] *){font-family:&#x27;El Messiri&#x27;,sans-serif!important}[dir=rtl] h1:not([dir=ltr] *){font-weight:600!important}[dir=rtl] h2:not([dir=ltr] *){font-weight:600!important}[dir=rtl] p:not([dir=ltr] *){font-weight:400!important}li&gt;span[style*=&quot;#7A4A3E&quot;]{width:76px!important;height:auto!important;text-align:center!important;white-space:nowrap!important;background:#FBEFEA;border-radius:9px;padding:2px 0!important;font-size:13.5px!important}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div dir=&quot;rtl&quot; style=&quot;width: 1024px; height: 1366px; position: relative; overflow: hidden; background: #FFFFFF; font-family: &#x27;Tajawal&#x27;, sans-serif; color: #3A160E&quot;&gt;
 &lt;div aria-hidden=&quot;true&quot; style=&quot;position: absolute; right: 22px; top: 190px; width: 16px; height: 3px; background: #BFDDEE&quot;&gt;&lt;/div&gt;
@@ -424,7 +428,7 @@ a{color:#A83226}a:hover{color:#7A2418}
 &lt;/li&gt;
 &lt;li style=&quot;display: flex; align-items: center; gap: 12px; height: 50px; border-bottom: 1.5px dashed #F2D3CC&quot;&gt;
 &lt;span aria-hidden=&quot;true&quot; style=&quot;flex: none; width: 7px; height: 16px; border-radius: 3px; background: #DA4131&quot;&gt;&lt;/span&gt;
-&lt;div style=&quot;flex: 1; display: flex; flex-direction: column; gap: 1px&quot;&gt;&lt;span style=&quot;font-size: 22px; font-weight: 700; line-height: 1.15&quot;&gt;هوت شوكلت&lt;/span&gt;&lt;/div&gt;
+&lt;div style=&quot;flex: 1; display: flex; flex-direction: column; gap: 1px&quot;&gt;&lt;span style=&quot;font-size: 22px; font-weight: 700; line-height: 1.15&quot;&gt;هوت شوكليت&lt;/span&gt;&lt;/div&gt;
 &lt;span style=&quot;flex: none; font-size: 14px; font-weight: 500; color: #7A4A3E&quot;&gt;420 سعرة&lt;/span&gt;
 &lt;span style=&quot;flex: none; width: 74px; display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; color: #A83226&quot;&gt;&lt;span style=&quot;font-family: &#x27;Baloo Bhaijaan 2&#x27;, sans-serif; font-weight: 800; font-size: 28px; line-height: 1&quot;&gt;20&lt;/span&gt;&lt;span style=&quot;font-size: 13px; font-weight: 800&quot;&gt;ر.س&lt;/span&gt;&lt;/span&gt;
 &lt;/li&gt;
@@ -1873,7 +1877,7 @@ a{color:#A83226}a:hover{color:#7A2418}
 &lt;/style&gt;
 
 &lt;style&gt;html,body{margin:0;background:#fff}body{width:1024px;height:1366px;overflow:hidden}&lt;/style&gt;
-&lt;style id=&quot;hzTypo&quot;&gt;h2[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important;font-size:32px!important}span[style*=&quot;Baloo&quot;]+span{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:500!important}&lt;/style&gt;&lt;link id=&quot;hzFontL&quot; rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&amp;display=swap&quot;&gt;&lt;style id=&quot;hzFont&quot;&gt;[dir=rtl] :is(h1,h2,h3,p,span,div,li,small,b,strong):not([dir=ltr]):not([dir=ltr] *){font-family:&#x27;El Messiri&#x27;,sans-serif!important}[dir=rtl] h1:not([dir=ltr] *){font-weight:600!important}[dir=rtl] h2:not([dir=ltr] *){font-weight:600!important}[dir=rtl] p:not([dir=ltr] *){font-weight:400!important}&lt;/style&gt;&lt;/head&gt;
+&lt;style id=&quot;hzTypo&quot;&gt;h2[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:700!important;font-size:32px!important}span[style*=&quot;Baloo&quot;]+span{font-family:&#x27;Tajawal&#x27;,sans-serif!important;font-weight:500!important}&lt;/style&gt;&lt;link id=&quot;hzFontL&quot; rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&amp;display=swap&quot;&gt;&lt;style id=&quot;hzFont&quot;&gt;[dir=rtl] :is(h1,h2,h3,p,span,div,li,small,b,strong):not([dir=ltr]):not([dir=ltr] *){font-family:&#x27;El Messiri&#x27;,sans-serif!important}[dir=rtl] h1:not([dir=ltr] *){font-weight:600!important}[dir=rtl] h2:not([dir=ltr] *){font-weight:600!important}[dir=rtl] p:not([dir=ltr] *){font-weight:400!important}li&gt;span[style*=&quot;#7A4A3E&quot;]{width:76px!important;height:auto!important;text-align:center!important;white-space:nowrap!important;background:#FBEFEA;border-radius:9px;padding:2px 0!important;font-size:13.5px!important}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div dir=&quot;rtl&quot; style=&quot;width: 1024px; height: 1366px; position: relative; overflow: hidden; background: #FFFFFF; font-family: &#x27;Tajawal&#x27;, sans-serif; color: #3A160E&quot;&gt;
 &lt;div aria-hidden=&quot;true&quot; style=&quot;position: absolute; right: 22px; top: 190px; width: 16px; height: 3px; background: #BFDDEE&quot;&gt;&lt;/div&gt;
@@ -3397,4 +3401,14 @@ dots.forEach((d,i)=>d.onclick=()=>go(i,i>cur?1:-1));
 addEventListener('message',e=>{if(e.data&&e.data.hz==='flip')(e.data.dir>0?next:prev)()});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
 let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)(dx>0?next:prev)()},{passive:true});
+
+const KB=document.getElementById('kbtn'),KZ=document.getElementById('kzone'),KT=document.getElementById('ktoast');
+function toast(t){KT.textContent=t;KT.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>KT.classList.remove('on'),2200)}
+function fsOn(){const d=document.documentElement;try{const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f)f.call(d)}catch(e){}}
+function fsOff(){try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+function kiosk(on){document.body.classList.toggle('kiosk',on);try{localStorage.setItem('hzKiosk',on?'1':'')}catch(e){}}
+KB.onclick=()=>{kiosk(true);fsOn();toast('وضع العرض — للخروج اضغط ٣ مرات في الزاوية العلوية اليسرى')};
+let taps=[];KZ.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<1200);taps.push(t);if(taps.length>=3){taps=[];kiosk(false);fsOff();toast('خرجت من وضع العرض')}});
+try{if(localStorage.getItem('hzKiosk'))kiosk(true)}catch(e){}
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
 </script></body></html>
