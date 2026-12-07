@@ -1,7 +1,19 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache"><title>منيو هزف — معاينة</title>
-<style>html,body{margin:0;background:#FDF0EC;font-family:Tajawal,sans-serif}.note{text-align:center;color:#A83226;font-weight:700;padding:12px}.pg{position:relative;width:100%;max-width:1024px;margin:0 auto 18px;aspect-ratio:1024/1366;overflow:hidden;box-shadow:0 8px 24px rgba(150,32,39,.15)}
-.pg iframe{position:absolute;left:0;top:0;width:1024px;height:1366px;border:0;transform-origin:0 0;background:#fff}</style></head><body><div class="note">معاينة — لم تُعتمد بعد</div>
-<div class="pg"><iframe title="الحلا" srcdoc="&lt;!DOCTYPE html&gt;
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache"><title>منيو هزف</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&display=swap">
+<style>html,body{margin:0;height:100%;background:#F6E4DE;font-family:'El Messiri',sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;left:0;right:0;top:0;bottom:64px;display:flex;align-items:center;justify-content:center;perspective:2600px}
+#book{position:relative}
+.pg{position:absolute;inset:0;visibility:hidden;transform-origin:0 50%;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;box-shadow:0 18px 50px rgba(110,40,30,.22);border-radius:6px;overflow:hidden}
+.pg.cur{visibility:visible;z-index:2}
+.inner{position:absolute;left:0;top:0;width:1024px;height:1366px;transform-origin:0 0}
+.inner iframe{width:1024px;height:1366px;border:0;display:block;background:#fff}
+.shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(60,20,10,.0) 0%,rgba(60,20,10,.18) 55%,rgba(60,20,10,.45) 100%)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+.dot{font-family:inherit;font-size:17px;font-weight:600;border:0;border-radius:20px;padding:7px 16px;background:#fff;color:#A83226;box-shadow:0 2px 6px rgba(110,40,30,.12);transition:background .25s,color .25s}
+.dot.on{background:#A83226;color:#fff}
+.arw{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#A83226;font-size:24px;line-height:44px;box-shadow:0 2px 6px rgba(110,40,30,.12)}
+</style></head><body>
+<div id="stage"><div id="book"><div class="pg" data-i="0"><div class="inner"><iframe title="الحلا" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -191,9 +203,14 @@ document.querySelectorAll(&#x27;img.hzz&#x27;).forEach(im=&gt;{im.addEventListen
 z.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();close()});
 addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)close()});addEventListener(&#x27;scroll&#x27;,()=&gt;{if(cur)close()},{passive:true});
 document.addEventListener(&#x27;contextmenu&#x27;,e=&gt;{if(e.target.tagName===&#x27;IMG&#x27;)e.preventDefault()});document.addEventListener(&#x27;dragstart&#x27;,e=&gt;e.preventDefault())}
-if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLoaded&#x27;,init);else init()})();&lt;/script&gt;&lt;/body&gt;
+if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLoaded&#x27;,init);else init()})();&lt;/script&gt;&lt;script id=&quot;hzSwipe&quot;&gt;(function(){let x0=0,y0=0,t0=0,ok=false;
+addEventListener(&#x27;touchstart&#x27;,e=&gt;{const z=document.getElementById(&#x27;hzZ&#x27;);ok=!(z&amp;&amp;z.classList.contains(&#x27;on&#x27;))&amp;&amp;e.touches.length===1;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
+addEventListener(&#x27;touchend&#x27;,e=&gt;{if(!ok)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)&gt;50&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4&amp;&amp;Date.now()-t0&lt;900){parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&lt;0?1:-1},&#x27;*&#x27;)}},{passive:true});
+let mx=null;addEventListener(&#x27;mousedown&#x27;,e=&gt;{mx=[e.clientX,e.clientY]});addEventListener(&#x27;mouseup&#x27;,e=&gt;{if(!mx)return;const dx=e.clientX-mx[0],dy=e.clientY-mx[1];mx=null;if(Math.abs(dx)&gt;80&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4)parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&lt;0?1:-1},&#x27;*&#x27;)});
+addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe></div><div class="pg"><iframe title="المشروبات" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="shade"></div></div>
+<div class="pg" data-i="1"><div class="inner"><iframe title="المشروبات" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -1819,9 +1836,14 @@ document.querySelectorAll(&#x27;img.hzz&#x27;).forEach(im=&gt;{im.addEventListen
 z.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();close()});
 addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)close()});addEventListener(&#x27;scroll&#x27;,()=&gt;{if(cur)close()},{passive:true});
 document.addEventListener(&#x27;contextmenu&#x27;,e=&gt;{if(e.target.tagName===&#x27;IMG&#x27;)e.preventDefault()});document.addEventListener(&#x27;dragstart&#x27;,e=&gt;e.preventDefault())}
-if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLoaded&#x27;,init);else init()})();&lt;/script&gt;&lt;/body&gt;
+if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLoaded&#x27;,init);else init()})();&lt;/script&gt;&lt;script id=&quot;hzSwipe&quot;&gt;(function(){let x0=0,y0=0,t0=0,ok=false;
+addEventListener(&#x27;touchstart&#x27;,e=&gt;{const z=document.getElementById(&#x27;hzZ&#x27;);ok=!(z&amp;&amp;z.classList.contains(&#x27;on&#x27;))&amp;&amp;e.touches.length===1;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
+addEventListener(&#x27;touchend&#x27;,e=&gt;{if(!ok)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)&gt;50&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4&amp;&amp;Date.now()-t0&lt;900){parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&lt;0?1:-1},&#x27;*&#x27;)}},{passive:true});
+let mx=null;addEventListener(&#x27;mousedown&#x27;,e=&gt;{mx=[e.clientX,e.clientY]});addEventListener(&#x27;mouseup&#x27;,e=&gt;{if(!mx)return;const dx=e.clientX-mx[0],dy=e.clientY-mx[1];mx=null;if(Math.abs(dx)&gt;80&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4)parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&lt;0?1:-1},&#x27;*&#x27;)});
+addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe></div><div class="pg"><iframe title="صباح هزف" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="shade"></div></div>
+<div class="pg" data-i="2"><div class="inner"><iframe title="صباح هزف" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -3343,7 +3365,33 @@ document.querySelectorAll(&#x27;img.hzz&#x27;).forEach(im=&gt;{im.addEventListen
 z.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();close()});
 addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)close()});addEventListener(&#x27;scroll&#x27;,()=&gt;{if(cur)close()},{passive:true});
 document.addEventListener(&#x27;contextmenu&#x27;,e=&gt;{if(e.target.tagName===&#x27;IMG&#x27;)e.preventDefault()});document.addEventListener(&#x27;dragstart&#x27;,e=&gt;e.preventDefault())}
-if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLoaded&#x27;,init);else init()})();&lt;/script&gt;&lt;/body&gt;
+if(document.readyState===&#x27;loading&#x27;)addEventListener(&#x27;DOMContentLoaded&#x27;,init);else init()})();&lt;/script&gt;&lt;script id=&quot;hzSwipe&quot;&gt;(function(){let x0=0,y0=0,t0=0,ok=false;
+addEventListener(&#x27;touchstart&#x27;,e=&gt;{const z=document.getElementById(&#x27;hzZ&#x27;);ok=!(z&amp;&amp;z.classList.contains(&#x27;on&#x27;))&amp;&amp;e.touches.length===1;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
+addEventListener(&#x27;touchend&#x27;,e=&gt;{if(!ok)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)&gt;50&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4&amp;&amp;Date.now()-t0&lt;900){parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&lt;0?1:-1},&#x27;*&#x27;)}},{passive:true});
+let mx=null;addEventListener(&#x27;mousedown&#x27;,e=&gt;{mx=[e.clientX,e.clientY]});addEventListener(&#x27;mouseup&#x27;,e=&gt;{if(!mx)return;const dx=e.clientX-mx[0],dy=e.clientY-mx[1];mx=null;if(Math.abs(dx)&gt;80&amp;&amp;Math.abs(dx)&gt;Math.abs(dy)*1.4)parent.postMessage({hz:&#x27;flip&#x27;,dir:dx&lt;0?1:-1},&#x27;*&#x27;)});
+addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowLeft&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:1},&#x27;*&#x27;);if(e.key===&#x27;ArrowRight&#x27;)parent.postMessage({hz:&#x27;flip&#x27;,dir:-1},&#x27;*&#x27;)});})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe></div>
-<script>function fit(){document.querySelectorAll('.pg').forEach(d=>{d.querySelector('iframe').style.transform='scale('+(d.clientWidth/1024)+')'})}addEventListener('resize',fit);fit();</script></body></html>
+"></iframe></div><div class="shade"></div></div>
+</div></div>
+<div id="bar"><button class="arw" id="prev" aria-label="السابقة">›</button><button class="dot" data-i="0" aria-label="الحلا">الحلا</button><button class="dot" data-i="1" aria-label="المشروبات">المشروبات</button><button class="dot" data-i="2" aria-label="صباح هزف">صباح هزف</button><button class="arw" id="next" aria-label="التالية">‹</button></div>
+<script>
+const book=document.getElementById('book'),pgs=[...document.querySelectorAll('.pg')],dots=[...document.querySelectorAll('.dot')],n=pgs.length;let cur=0,busy=false;
+function fit(){const st=document.getElementById('stage');const s=Math.min((st.clientWidth-16)/1024,(st.clientHeight-16)/1366);book.style.width=1024*s+'px';book.style.height=1366*s+'px';pgs.forEach(p=>p.querySelector('.inner').style.transform='scale('+s+')')}
+addEventListener('resize',fit);fit();
+function mark(){pgs.forEach((p,i)=>p.classList.toggle('cur',i===cur));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))}mark();
+const D=750,E='cubic-bezier(.45,.05,.25,1)';
+function go(to,dir){if(busy||to===cur)return;busy=true;const a=pgs[cur],b=pgs[to];
+ if(dir>0){b.style.visibility='visible';b.style.zIndex=1;a.style.zIndex=3;
+  a.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-178deg)'}],{duration:D,easing:E});
+  a.querySelector('.shade').animate([{opacity:0},{opacity:1,offset:.5},{opacity:.2}],{duration:D,easing:E});
+ }else{b.style.visibility='visible';b.style.zIndex=3;a.style.zIndex=1;
+  b.animate([{transform:'rotateY(-178deg)'},{transform:'rotateY(0deg)'}],{duration:D,easing:E});
+  b.querySelector('.shade').animate([{opacity:.2},{opacity:1,offset:.5},{opacity:0}],{duration:D,easing:E});}
+ setTimeout(()=>{a.style.visibility='';a.style.zIndex='';b.style.visibility='';b.style.zIndex='';cur=to;mark();busy=false},D);}
+const next=()=>go((cur+1)%n,1),prev=()=>go((cur-1+n)%n,-1);
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+dots.forEach((d,i)=>d.onclick=()=>go(i,i>cur?1:-1));
+addEventListener('message',e=>{if(e.data&&e.data.hz==='flip')(e.data.dir>0?next:prev)()});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')next();if(e.key==='ArrowRight')prev()});
+let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)(dx<0?next:prev)()},{passive:true});
+</script></body></html>
