@@ -88,7 +88,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .ic svg{width:30px;height:30px}.ic:focus-visible{outline:3px solid #C83A62;outline-offset:2px}
 .ic[aria-pressed=true]{background:#C83A62;color:#fff;box-shadow:inset 0 -6px 0 #9E2A4C}
 #myQRbox{margin:10px auto 0}#myQRbox[hidden]{display:none}
-</style></head><body>
+</style><style>#mp{font-size:34px!important;line-height:1}#go{display:grid;place-items:center}#go svg{width:34px;height:34px}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -295,7 +295,7 @@ h1{font-size:44px}h2{font-size:34px}
   <label class="mpname" for="pname">اسمك في السباق</label>
   <div class="nmrow"><input class="mpin" id="pname" maxlength="12" placeholder="اكتب اسمك" autocomplete="nickname"><span id="nmMark" aria-live="polite"></span></div>
   <small id="nmMsg"></small>
-  <button class="go" id="mp" type="button">سباق جماعي أونلاين 🌍</button>
+  <button class="go" id="mp" type="button" aria-label="سباق جماعي أونلاين">🌍</button>
   <button class="go fr" id="fr" type="button" aria-expanded="false" aria-label="العب مع أصدقائك">👥</button>
   <div class="qrbox" id="preBox" hidden><p id="preHint" hidden>اكتب اسمك فوق عشان يطلع كودك الخاص</p><canvas id="preQR" width="220" height="220" aria-label="كود الغرفة"></canvas><b>امسح لدخول الغرفة واللعب 📷</b><small>صاحبك يوجّه كاميرا جواله على الكود ويدخل معك</small></div>
   <div class="frp" id="frp" hidden>
@@ -308,7 +308,7 @@ h1{font-size:44px}h2{font-size:34px}
    <p class="mpnote" id="myQRnote"></p>
   </div>
   <p class="mpnote" id="mpnote"></p>
-  <button class="go alt" id="go" type="button">ابدأ السباق</button>
+  <button class="go alt" id="go" type="button" aria-label="ابدأ السباق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg></button>
   
   <ol id="lb1" hidden></ol>
   <button class="sec" id="plain1" type="button" hidden>سباق عادي بدون تحدي</button>
@@ -811,8 +811,8 @@ $('cp').addEventListener('click',async()=>{const v=$('lnk').value;try{await navi
 try{$('nm').value=localStorage.getItem('hazaf-name')||''}catch(e){}
 
 function readHash(){challenge=dec(location.hash);
- if(challenge){$('startMsg').textContent=challenge.name+' تحداك! خلّص السباق بوقت '+challenge.time.toFixed(1)+' ثانية. زرافته الشفافة تركض معك على نفس المسار، تقدر تسبقها؟';$('go').textContent='سابقه الحين'}
- else{$('startMsg').textContent='سابق زرافات هزف لين خط النهاية. اضغط في أي مكان عشان تقفز، واضغط مرتين للقفزة العالية.';$('go').textContent='ابدأ السباق'}
+ if(challenge){$('startMsg').textContent=challenge.name+' تحداك! خلّص السباق بوقت '+challenge.time.toFixed(1)+' ثانية. زرافته الشفافة تركض معك على نفس المسار، تقدر تسبقها؟';$('go').setAttribute('aria-label','سابقه الحين')}
+ else{$('startMsg').textContent='سابق زرافات هزف لين خط النهاية. اضغط في أي مكان عشان تقفز، واضغط مرتين للقفزة العالية.';$('go').setAttribute('aria-label','ابدأ السباق')}
  $('plain1').hidden=!challenge}
 readHash();addEventListener('hashchange',()=>{readHash();if(st.mode==='ready'||st.mode==='done'){$('res').hidden=true;$('start').hidden=false}});
 const plain=()=>{challenge=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}newRace()};
