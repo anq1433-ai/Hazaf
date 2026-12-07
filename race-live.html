@@ -31,11 +31,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chip.lt{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red),inset 0 -5px 0 var(--red)}
 .mute{pointer-events:auto;cursor:pointer;border:0;margin-inline-start:auto;background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px #E7B9B2,inset 0 -5px 0 #E7B9B2;min-width:56px;display:grid;place-items:center}
 .mute svg{width:24px;height:24px}.mute .off{display:none}.mute[aria-pressed=true] .on{display:none}.mute[aria-pressed=true] .off{display:inline}
-.item{position:absolute;z-index:2;left:max(4vw,14px,env(safe-area-inset-left,0px));bottom:calc(var(--bh,60px) + 12px);width:92px;height:92px;border-radius:26px;border:0;cursor:pointer;background:#fff;color:var(--red);box-shadow:inset 0 0 0 3px var(--red),inset 0 -7px 0 var(--red),0 6px 18px #A8322633;display:grid;place-items:center;align-content:center;gap:0;padding:6px}
-.item svg{width:46px;height:46px}.item small{font-size:13px;font-weight:700;line-height:1.1}
+.item{position:absolute;z-index:2;left:max(4vw,14px,env(safe-area-inset-left,0px));bottom:calc(var(--bh,60px) + 200px);width:70px;height:70px;border-radius:20px;border:0;cursor:pointer;background:#fff;color:var(--red);box-shadow:inset 0 0 0 3px var(--red),inset 0 -7px 0 var(--red),0 6px 18px #A8322633;display:grid;place-items:center;align-content:center;gap:0;padding:6px}
+.item svg{width:34px;height:34px}.item small{font-size:11px;font-weight:700;line-height:1.1}
 .item.empty{opacity:.55;box-shadow:inset 0 0 0 3px #E7B9B2,inset 0 -7px 0 #E7B9B2}
 .item.ready{animation:pulse .9s ease-in-out infinite}
-@media (max-height:460px){.item{width:70px;height:70px;border-radius:20px}.item svg{width:34px;height:34px}}
+@media (max-height:560px){.item{bottom:calc(var(--bh,60px) + 120px);width:58px;height:58px;border-radius:16px}.item svg{width:28px;height:28px}}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .item:focus-visible,.mute:focus-visible,.go:focus-visible,.sec:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 </style>
@@ -125,6 +125,7 @@ h1{font-size:44px}h2{font-size:34px}
    </div>
   </div>
   <button class="go" id="again" type="button">سباق جديد</button>
+  <button class="go alt" id="home" type="button">الصفحة الرئيسية</button>
   <button class="sec" id="plain2" type="button" hidden>سباق عادي بدون تحدي</button>
  </div>
 </div>
@@ -513,7 +514,7 @@ function showResults(){const m=me(),list=runners.map(r=>({r,t:r.fin!==null?r.fin
   const n=document.createElement('span');n.className='n';n.textContent=i+1;n.style.background=e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc;
   const nm=document.createElement('span');nm.textContent=e.r===m?'أنت':e.r.name;const t=document.createElement('span');t.className='t';t.textContent=e.t.toFixed(1)+' ث';
   li.append(n,nm,t);ol.append(li)});
- $('again').textContent=MP.on?'سباق جماعي جديد 🌍':challenge?'عيد التحدي':'سباق جديد';$('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=MP.on;
+ $('again').textContent=MP.on?'العب مرة ثانية 🌍':challenge?'عيد التحدي':'العب مرة ثانية';$('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=MP.on;
 
  {const won=p===1,ba=list.find(e=>e.r.name==='الباريستا'),beatB=ba&&list.indexOf(ba)>list.findIndex(e=>e.r===m),S2=STAGES[THEME];
   HZX.prog('races',1);if(won){HZX.prog('win',1);HZX.collect(S2.id)}if(beatB)HZX.prog('barista',1);if(m.fin<48)HZX.prog('fast',1);HZX.collect('box');HZX.addXp(won?600:Math.max(150,400-p*80));
@@ -536,6 +537,7 @@ function readHash(){challenge=dec(location.hash);
 readHash();addEventListener('hashchange',()=>{readHash();if(st.mode==='ready'||st.mode==='done'){$('res').hidden=true;$('start').hidden=false}});
 const plain=()=>{challenge=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}newRace()};
 $('go').addEventListener('click',()=>{try{ac()}catch(e){}mpLeave();newRace()});
+$('home').addEventListener('click',()=>{if(typeof mpLeave==='function')mpLeave();$('res').hidden=true;st.mode='ready';$('start').hidden=false});
 $('again').addEventListener('click',()=>{if(MP.on){mpLeave();mpJoin()}else newRace()});$('plain1').addEventListener('click',plain);$('plain2').addEventListener('click',plain);
 $('mute').addEventListener('click',e=>{e.stopPropagation();setMute(!muted)});
 const useMine=e=>{e.preventDefault();e.stopPropagation();if(st.mode==='play'&&me())useItem(me())};
