@@ -51,7 +51,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .lbl li{background:#fff!important;border-inline-start:5px solid #E7B9B2}
 .lbl li:nth-child(1){border-color:#E2A13A}.lbl li:nth-child(2){border-color:#A8A3A0}.lbl li:nth-child(3){border-color:#B5703A}
 .lbl li.me{background:#FBE3E6!important}
-</style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style></head><body>
+</style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style><style id="hzLeg2">.legend{display:grid;gap:8px}.legend li{justify-content:center;padding:6px!important;background:#fff!important;box-shadow:inset 0 0 0 2px #F2D3CC}.legend li img{width:100%;max-width:260px;height:auto;display:block}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -386,7 +386,7 @@ return{init,startRun,prog,collect,addXp,skin,earn,chal,chalHTML,albumHTML,streak
 <script>
 {
 const $=id=>document.getElementById(id);
-const cv=$('c'),ctx=cv.getContext('2d'),stage=$('stage');
+const cv=$('c'),stage=$('stage');let ctx=cv.getContext('2d');
 const SHARE_BASE=/^https?:$/.test(location.protocol)&&!/(claude\.ai|claudeusercontent\.com|anthropic)/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/VugtawHzvtNvUNfUHsQp9G';
 const R=['#DA4131','#D63F6A','#A34D66','#A83226','#C83A62','#FF5545','#EF6B5A','#E07AAA','#E58A7A','#F2A094'];
 const BAND=['#DA4131','#E2533A','#D63F6A','#A83226','#C8402C','#C83A62','#E0483A','#A34D66'];
@@ -771,6 +771,35 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||HZX.isOpen())return;
  if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(st.mode==='play'&&me().fin===null)jump(me())}
  if(e.code==='KeyX'||e.code==='ArrowRight'){e.preventDefault();if(st.mode==='play')useItem(me())}});
+/* picture legend: drawn with the game's own giraffe */
+const LEGPIC=(()=>{
+ const g2=(x,gr,s,ph,air)=>giraffe(x,gr,s,ph,air,'#C83A62','#7E3B3A');
+ function pic(fn){const c=document.createElement('canvas');c.width=480;c.height=240;const keep=ctx;ctx=c.getContext('2d');ctx.save();ctx.scale(2,2);try{fn()}catch(e){console.warn(e)}ctx.restore();ctx=keep;return c.toDataURL()}
+ const line=(x1,y1,x2,y2,c,w,d)=>{ctx.save();ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';if(d)ctx.setLineDash(d);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()};
+ const arrow=(x1,x2,y,c)=>{line(x1,y,x2-10,y,c,9);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y);ctx.lineTo(x2-18,y-14);ctx.lineTo(x2-18,y+14);ctx.closePath();ctx.fill()};
+ const speed=(x,y)=>{[[0,0,46],[12,16,40],[0,32,46]].forEach(([a,b,l])=>line(x+a,y+b,x+a+l,y+b,'#DA4131',6));ctx.fillStyle='#F2D3CC';[[50,62,7],[38,66,5],[62,67,5]].forEach(([a,b,r])=>{ctx.beginPath();ctx.arc(x+a,y+b,r,0,7);ctx.fill()})};
+ const star=(x,y,r)=>{ctx.fillStyle='#E2A13A';ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*0.38:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fill()};
+ const shield=(x,y,s,col)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.beginPath();ctx.moveTo(24,0);ctx.lineTo(48,8);ctx.lineTo(48,30);ctx.quadraticCurveTo(48,52,24,64);ctx.quadraticCurveTo(0,52,0,30);ctx.lineTo(0,8);ctx.closePath();ctx.fillStyle='#FBE3E6';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=col;ctx.stroke();ctx.restore()};
+ const frame=(x,y,w,h,col)=>{ctx.save();ctx.fillStyle='#EAF1F5';ctx.strokeStyle=col;ctx.lineWidth=5;ctx.setLineDash([14,8]);ctx.beginPath();ctx.roundRect(x,y,w,h,22);ctx.fill();ctx.stroke();ctx.restore()};
+ const bean=(x,y)=>rot(x,y,0.5,()=>{ctx.fillStyle='#7A2E1E';ctx.beginPath();ctx.ellipse(0,0,13,9,0,0,7);ctx.fill();rect(-9,-1.5,18,3,'#E58A7A')});
+ const fallen=(x,top,s)=>{ctx.save();ctx.translate(x,top);ctx.rotate(Math.PI);g2(-165*s,0,s,0.6,false);ctx.restore()};
+ const P={
+  boost:()=>{speed(4,44);g2(26,118,0.22,0.9,false);hzCup(150,14,26,32,1,'#C83A62');hzCup(184,14,26,32,1,'#E2533A');arrow(150,232,84,'#C83A62')},
+  bean:()=>{g2(-8,118,0.2,0.4,false);ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=4;ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(60,30);ctx.quadraticCurveTo(120,-12,182,30);ctx.stroke();ctx.restore();ctx.fillStyle='#C83A62';ctx.beginPath();ctx.moveTo(190,40);ctx.lineTo(170,34);ctx.lineTo(186,20);ctx.closePath();ctx.fill();bean(122,8);fallen(200,34,0.17);star(160,30,10);star(236,40,9);star(170,100,7)},
+  shield:()=>{shield(6,26,1,'#3F718C');hzCup(17,44,26,32,1,'#3F718C');arrow(62,108,58,'#3F718C');frame(114,4,122,112,'#3F718C');g2(175-165*0.2,112,0.2,0,false)}
+ };
+ if(typeof drawItem==='function'){
+  const item=(k,x,y,s)=>drawItem({k,x,y,s});
+  P.cups=()=>{g2(-6,104,0.2,0,true);ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=4;ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(108,80);ctx.quadraticCurveTo(170,20,236,80);ctx.stroke();ctx.restore();hzCup(112,50,24,30,1,'#DA4131');hzCup(158,22,24,30,1,'#C83A62');hzCup(204,50,24,30,1,'#3F718C')};
+  P.feta=()=>{g2(0,118,0.22,0.9,false);item('feta',130,22,56);ctx.fillStyle='#A83226';ctx.beginPath();ctx.roundRect(196,40,40,30,15);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font="18px 'Lalezar',sans-serif";ctx.fillText('+50',216,57);ctx.textBaseline='alphabetic'};
+  P.acai=()=>{speed(4,44);g2(26,118,0.22,0.9,false);item('acai',160,6,48);arrow(150,232,92,'#C83A62')};
+  P.cheese=()=>{shield(6,26,1,'#3F718C');item('cheese',12,40,36);arrow(62,108,58,'#3F718C');frame(114,4,122,112,'#3F718C');g2(175-165*0.2,112,0.2,0,false)};
+ }
+ return k=>pic(P[k]);
+})();
+function fillLegend(el,keys){if(!el)return;el.innerHTML=keys.map(([k,n])=>`<li><img alt="${n}" src="${LEGPIC(k)}"></li>`).join('')}
+
+const _lg=()=>fillLegend(document.getElementById('legend'),[['boost','قهوة دبل'],['bean','حبة بن'],['shield','درع الكوب']]);_lg();try{document.fonts.ready.then(_lg)}catch(e){}
 resize();requestAnimationFrame(step);
 }
 </script>
