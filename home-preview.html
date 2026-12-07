@@ -86,6 +86,18 @@ footer small{display:block;margin-top:6px;font-size:13px}
 h2{margin-top:22px}
 @media(max-width:700px){.sec{grid-template-columns:minmax(0,1fr)}.sec>.card:last-child:nth-child(odd){width:auto}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{width:280px}.top h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.champ{max-width:460px;margin:14px auto 4px;padding:0 14px}
+.champ .box{background:#fff;border-radius:24px;box-shadow:0 8px 0 var(--line),0 14px 26px rgba(150,32,39,.12);padding:14px 14px 16px;text-decoration:none;display:block;color:inherit}
+.champ h3{margin:0 0 10px;text-align:center;font:400 26px/1.2 'Lalezar','Tajawal',sans-serif;color:var(--dr)}
+.champ ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.champ li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:7px 12px;font-weight:800}
+.champ li .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:#C83A62;font-size:16px}
+.champ li:nth-child(1) .n{background:#E9A63A}.champ li:nth-child(2) .n{background:#9AA3AD}.champ li:nth-child(3) .n{background:#B87333}
+.champ li .nm{font-size:17px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.champ li .pt{color:var(--dr);font-size:17px;direction:ltr}
+.champ li.one{grid-template-columns:1fr;text-align:center;color:var(--mut)}
+.champ .go{display:block;text-align:center;margin-top:10px;color:var(--mut);font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -95,6 +107,7 @@ h2{margin-top:22px}
 </header>
 <div class="intro"><h1>هزف — قهوة مختصة</h1><p>من الخرج — قهوة وحلا ولعب وفن بأسلوب هزف</p></div>
 
+<section class="champ"><a class="box" href="/game/"><h3>🏆 الأبطال</h3><ol id="champList"><li class="one">جاري التحميل…</li></ol><span class="go">العب «اجمع هزف» وادخل القائمة ←</span></a></section>
 <nav class="nav" aria-label="الأقسام" role="tablist">
   <a href="#photos" data-t="photos" role="tab">صور المنتجات</a>
   <a href="#menu" data-t="menu" role="tab">المنيو</a>
@@ -207,6 +220,11 @@ show();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 })();
+</script>
+<script>
+(async()=>{const L=document.getElementById('champList');const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{const r=await fetch('https://lymbjsfstfzhyfjajlge.supabase.co/rest/v1/game_scores?select=name,score&order=score.desc,updated_at.asc&limit=4',{headers:{apikey:'sb_publishable__EGeWxr6_I5nduearpy2TA_aq-FaZOu'}});if(!r.ok)throw 0;const d=await r.json();
+L.innerHTML=d.length?d.map((x,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(x.name)}</span><span class="pt">${x.score}</span></li>`).join(''):'<li class="one">كن أول بطل!</li>'}catch(e){L.innerHTML='<li class="one">كن أول بطل!</li>'}})();
 </script>
 </body>
 </html>
