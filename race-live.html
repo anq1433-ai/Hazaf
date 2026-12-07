@@ -67,7 +67,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .mute.exit{margin-inline-start:12px}
 .item{bottom:calc((var(--bh,60px) - 8px)/2 - 35px)!important}
 @media (max-height:560px){.item{bottom:calc((var(--bh,60px) - 8px)/2 - 29px)!important}}
-#bar{position:fixed;left:max(4vw,14px,env(safe-area-inset-left,0px));right:max(4vw,14px,env(safe-area-inset-right,0px));top:var(--bart,40%);z-index:2}
+#bar{position:fixed;left:max(4vw,14px,env(safe-area-inset-left,0px));right:max(4vw,14px,env(safe-area-inset-right,0px));top:var(--bart,50%);z-index:2;opacity:.55}
 </style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
@@ -478,7 +478,7 @@ try{muted=localStorage.getItem('hazaf-mute')==='1'}catch(e){}setMute(muted);
 
 /* ---- layout ---- */
 function resize(){const r=stage.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;
- GY=H-(8+(Math.max(56,H*0.2)-8)/2);BH=H-GY-8;stage.style.setProperty('--bh',(H-GY)+'px');U=Math.max(0.32,Math.min(1,W*0.8/620,(GY-120)/330));stage.style.setProperty('--bart',Math.max(150,GY-474*0.36*U-78)+'px');draw()}
+ GY=H-(8+(Math.max(56,H*0.2)-8)/2);BH=H-GY-8;stage.style.setProperty('--bh',(H-GY)+'px');U=Math.max(0.32,Math.min(1,W*0.8/620,(GY-120)/330));stage.style.setProperty('--bart',Math.round(H*0.5-8)+'px');draw()}
 new ResizeObserver(resize).observe(stage);
 
 function rect(x,y,w,h,c,a=1,r=0){ctx.globalAlpha=a;ctx.fillStyle=c;if(r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}else ctx.fillRect(x,y,w,h);ctx.globalAlpha=1}
