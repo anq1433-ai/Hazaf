@@ -624,7 +624,7 @@ async function _fb(){if(MP.db)return MP.db;if(!window.firebase){await loadJS('ht
  MP.db.ref('.info/serverTimeOffset').on('value',s=>{MP.off=s.val()||0});return MP.db}
 function guestName(){let g='';try{g=localStorage.getItem('hazaf-guest')||''}catch(e){}if(!g){g='HAZAF '+(1+Math.floor(Math.random()*99));try{localStorage.setItem('hazaf-guest',g)}catch(e){}}return g}
 const nameOf=()=>(($('pname').value||'').replace(/[\u0000-\u001f<>]/g,'').trim()||guestName()).slice(0,12);
-const PAGE_URL=/^https?:$/.test(location.protocol)&&!/(claude\.ai|claudeusercontent\.com)/.test(location.hostname)?location.origin+location.pathname:'https://anq1433-ai.github.io/Hazaf/race.html';
+const PAGE_URL=/^https?:$/.test(location.protocol)&&!/(claude\.ai|claudeusercontent\.com)/.test(location.hostname)?location.origin+location.pathname:'https://hazafart.com/race.html';
 async function invite(url,txt){url=url||PAGE_URL;txt=txt||'تعال نتسابق في سباق الزرافات 🦒☕';
  try{if(navigator.share){await navigator.share({title:'سباق الزرافات',text:txt,url});return true}}catch(e){if(e&&e.name==='AbortError')return false}
  try{await navigator.clipboard.writeText(txt+' '+url);alertNote('انسخ الرابط ✓ — الصقه في سناب أو واتساب أو انستقرام')}catch(e){alertNote(url)}return true}
@@ -2184,4 +2184,6 @@ setupPre();
 resize();requestAnimationFrame(step);
 }
 </script>
-</body></html>
+<!--hz-home--><style>#hzHome{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:99990;display:flex;align-items:center;justify-content:center;width:50px;height:46px;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(110,40,30,.18);text-decoration:none;-webkit-tap-highlight-color:transparent}#hzHome svg{width:38px;height:36px;display:block}#hzHome[hidden]{display:none}</style>
+<a id="hzHome" href="/" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 38 36" aria-hidden="true"><rect x="7" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="23" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="2" y="5" width="34" height="29" rx="5" fill="#D3293A"/><rect x="2" y="27" width="34" height="7" rx="3" fill="#962027" opacity=".55"/><path d="M19 10 9 18h3v8h5v-5h4v5h5v-8h3z" fill="#fff"/></svg></a>
+<script>(function(){var h=document.getElementById('hzHome');var ids=["start","lob","res","scan"];if(!ids.length)return;function u(){var v=ids.some(function(i){var e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none';});h.hidden=!v;}u();setInterval(u,400);})();</script><!--/hz-home--></body></html>

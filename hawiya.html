@@ -170,8 +170,8 @@ const S=[
   {ar:'ورق الزبدة',en:'BUTTER PAPER',meta:'نقشة شبه شفافة',img:true,pdfs:[['ورقة 30×30 سم','HAZAF_butter_paper_30x30cm.pdf'],['نقشة متكررة','HAZAF_butter_paper_REPEAT_160x80mm.pdf']]}
  ]},
  {id:'games',t:'الألعاب',items:[
-  {ar:'اجمع هزف',en:'COLLECT HAZAF',meta:'اقفز واجمع هزف',hero:'hero1',game:'https://anq1433-ai.github.io/Hazaf/?v=c75',qr:'game1',pages:['game1'],w:430,h:860,file:'Hazaf_Game_Cup_Collector'},
-  {ar:'سباق الزرافات',en:'GIRAFFE RACE',hero:'hero2',meta:'سباق الزرافات — العب مع أصدقائك',game:'https://anq1433-ai.github.io/Hazaf/race.html?v=c75',qr:'game2',pages:['game2'],w:430,h:860,file:'Hazaf_Game_Race'}
+  {ar:'اجمع هزف',en:'COLLECT HAZAF',meta:'اقفز واجمع هزف',hero:'hero1',game:'https://hazafart.com/game/',qr:'game1',pages:['game1'],w:430,h:860,file:'Hazaf_Game_Cup_Collector'},
+  {ar:'سباق الزرافات',en:'GIRAFFE RACE',hero:'hero2',meta:'سباق الزرافات — العب مع أصدقائك',game:'https://hazafart.com/race.html',qr:'game2',pages:['game2'],w:430,h:860,file:'Hazaf_Game_Race'}
  ]},
  {id:'old',t:'نسخ سابقة',items:[
   {ar:'الحلا — نسخة الصحون',en:'DESSERTS · PLATES',meta:'صفحة الحلا على الصحون الستيل قبل صور الصينية',pages:['m_ar3s'],w:1024,h:1366,sc:2.4,file:'Hazaf_Desserts_Plates.pdf'},
@@ -491,5 +491,7 @@ main{max-width:1060px}
 @media(max-width:820px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.sec{grid-template-columns:minmax(0,1fr)}.sec>.card:last-child:nth-child(odd){width:auto}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{width:280px!important}}
 </style>
-</body>
+<!--hz-home--><style>#hzHome{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:99990;display:flex;align-items:center;justify-content:center;width:50px;height:46px;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(110,40,30,.18);text-decoration:none;-webkit-tap-highlight-color:transparent}#hzHome svg{width:38px;height:36px;display:block}#hzHome[hidden]{display:none}</style>
+<a id="hzHome" href="/" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 38 36" aria-hidden="true"><rect x="7" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="23" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="2" y="5" width="34" height="29" rx="5" fill="#D3293A"/><rect x="2" y="27" width="34" height="7" rx="3" fill="#962027" opacity=".55"/><path d="M19 10 9 18h3v8h5v-5h4v5h5v-8h3z" fill="#fff"/></svg></a>
+<script>(function(){var h=document.getElementById('hzHome');var ids=[];if(!ids.length)return;function u(){var v=ids.some(function(i){var e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none';});h.hidden=!v;}u();setInterval(u,400);})();</script><!--/hz-home--></body>
 </html>
