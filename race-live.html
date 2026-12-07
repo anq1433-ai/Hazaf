@@ -256,8 +256,7 @@ h1{font-size:44px}h2{font-size:34px}
   <ul class="legend" id="legend"></ul>
   <label class="mpname" for="pname">اسمك في السباق</label>
   <input class="mpin" id="pname" maxlength="12" placeholder="اكتب اسمك" autocomplete="nickname">
-  <button class="go" id="mp" type="button" hidden>انضم لسباق صاحبك 👥</button>
-  <button class="go" id="go" type="button">ابدأ اللعب</button>
+  <button class="go" id="mp" type="button">سباق جماعي أونلاين 🌍</button>
   <button class="go fr" id="fr" type="button" aria-expanded="false">العب مع أصدقائك 👥</button>
   <div class="frp" id="frp" hidden>
    <div class="frl">كم لاعب في الغرفة؟</div>
@@ -266,6 +265,7 @@ h1{font-size:44px}h2{font-size:34px}
    <button class="go" id="frGo" type="button">أنشئ الغرفة وادعُ أصحابك</button>
   </div>
   <p class="mpnote" id="mpnote"></p>
+  <button class="go alt" id="go" type="button">ابدأ السباق</button>
   
   <ol id="lb1" hidden></ol>
   <button class="sec" id="plain1" type="button" hidden>سباق عادي بدون تحدي</button>
@@ -697,7 +697,7 @@ $('frGo').addEventListener('click',()=>{try{ac()}catch(e){}frCreate()});
 $('lobInvite').addEventListener('click',()=>invite(PAGE_URL+'#join-'+MP.room,'انضم لغرفتي في فن رن الزرافات 🦒☕'));
 $('lobStart').addEventListener('click',()=>{if(Object.keys(MP.players).length<2&&!MP.bots){$('lobNote').textContent='تحتاج لاعب ثاني على الأقل، أو فعّل زرافات الكمبيوتر';return}setStart()});
 ['fr','frp','frGo','lobInvite','lobStart'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
-{const j=/^#join-([a-z0-9]{3,12})$/.exec(location.hash||'');if(j){$('mp').textContent='انضم لسباق صاحبك 👥';$('startMsg').textContent='صاحبك يدعوك لفن رن الزرافات! اكتب اسمك واضغط انضم.';$('fr').hidden=true;$('mp').hidden=false;$('go').hidden=true}}
+{const j=/^#join-([a-z0-9]{3,12})$/.exec(location.hash||'');if(j){$('mp').textContent='انضم لسباق صاحبك 👥';$('startMsg').textContent='صاحبك يدعوك لفن رن الزرافات! اكتب اسمك واضغط انضم.';$('fr').hidden=true}}
 $('lobCancel').addEventListener('click',()=>{mpLeave();$('start').hidden=false});
 try{$('pname').value=localStorage.getItem('hazaf-name')||''}catch(e){}
 ['pname','mp','lobCancel'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
@@ -755,7 +755,7 @@ try{$('nm').value=localStorage.getItem('hazaf-name')||''}catch(e){}
 
 function readHash(){challenge=dec(location.hash);
  if(challenge){$('startMsg').textContent=challenge.name+' تحداك! خلّص السباق بوقت '+challenge.time.toFixed(1)+' ثانية. زرافته الشفافة تركض معك على نفس المسار، تقدر تسبقها؟';$('go').textContent='سابقه الحين'}
- else{$('startMsg').textContent='سابق زرافات هزف لين خط النهاية. اضغط في أي مكان عشان تقفز، واضغط مرتين للقفزة العالية.';$('go').textContent='ابدأ اللعب'}
+ else{$('startMsg').textContent='سابق زرافات هزف لين خط النهاية. اضغط في أي مكان عشان تقفز، واضغط مرتين للقفزة العالية.';$('go').textContent='ابدأ السباق'}
  $('plain1').hidden=!challenge}
 readHash();addEventListener('hashchange',()=>{readHash();if(st.mode==='ready'||st.mode==='done'){$('res').hidden=true;$('start').hidden=false}});
 const plain=()=>{challenge=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}newRace()};
