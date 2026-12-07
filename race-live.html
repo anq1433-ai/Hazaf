@@ -51,7 +51,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .lbl li{background:#fff!important;border-inline-start:5px solid #E7B9B2}
 .lbl li:nth-child(1){border-color:#E2A13A}.lbl li:nth-child(2){border-color:#A8A3A0}.lbl li:nth-child(3){border-color:#B5703A}
 .lbl li.me{background:#FBE3E6!important}
-</style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style><style id="hzLeg2">.legend{display:grid;gap:8px}.legend li{justify-content:center;padding:6px!important;background:#fff!important;box-shadow:inset 0 0 0 2px #F2D3CC}.legend li img{width:100%;max-width:300px;height:auto;display:block}</style></head><body>
+</style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style><style id="hzLeg2">.legend{display:grid;gap:8px}.legend li{justify-content:center;padding:6px!important;background:#fff!important;box-shadow:inset 0 0 0 2px #F2D3CC}.legend li img{width:100%;max-width:200px;height:auto;display:block}</style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -793,10 +793,19 @@ const LEGPIC=(()=>{
  const bubble=(cx,cy,r)=>{ctx.save();ctx.fillStyle='#3F718C22';ctx.strokeStyle='#3F718C';ctx.lineWidth=3.5;ctx.beginPath();ctx.ellipse(cx,cy,r*0.78,r,0,0,7);ctx.fill();ctx.stroke();ctx.restore();star(cx+r*0.6,cy-r*0.75,7,'#3F718C')};
  const S=0.165, GX=175-165*S; // our giraffe, centred in the scene
  const lying=(cx,gy)=>{ctx.save();ctx.translate(cx+237*S,gy);ctx.rotate(-Math.PI/2);g2(-55*S,0,S,0.4,false);ctx.restore()};
+ const S2=0.14,U2=S2*2.8;
+ const boostLines=(x,gy)=>{for(let i=0;i<4;i++)rect(x-18*U2-i*16*U2,gy-(40+i*24)*U2,34*U2,6*U2,'#DA4131',0.85,2)};
+ const dizzy=(x,gy)=>{const hx=x+214*S2,hy=gy-470*S2;[0,2.1,4.2].forEach((a,i)=>rect(hx+Math.cos(a)*22*U2-2.5,hy+Math.sin(a)*7*U2-2.5,5,5,['#DA4131','#C83A62','#E2A13A'][i],1,1.5))};
+ const gameShield=(x,gy)=>{ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.5;ctx.globalAlpha=0.85;ctx.beginPath();ctx.roundRect(x+16*U2,gy-185*U2,82*U2,190*U2,30*U2);ctx.stroke();ctx.restore()};
+ const icoShield=(cx,cy,k)=>{ctx.save();ctx.translate(cx-24*k,cy-24*k);ctx.scale(k,k);const p=new Path2D('M24 4l17 6v12c0 11-8 18-17 22C15 40 7 33 7 22V10z');ctx.fillStyle='#FBE3E6';ctx.fill(p);ctx.strokeStyle='#C83A62';ctx.lineWidth=3;ctx.stroke(p);ctx.fillStyle='#fff';ctx.strokeStyle='#A83226';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(17,18,14,16,3);ctx.fill();ctx.stroke();rect(15,15,18,4,'#A83226',1,2);ctx.restore()};
+ const gg=(x,gy,ph,sc,a=1)=>{if(a>=1){giraffe(x,gy,S2,ph,false,sc,'#7E3B3A');return}
+  const c=document.createElement('canvas');c.width=480;c.height=220;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);giraffe(x,gy,S2,ph,false,sc,'#7E3B3A');ctx=keep;ctx.save();ctx.globalAlpha=a;ctx.drawImage(c,0,0,240,110);ctx.restore()};
  const P={
-  boost:()=>{badge(()=>{hzCup(20,30,24,32,1,'#C83A62');hzCup(48,30,24,32,1,'#E2533A')});chev();scene(()=>{speed(140,66);g2(GX+18,G,S,0.9,false)})},
-  bean:()=>{badge(()=>bean(46,55,1.9,0.5));chev();scene(()=>{bean(132,22,0.8,0.9);ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=3;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(142,18);ctx.quadraticCurveTo(170,18,156,56);ctx.stroke();ctx.restore();lying(178,G);star(136,54,8);star(170,46,7);star(132,80,5,'#C83A62')})},
-  shield:()=>{badge(()=>{shieldPath(22,22,1);ctx.fillStyle='#EAF1F5';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#3F718C';ctx.stroke();hzCup(34,38,24,30,1,'#3F718C')});chev();scene(()=>{g2(GX,G,S,0,false);bubble(178,G-42,40)})}
+  boost:()=>{badge(()=>{hzCup(20,30,24,32,1,'#C83A62');hzCup(48,30,24,32,1,'#E2533A')});chev();scene(()=>{gg(108,G,1.6,'#3F718C',0.35);boostLines(178,G);gg(178,G,0.9,'#C83A62')})},
+  bean:()=>{badge(()=>bean(46,55,1.9,0.5));chev();scene(()=>{gg(106,G,0.3,'#C83A62');ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(140,32);ctx.quadraticCurveTo(196,0,222,70);ctx.stroke();ctx.restore();bean(186,18,0.6,0.9);
+   ctx.save();ctx.translate(166,G-3);ctx.rotate(Math.PI/2);giraffe(-230*S2,0,S2,0.2,false,'#3F718C','#7E3B3A');ctx.restore();
+   [[0,'#DA4131'],[2.1,'#C83A62'],[4.2,'#E2A13A']].forEach(([a,c])=>rect(216+Math.cos(a)*10-2.5,G-16+Math.sin(a)*4-2.5,5,5,c,1,1.5))})},
+  shield:()=>{badge(()=>icoShield(46,55,1.55));chev();scene(()=>{gg(152,G,0.6,'#C83A62');gameShield(152,G)})}
  };
  if(typeof drawItem==='function'){
   const item=(k,x,y,s)=>drawItem({k,x,y,s});
