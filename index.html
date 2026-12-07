@@ -1790,11 +1790,12 @@ async function needName(){if(!nameVal())return true;if(!nameVal()){mark('no','ا
 /* game logo: the giraffe leaping along a trail of Hazaf cups to the big cup */
 function cupsHero(){const c=document.createElement('canvas');c.width=600;c.height=240;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);
  try{const G=108;rect(0,G,300,4,'#E7B9B2');for(let i=0;i<14;i++)rect(8+i*16,G+8,9,3,'#F2D3CC');
-  ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.4;ctx.setLineDash([5,5]);ctx.globalAlpha=0.8;ctx.beginPath();ctx.moveTo(92,38);ctx.quadraticCurveTo(160,-4,226,46);ctx.stroke();ctx.restore();
-  giraffe(18,G-16,0.19,0,true);
-  [[104,20,'#3F718C'],[132,11,'#E2533A'],[160,10,'#C83A62'],[188,16,'#2E7D7A']].forEach(([x,y,col])=>hzCup(x,y,16,21,1,col));
+  giraffe(36,G-8,0.17,0,true);
+  ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.2;ctx.setLineDash([4,4]);ctx.globalAlpha=0.75;ctx.beginPath();ctx.moveTo(98,52);ctx.quadraticCurveTo(122,30,140,46);ctx.stroke();ctx.restore();
+  [[128,G-26,'#3F718C'],[150,G-26,'#E2533A'],[172,G-26,'#2E7D7A'],[139,G-53,'#C83A62'],[161,G-53,'#E2533A'],[150,G-80,'#C83A62']].forEach(([x,y,col])=>hzCup(x,y,18,24,1,col));
+  [[196,G-64,5],[120,G-70,4]].forEach(([x,y,r])=>{ctx.fillStyle='#E2A13A';ctx.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4-Math.PI/2,q=k%2?r*0.4:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fill()});
   const fx=250;rect(fx,G-96,4,96,'#7A1F2B');for(let r=0;r<4;r++)for(let q=0;q<5;q++)rect(fx+4+q*8,G-96+r*8,8,8,(r+q)%2?'#FFFFFF':'#A83226');ctx.strokeStyle='#A83226';ctx.lineWidth=1.5;ctx.strokeRect(fx+4,G-96,40,32);
-  [[232,G-66,6],[238,G-84,4]].forEach(([x,y,r])=>{ctx.fillStyle='#E2A13A';ctx.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4-Math.PI/2,q=k%2?r*0.4:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fill()})}catch(e){console.warn(e)}
+ }catch(e){console.warn(e)}
  ctx=keep;return c.toDataURL()}
 try{document.getElementById('startHero').src=cupsHero()}catch(e){}
 resize();requestAnimationFrame(step);
