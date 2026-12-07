@@ -68,6 +68,19 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .item{bottom:calc((var(--bh,60px) - 8px)/2 - 35px)!important}
 @media (max-height:560px){.item{bottom:calc((var(--bh,60px) - 8px)/2 - 29px)!important}}
 #bar{position:fixed;left:max(4vw,14px,env(safe-area-inset-left,0px));right:max(4vw,14px,env(safe-area-inset-right,0px));top:var(--bart,50%);z-index:2;opacity:.55}
+</style><style id="hzRes2">
+#res .share{display:none!important}
+#resSub .tm{display:inline-block;font:34px Lalezar,sans-serif;color:#D3293A;background:#FBE3E6;border-radius:16px;padding:2px 16px 0}
+#rank li{display:grid;grid-template-columns:26px 72px minmax(0,1fr);gap:8px;align-items:center}
+#rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+#rank .lane{position:relative;height:34px}
+#rank .trk{position:absolute;left:0;right:12px;top:24px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,#E7B9B2 0 10px,transparent 10px 16px)}
+#rank .fin{position:absolute;right:0;top:6px;width:10px;height:24px;border-radius:2px;background:repeating-linear-gradient(#A83226 0 4px,#fff 4px 8px);box-shadow:0 0 0 1.5px #A83226}
+#rank .lane img{position:absolute;top:-2px;width:36px;height:36px}
+.invs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.invs[hidden]{display:none}
+.btn.shr{min-height:50px;font:19px Lalezar,Tajawal,sans-serif;display:flex;gap:6px;align-items:center;justify-content:center}.btn.shr svg{width:22px;height:22px}
+.btn.shr.alt{background:#fff;color:#A83226;box-shadow:inset 0 0 0 3px #E7B9B2}
+#invQRbox{grid-column:1/-1;margin:4px auto 0}
 </style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
@@ -332,7 +345,7 @@ h1{font-size:44px}h2{font-size:34px}
   </div>
   <button class="go" id="again" type="button">سباق جديد</button>
   <button class="go alt" id="home" type="button">الصفحة الرئيسية</button>
-  <div class="lb"><h3>أبطال اليوم 🏆</h3><ol class="lbl" id="lb2"></ol></div>
+  <ol id="lb2" hidden></ol>
   <button class="sec" id="plain2" type="button" hidden>سباق عادي بدون تحدي</button>
  </div>
 </div>
@@ -382,7 +395,7 @@ function streak(){return ls.get('streak',{n:0,last:''})}
 function touchStreak(){const s=streak(),t=day();if(s.last===t)return s;s.n=s.last===day(-1)?s.n+1:1;s.last=t;ls.set('streak',s);return s}
 function today(){const t=day(),d=ls.get('daily-'+game,{d:''});if(d.d!==t){const c=CH[dayNum()%CH.length];return{d:t,id:c.id,v:0,done:false}}return d}
 function chal(){const d=today();return{...CH.find(c=>c.id===d.id)||CH[0],v:d.v,done:d.done}}
-function prog(key,amt,mode){const d=today(),c=CH.find(x=>x.id===d.id);if(!c||c.key!==key||d.done)return;d.v=mode==='max'?Math.max(d.v,amt):d.v+amt;if(d.v>=c.goal){d.v=c.goal;d.done=true;toast('أنجزت تحدي اليوم! 🎉')}ls.set('daily-'+game,d)}
+function prog(key,amt,mode){const d=today(),c=CH.find(x=>x.id===d.id);if(!c||c.key!==key||d.done)return;d.v=mode==='max'?Math.max(d.v,amt):d.v+amt;if(d.v>=c.goal){d.v=c.goal;d.done=true;0}ls.set('daily-'+game,d)}
 function album(){return ls.get('album',{})}
 function collect(id){const a=album();if(!a[id]){a[id]=1;ls.set('album',a);const it=ALBUM.find(x=>x[0]===id);}}
 function xp(){return ls.get('xp',0)}
@@ -555,7 +568,8 @@ function draw(){
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
  const run=st.camX*U,S=0.36*U;
  // wordmark in the sky
- {const k=HUDM?Math.min(1,(HUDM.gap-16)/125,HUDM.h/64):0,lx=HUDM?HUDM.x:0,ly=HUDM?HUDM.y-31*k:0;
+ {if(!draw._t||performance.now()-draw._t>500){draw._t=performance.now();try{const a=$('time').closest('.chip').getBoundingClientRect(),b=$('mute').getBoundingClientRect();HUDM={x:(a.left+b.right)/2,y:a.top+a.height/2,gap:a.left-b.right,h:a.height}}catch(e){}}
+  const k=HUDM?Math.min(1,(HUDM.gap-16)/125,HUDM.h/64):0,lx=HUDM?HUDM.x:0,ly=HUDM?HUDM.y-31*k:0;
   if(k>0.38){ctx.save();ctx.translate(lx,ly);ctx.scale(k,k);ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#A83226';ctx.globalAlpha=0.9;ctx.font="700 30px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('HAZAF',0,0);
    [[20,'#DA4131'],[10,'#A83226'],[26,'#C83A62'],[12,'#D63F6A'],[18,'#A34D66'],[10,'#3F718C']].reduce((px,p)=>{rect(px,36,p[0],6,p[1],0.9,2);return px+p[0]+3},-56);
    ctx.fillStyle='#C83A62';ctx.font="700 11px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('SPECIALTY COFFEE',0,48);ctx.restore();ctx.globalAlpha=1}}
@@ -762,18 +776,20 @@ const ORD=['الأول','الثاني','الثالث','الرابع'];
 function showResults(){const m=me(),list=runners.map(r=>({r,t:r.fin!==null?r.fin:st.raceT+Math.max(0,L-r.x)/Math.max(BASE*0.9,r.v)})).sort((a,b)=>a.t-b.t);
  const p=list.findIndex(e=>e.r===m)+1;
  $('resTitle').textContent=p===1?'المركز الأول!':'المركز '+ORD[p-1];
- let sub='خلصت السباق بوقت '+m.fin.toFixed(1)+' ثانية.';
+ let sub='';
  if(challenge){const d=Math.abs(m.fin-challenge.time).toFixed(1);sub=m.fin<challenge.time?'فزت على '+challenge.name+' بفارق '+d+' ثانية! رد له التحدي.':challenge.name+' أسرع منك بـ '+d+' ثانية. جرّب مرة ثانية.'}
- $('resSub').textContent=sub;
+ $('resSub').innerHTML=sub?HZX.esc(sub):'<span class="tm">⏱ '+m.fin.toFixed(1)+' ث</span>';
  const ol=$('rank');ol.textContent='';list.forEach((e,i)=>{const li=document.createElement('li');if(e.r===m)li.className='me';
   const n=document.createElement('span');n.className='n';n.textContent=i+1;n.style.background=e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc;
-  const nm=document.createElement('span');nm.textContent=e.r===m?'أنت':e.r.name;const t=document.createElement('span');t.className='t';t.textContent=e.t.toFixed(1)+' ث';
-  li.append(n,nm,t);ol.append(li)});
- $('again').textContent=MP.on?'العب مرة ثانية 🌍':challenge?'عيد التحدي':'العب مرة ثانية';$('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=MP.on;
+  const nm=document.createElement('span');nm.className='nm';nm.textContent=e.r===m?'أنت':e.r.name;
+  const t0=list[0].t,span=Math.max(3,list[list.length-1].t-t0),pc=i===0?100:Math.max(14,100-(e.t-t0)/span*78);
+  const lane=document.createElement('span');lane.className='lane';lane.dir='ltr';lane.innerHTML='<i class="trk"></i><i class="fin"></i><img alt="" src="'+miniGir(e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc)+'" style="left:calc('+pc+'% - 30px)">';
+  li.append(n,nm,lane);ol.append(li)});
+ $('again').textContent=MP.on?'العب مرة ثانية 🌍':challenge?'عيد التحدي':'العب مرة ثانية';$('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=true;
 
  {const won=p===1,ba=list.find(e=>e.r.name==='الباريستا'),beatB=ba&&list.indexOf(ba)>list.findIndex(e=>e.r===m),S2=STAGES[THEME];
   HZX.prog('races',1);if(won){HZX.prog('win',1);HZX.collect(S2.id)}if(beatB)HZX.prog('barista',1);if(m.fin<48)HZX.prog('fast',1);HZX.collect('box');HZX.addXp(won?600:Math.max(150,400-p*80));
-  $('hzxRes').innerHTML=`<div class="hzx-row"><span class="hzx-pill">🔥 ${HZX.streak().n}</span>${beatB?'<span class="hzx-pill">سبقت الباريستا ☕</span>':''}</div><button class="go fr" type="button" id="resInvite">دعوة صديق 📨</button>`;$('resInvite').onclick=()=>invite(MP.priv?PAGE_URL+'#join-'+MP.room:PAGE_URL);}
+  $('hzxRes').innerHTML=`${beatB?'<div class="hzx-row"><span class="hzx-pill">سبقت الباريستا ☕</span></div>':''}<button class="go fr" type="button" id="resInvite" aria-expanded="false">دعوة صديق 📨</button><div class="invs" id="invS" hidden><button class="btn shr" type="button" id="invShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> مشاركة</button><button class="btn shr alt" type="button" id="invQR">امسح الباركود 📷</button><div class="qrbox" id="invQRbox" hidden><canvas id="invQRc" width="220" height="220"></canvas><b>امسح لدخول الغرفة واللعب</b></div></div>`;resInviteWire();}
  lbAdd(p);lbStart();
  $('res').hidden=false}
 
@@ -2170,6 +2186,14 @@ if(($('pname').value||'').trim())checkName();
 
 $('exitB').addEventListener('click',e=>{e.stopPropagation();try{if(typeof mpLeave==='function')mpLeave()}catch(x){}$('res').hidden=true;$('lob').hidden=true;st.mode='ready';$('start').hidden=false});
 ['pointerdown','touchstart'].forEach(ev=>$('exitB').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+
+/* results: mini giraffe markers + invite sheet */
+const _mg={};function miniGir(sc){if(_mg[sc])return _mg[sc];const c=document.createElement('canvas');c.width=72;c.height=72;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);try{giraffe(-2,35,0.072,0.8,false,sc,'#7E3B3A')}catch(e){}ctx=keep;return _mg[sc]=c.toDataURL()}
+function joinLink(){if(MP.priv&&MP.room)return PAGE_URL+'#join-'+MP.room;if(typeof MINE!=='undefined'&&MINE&&MINE.c)return PAGE_URL+'#join-'+MINE.c;return PAGE_URL}
+function resInviteWire(){const b=$('resInvite'),sh=$('invS');b.onclick=()=>{const o=sh.hidden;sh.hidden=!o;b.setAttribute('aria-expanded',String(o))};
+ $('invShare').onclick=()=>invite(joinLink(),'تعال نتسابق في سباق الزرافات 🦒☕');
+ $('invQR').onclick=()=>{const bx=$('invQRbox');bx.hidden=!bx.hidden;if(!bx.hidden){try{paintQR($('invQRc'),joinLink())}catch(e){}}};
+ ['pointerdown','touchstart'].forEach(ev=>sh.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
 setupPre();
 resize();requestAnimationFrame(step);
 }
