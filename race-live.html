@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سباق هزف</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@800&display=swap">
 <style>
 /* VOICE arcade toy, playful and quick, made for the wait at the counter
    IDEA the Hazaf cup print come alive: four giraffes race past the translucent city to the finish
@@ -12,9 +12,45 @@
 :root{color-scheme:light;--bg:#fff;--ink:#3A160E;--red:#A83226;--acc:#C83A62;--pink:#FBE3E6;--deep:#7A1F2B}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Baloo Bhaijaan 2',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Tajawal',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button,input,a{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style id="hzFont">
+body,button,input,a{font-family:'Tajawal',system-ui,sans-serif}
+h1,h2,h3,.go,.btn,.chip b,.chip small,.frl,.frs button,.mpname,.lbl .r,.lbl .p,.rank .n,.item small,.hzx-btn,.hzx-card h2,.big,#hzxToast,.sec{font-family:'Lalezar','Tajawal',system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
+.mpin{font-family:'Tajawal',sans-serif!important;font-weight:800!important}
+h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
+.go{font-size:23px!important}.go.alt,.go.fr{font-size:21px!important}
+</style>
+<style id="hzMenu">
+/* identity details on the menu: container ribs, cup-band pills, giraffe stripes */
+#start{background:#fff8f6e6;place-items:start center}#start .card{margin:auto}
+#start::before{content:"";position:fixed;inset:auto 0 0 0;height:54px;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#DA4131 0 14%,#A83226 14% 22%,#C83A62 22% 41%,#D63F6A 41% 50%,#A34D66 50% 64%,#3F718C 64% 70%,#E2533A 70% 86%,#7A1F2B 86% 100%);
+ -webkit-mask:repeating-linear-gradient(90deg,#000 0 26px,#0006 26px 30px);mask:repeating-linear-gradient(90deg,#000 0 26px,#0006 26px 30px);opacity:.6}
+#start .card{position:relative;overflow:hidden;padding-top:0}
+.hzHead{margin:3px -19px 14px;padding:26px 16px 14px;border-radius:25px 25px 0 0;background:#FBF1EF;position:relative;
+ background-image:repeating-linear-gradient(90deg,#0000 0 18px,#F2D3CC 18px 21px);border-bottom:3px solid #F2D3CC}
+.hzHead .lk{display:flex;justify-content:center;margin-bottom:10px}
+.hzTitle{display:inline-flex;align-items:center;gap:10px;background:#A83226;color:#fff;border-radius:18px;padding:4px 20px 10px;box-shadow:inset 0 -7px 0 #7A1F2B;position:relative}
+.hzTitle h1{color:#fff;font-size:44px}
+.hzTitle::after{content:"";position:absolute;left:16px;right:16px;bottom:-12px;height:6px;border-radius:3px;
+ background:repeating-linear-gradient(90deg,#C83A62 0 22px,#fff0 22px 26px,#E2533A 26px 36px,#fff0 36px 40px)}
+.hzCups{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.hzCups i{width:22px;height:28px;border-radius:3px 3px 7px 7px;background:#fff;box-shadow:inset 0 0 0 2px #E7B9B2;position:relative;overflow:hidden}
+.hzCups i::before{content:"";position:absolute;left:0;right:0;top:11px;height:7px;background:var(--c)}
+.hzCups i::after{content:"";position:absolute;left:-2px;right:-2px;top:-1px;height:5px;background:#7A1F2B;border-radius:2px}
+#startMsg{font-weight:700}
+.legend li{border-inline-start:6px solid #C83A62}
+.legend li:nth-child(2){border-color:#E2533A}.legend li:nth-child(3){border-color:#3F718C}.legend li:nth-child(4){border-color:#A34D66}
+.go{background-image:repeating-linear-gradient(90deg,#fff0 0 34px,#ffffff14 34px 40px)}
+.mpin{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect x='6' y='9' width='14' height='17' rx='2' fill='%23F2D3CC'/%3E%3Crect x='4' y='6' width='18' height='4' rx='1' fill='%23E7B9B2'/%3E%3Crect x='6' y='15' width='14' height='4' fill='%23E7B9B2'/%3E%3C/svg%3E") no-repeat left 10px center}
+.lb{background:#FBF1EF;border-radius:20px;padding:0 10px 10px;overflow:hidden}
+.lb h3{margin:0 -10px 8px!important;padding:6px 0 10px;background:#7A1F2B;color:#fff!important;font-size:22px!important;
+ background-image:repeating-linear-gradient(90deg,#0000 0 16px,#962027 16px 22px);box-shadow:inset 0 -5px 0 #5E1620}
+.lbl li{background:#fff!important;border-inline-start:5px solid #E7B9B2}
+.lbl li:nth-child(1){border-color:#E2A13A}.lbl li:nth-child(2){border-color:#A8A3A0}.lbl li:nth-child(3){border-color:#B5703A}
+.lbl li.me{background:#FBE3E6!important}
 </style></head><body>
 <style>
 .stage{position:fixed;inset:0;cursor:pointer}
@@ -102,8 +138,120 @@ h1{font-size:44px}h2{font-size:34px}
 </style>
 <div class="ov" id="start">
  <div class="card">
-  <div class="brand" aria-hidden="true"><i style="width:22px;background:#DA4131"></i><i style="width:10px;background:#A83226"></i><i style="width:28px;background:#C83A62"></i><i style="width:12px;background:#D63F6A"></i><i style="width:18px;background:#A34D66"></i><i style="width:10px;background:#3F718C"></i></div>
-  <h1>سباق هزف</h1>
+  <div class="hzHead"><div class="lk" aria-hidden="true"><div dir="ltr" style="display: flex; align-items: flex-end; gap: 9.3px"><div style="margin-bottom: 3.5px"><div aria-hidden="true" style="position: relative; width: 51.6px; height: 82.7px; flex: none"><div style="position: absolute; left: 0; top: 0; width: 800px; height: 800px; transform: scale(0.1426) translate(-219px, -110px); transform-origin: 0 0"><div aria-hidden="true" style="position: absolute; left: 188px; top: 91px; width: 320px; height: 480px; transform: scale(1.1,1.1); transform-origin: 0 0">
+<div style="position: absolute; left: 0; top: -10px; width: 320px; height: 480px; transform: rotate(-4deg); transform-origin: 150px 400px">
+<div style="position: absolute; left: 96px; top: 400px; width: 9px; height: 74px; transform: rotate(38deg); transform-origin: 4px 2px">
+<div style="position: absolute; left: 1px; top: 2px; width: 7px; height: 64px; background: #962027"></div>
+<div style="position: absolute; left: 0px; top: 28px; width: 9px; height: 7px; background: #EA5169; border-radius: 2px"></div>
+<div style="position: absolute; left: 2px; top: 10px; width: 5px; height: 10px; background: #962027; opacity: 0.7"></div>
+<div style="position: absolute; left: -1px; top: 62px; width: 11px; height: 10px; background: #3A160E; border-radius: 2px 2px 3px 3px"></div>
+</div>
+<div style="position: absolute; left: 114px; top: 400px; width: 9px; height: 74px; transform: rotate(22deg); transform-origin: 4px 2px">
+<div style="position: absolute; left: 1px; top: 2px; width: 7px; height: 64px; background: #D3293A"></div>
+<div style="position: absolute; left: 0px; top: 28px; width: 9px; height: 7px; background: #EA5169; border-radius: 2px"></div>
+<div style="position: absolute; left: 2px; top: 10px; width: 5px; height: 10px; background: #962027; opacity: 0.7"></div>
+<div style="position: absolute; left: -1px; top: 62px; width: 11px; height: 10px; background: #3A160E; border-radius: 2px 2px 3px 3px"></div>
+</div>
+<div style="position: absolute; left: 178px; top: 400px; width: 9px; height: 74px; transform: rotate(-40deg); transform-origin: 4px 2px">
+<div style="position: absolute; left: 1px; top: 2px; width: 7px; height: 64px; background: #EA5169"></div>
+<div style="position: absolute; left: 0px; top: 28px; width: 9px; height: 7px; background: #EA5169; border-radius: 2px"></div>
+<div style="position: absolute; left: 2px; top: 10px; width: 5px; height: 10px; background: #962027; opacity: 0.7"></div>
+<div style="position: absolute; left: -1px; top: 62px; width: 11px; height: 10px; background: #3A160E; border-radius: 2px 2px 3px 3px"></div>
+</div>
+<div style="position: absolute; left: 196px; top: 400px; width: 9px; height: 74px; transform: rotate(-24deg); transform-origin: 4px 2px">
+<div style="position: absolute; left: 1px; top: 2px; width: 7px; height: 64px; background: #EA5169"></div>
+<div style="position: absolute; left: 0px; top: 28px; width: 9px; height: 7px; background: #EA5169; border-radius: 2px"></div>
+<div style="position: absolute; left: 2px; top: 10px; width: 5px; height: 10px; background: #962027; opacity: 0.7"></div>
+<div style="position: absolute; left: -1px; top: 62px; width: 11px; height: 10px; background: #3A160E; border-radius: 2px 2px 3px 3px"></div>
+</div>
+<div style="position: absolute; left: 70px; top: 352px; width: 4px; height: 40px; background: #E2533A; transform: rotate(28deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 56px; top: 384px; width: 12px; height: 16px; background: #962027; border-radius: 3px 3px 6px 6px"></div>
+<div style="position: absolute; left: 80px; top: 338px; width: 142px; height: 70px; background: #EA5169; border-radius: 16px 24px 12px 20px; border: 3px solid #962027; box-sizing: border-box"></div>
+<div style="position: absolute; left: 84px; top: 350px; width: 70px; height: 56px; background: #D3293A; opacity: 0.75; border-radius: 6px"></div>
+<div style="position: absolute; left: 130px; top: 342px; width: 86px; height: 60px; background: #E2533A; opacity: 0.75; border-radius: 6px"></div>
+<div style="position: absolute; left: 100px; top: 372px; width: 120px; height: 34px; background: #EA5169; opacity: 0.75; border-radius: 6px"></div>
+<div style="position: absolute; left: 176px; top: 360px; width: 40px; height: 46px; background: #EA5169; opacity: 0.75; border-radius: 6px"></div>
+<div style="position: absolute; left: 92px; top: 356px; width: 16px; height: 12px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 118px; top: 362px; width: 20px; height: 14px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 146px; top: 350px; width: 14px; height: 12px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 170px; top: 370px; width: 18px; height: 14px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 196px; top: 352px; width: 14px; height: 12px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 104px; top: 384px; width: 16px; height: 12px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 140px; top: 386px; width: 18px; height: 12px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 188px; top: 388px; width: 16px; height: 10px; background: #962027; opacity: 0.85; border-radius: 3px"></div>
+<div style="position: absolute; left: 84px; top: 400px; width: 134px; height: 5px; background: #EA5169; opacity: 0.8; border-radius: 3px"></div>
+<div style="position: absolute; left: 0; top: 0; width: 320px; height: 480px; transform: rotate(22deg); transform-origin: 204px 344px">
+<div style="position: absolute; left: 198.5px; top: 344px; width: 11px; height: 60.7289px; background: #E2533A; transform: rotate(-197.2deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 195.3px; top: 322.4px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 188.4px; top: 300.4px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 180.5px; top: 286px; width: 11px; height: 52.8394px; background: #E2533A; transform: rotate(-150.5deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 191.3px; top: 268.3px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 201.2px; top: 250.8px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 206.5px; top: 240px; width: 11px; height: 46.1736px; background: #E2533A; transform: rotate(-197.7deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 204.5px; top: 222.9px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 199.2px; top: 206.2px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 192.5px; top: 196px; width: 11px; height: 47.5395px; background: #E2533A; transform: rotate(-165.4deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 198.8px; top: 178.3px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 203.4px; top: 160.8px; width: 6px; height: 6px; background: #962027; border-radius: 1.5px"></div>
+<div style="position: absolute; left: 190px; top: 318px; width: 30px; height: 14px; background: #EA5169; border-radius: 4px"></div>
+<div style="position: absolute; left: 190px; top: 322px; width: 30px; height: 4px; background: #FFFFFF"></div>
+<div style="position: absolute; left: 210px; top: 328px; width: 10px; height: 30px; background: #EA5169; transform: rotate(12deg)"></div>
+<div style="position: absolute; left: 211px; top: 340px; width: 10px; height: 4px; background: #FFFFFF; transform: rotate(12deg)"></div>
+<div style="position: absolute; left: 198px; top: 68px; width: 7px; height: 44px; background: #E2533A"></div>
+<div style="position: absolute; left: 194.5px; top: 56px; width: 14px; height: 14px; background: #7E3B3A; border-radius: 2px"></div>
+
+
+
+
+
+
+
+
+<div style="position: absolute; left: 216px; top: 60px; width: 7px; height: 52px; background: #EA5169"></div>
+<div style="position: absolute; left: 212.5px; top: 48px; width: 14px; height: 14px; background: #7E3B3A; border-radius: 2px"></div>
+
+
+
+
+
+
+
+
+<div style="position: absolute; left: 152px; top: 104px; width: 38px; height: 11px; background: #E2533A; border-radius: 6px; transform: rotate(14deg)"></div>
+<div style="position: absolute; left: 160px; top: 106px; width: 17px; height: 6px; background: #F5354A; border-radius: 3px; transform: rotate(14deg)"></div>
+<div style="position: absolute; left: 230px; top: 104px; width: 38px; height: 11px; background: #D3293A; border-radius: 6px; transform: rotate(-14deg)"></div>
+<div style="position: absolute; left: 243px; top: 106px; width: 17px; height: 6px; background: #EA5169; border-radius: 3px; transform: rotate(-14deg)"></div>
+<div style="position: absolute; left: 186px; top: 106px; width: 48px; height: 28px; background: #EA5169; border-radius: 14px 14px 6px 6px"></div>
+<div style="position: absolute; left: 196px; top: 128px; width: 28px; height: 62px; background: #D3293A; opacity: 0.9; border-radius: 4px 4px 10px 10px"></div>
+<div style="position: absolute; left: 205px; top: 136px; width: 10px; height: 46px; background: #F5354A; opacity: 0.9"></div>
+<div style="position: absolute; left: 184px; top: 112px; width: 8px; height: 83.1865px; background: #D3293A; transform: rotate(-9.7deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 228px; top: 112px; width: 8px; height: 83.1865px; background: #EA5169; transform: rotate(9.7deg); transform-origin: top center"></div>
+<div style="position: absolute; left: 216px; top: 142px; width: 10px; height: 14px; background: #EA5169; opacity: 0.7"></div>
+<div style="position: absolute; left: 192px; top: 110px; width: 9px; height: 7px; background: #962027; border-radius: 2px"></div>
+<div style="position: absolute; left: 219px; top: 112px; width: 8px; height: 6px; background: #EA5169; border-radius: 2px"></div>
+<div style="position: absolute; left: 183px; top: 124px; width: 15px; height: 15px; background: #141413; display: flex; align-items: center; justify-content: center"><div style="width: 6px; height: 6px; background: #FFFFFF"></div></div>
+<div style="position: absolute; left: 224px; top: 125px; width: 13px; height: 13px; background: #962027; display: flex; align-items: center; justify-content: center"><div style="width: 5px; height: 5px; background: #FFFFFF"></div></div>
+<div style="position: absolute; left: 184px; top: 144px; width: 10px; height: 5px; background: #EA5169; border-radius: 3px"></div>
+<div style="position: absolute; left: 226px; top: 144px; width: 10px; height: 5px; background: #EA5169; border-radius: 3px"></div>
+<div style="position: absolute; left: 199px; top: 184px; width: 22px; height: 14px; background: #F5354A; border-radius: 6px 6px 3px 3px"></div>
+<div style="position: absolute; left: 200px; top: 193px; width: 20px; height: 16px; background: #141413; border-radius: 5px 5px 9px 9px"></div>
+<div style="position: absolute; left: 204px; top: 197px; width: 4px; height: 4px; background: #4A4A4A; border-radius: 1px"></div>
+<div style="position: absolute; left: 212px; top: 197px; width: 4px; height: 4px; background: #4A4A4A; border-radius: 1px"></div>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: 219px; top: 600px; display: flex; gap: 7px; align-items: flex-end">
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #EA5169"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #962027"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #E2533A"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #D3293A"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #F5354A"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #962027"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #EA5169"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #E2533A"></div>
+<div style="width: 34px; height: 90px; border-radius: 12px 12px 0 0; background: #D3293A"></div>
+</div>
+</div></div></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3.7px"><div style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26.0px; line-height: 0.9; letter-spacing: 3.7px; color: #A83226; padding-left: 0.6px">HAZAF</div><div style="display: flex; gap: 1.9px"><div style="width: 11.8px; height: 3.7px; border-radius: 1.2px; background: #E2533A; opacity: 1"></div><div style="width: 6.2px; height: 3.7px; border-radius: 1.2px; background: #962027; opacity: 1"></div><div style="width: 14.9px; height: 3.7px; border-radius: 1.2px; background: #D3293A; opacity: 1"></div><div style="width: 8.1px; height: 3.7px; border-radius: 1.2px; background: #EA5169; opacity: 1"></div><div style="width: 11.2px; height: 3.7px; border-radius: 1.2px; background: #F0703A; opacity: 1"></div><div style="width: 6.2px; height: 3.7px; border-radius: 1.2px; background: #962027; opacity: 1"></div><div style="width: 13.0px; height: 3.7px; border-radius: 1.2px; background: #F5354A; opacity: 1"></div><div style="width: 6.8px; height: 3.7px; border-radius: 1.2px; background: #E2533A; opacity: 1"></div></div><div style="font-family: 'Tajawal', sans-serif; font-size: 7.4px; line-height: 1.2; font-weight: 800; letter-spacing: 2.2px; color: #C83A62; padding-left: 0.6px">SPECIALTY COFFEE</div></div></div></div><div class="hzTitle"><h1>سباق هزف</h1></div><div class="hzCups" aria-hidden="true"><i style="--c:#DA4131"></i><i style="--c:#C83A62"></i><i style="--c:#3F718C"></i><i style="--c:#E2533A"></i><i style="--c:#A34D66"></i></div></div>
   <p id="startMsg">سابق زرافات هزف لين خط النهاية. اضغط في أي مكان عشان تقفز، واضغط مرتين للقفزة العالية.</p>
   <ul class="legend" id="legend"></ul>
   <label class="mpname" for="pname">اسمك في السباق</label>
@@ -159,11 +307,11 @@ h1{font-size:44px}h2{font-size:34px}
 </div>
 
 <style>
-.hzx-chip{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));display:flex;gap:6px;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+.hzx-chip{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));display:flex;gap:6px;font-family:'Tajawal',system-ui,sans-serif}
 .hzx-chip button{font:700 15px 'Baloo Bhaijaan 2',sans-serif;min-height:40px;min-width:44px;padding:2px 12px;border:0;border-radius:14px;background:#fff;color:#A83226;box-shadow:inset 0 0 0 2px #E7B9B2,inset 0 -4px 0 #E7B9B2;cursor:pointer}
 .hzx-chip .fire{background:#A83226;color:#fff;box-shadow:inset 0 -4px 0 #7A1F2B}
 .hzx-chip button:focus-visible{outline:3px solid #C83A62;outline-offset:2px}
-.hzx-ov{position:fixed;inset:0;z-index:40;background:rgba(58,22,14,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+.hzx-ov{position:fixed;inset:0;z-index:40;background:rgba(58,22,14,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Tajawal',system-ui,sans-serif}
 .hzx-ov[hidden]{display:none}
 .hzx-card{background:#fff;border-radius:24px;max-width:420px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 16px;text-align:center;color:#3A160E;box-shadow:0 8px 0 #F2D3CC}
 .hzx-card h2{margin:0;color:#A83226;font-size:28px;line-height:1.15}
@@ -210,15 +358,15 @@ function xp(){return ls.get('xp',0)}
 function addXp(n){ls.set('xp',xp()+Math.max(0,Math.round(n)))}
 function skin(){return SKINS[0];const id=ls.get('skin','brown'),s=SKINS.find(k=>k.id===id)||SKINS[0];return xp()>=s.need?s:SKINS[0]}
 function code(){return 'HZ-'+(hash(day()+'|hazaf|'+game)%46656).toString(36).toUpperCase().padStart(3,'0')+(dayNum()%10)}
-function earn(){const t=day(),c=ls.get('code-'+game,'');if(c===t)return null;ls.set('code-'+game,t);return code()}
+function earn(){return null;const t=day(),c=ls.get('code-'+game,'');if(c===t)return null;ls.set('code-'+game,t);return code()}
 function hadCodeToday(){return ls.get('code-'+game,'')===day()}
-let tt=null;function toast(msg){let el=$('hzxToast');if(!el){el=document.createElement('div');el.id='hzxToast';el.setAttribute('role','status');el.style.cssText="position:fixed;z-index:60;left:50%;top:64px;transform:translateX(-50%);background:#A83226;color:#fff;font:700 16px 'Baloo Bhaijaan 2',sans-serif;padding:8px 16px;border-radius:14px;box-shadow:0 6px 0 #7A1F2B;pointer-events:none;transition:opacity .3s;text-align:center;max-width:90vw";document.body.appendChild(el)}
+let tt=null;function toast(msg){let el=$('hzxToast');if(!el){el=document.createElement('div');el.id='hzxToast';el.setAttribute('role','status');el.style.cssText="position:fixed;z-index:60;left:50%;top:64px;transform:translateX(-50%);background:#A83226;color:#fff;font:18px 'Lalezar',sans-serif;padding:8px 16px;border-radius:14px;box-shadow:0 6px 0 #7A1F2B;pointer-events:none;transition:opacity .3s;text-align:center;max-width:90vw";document.body.appendChild(el)}
  el.textContent=msg;el.style.opacity='1';clearTimeout(tt);tt=setTimeout(()=>el.style.opacity='0',2200)}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function albumHTML(){const a=album();return '<div class="hzx-alb">'+ALBUM.map(([id,e,n])=>`<div class="${a[id]?'on':''}"><span>${e}</span>${esc(n)}</div>`).join('')+'</div>'}
 function chalHTML(){const c=chal();return `<div class="hzx-box"><b>تحدي اليوم:</b> ${esc(c.t)}<div class="hzx-prog"><i style="width:${Math.round(c.v/c.goal*100)}%"></i></div><small>${c.done?'تم ✓ — ارجع بكرة لتحدي جديد':c.v+' / '+c.goal}</small></div>`}
 function skinsHTML(){const x=xp(),cur=skin().id;return '<div class="hzx-box"><b>أزياء الزرافة</b> <small>(نقاط الخبرة: '+x+')</small><div class="hzx-skins">'+SKINS.map(s=>`<button type="button" data-skin="${s.id}" aria-pressed="${s.id===cur}" ${x<s.need?'disabled':''}><i style="background:linear-gradient(90deg,${s.horn} 50%,${s.scarf} 50%)"></i>${esc(s.n)}${x<s.need?'<br>🔒 '+s.need:''}</button>`).join('')+'</div></div>'}
-function codeHTML(){return hadCodeToday()?`<div class="hzx-box"><b>كود اليوم:</b> اعرضه للكاشير في هزف<div class="hzx-code">${code()}</div><small>صالح لليوم فقط</small></div>`:`<div class="hzx-box"><b>كود هزف:</b> ${esc(CODE_RULE)} وتحصل كود تعرضه للكاشير 🎟️</div>`}
+function codeHTML(){return ''}
 let CODE_RULE='';
 function openPanel(){const s=streak();$('hzxPanelBody').innerHTML=`<h2 id="hzxPT">رحلة هزف</h2><div class="hzx-row"><span class="hzx-pill">🔥 ${s.n} ${s.n===1?'يوم':'أيام'} ورا بعض</span></div>${chalHTML()}${codeHTML()}<button class="hzx-btn sec" type="button" id="hzxClose">رجوع للعبة</button>`;
  $('hzxPanel').hidden=false;$('hzxClose').focus()}
@@ -387,13 +535,13 @@ function draw(){
  // start and finish lines
  [[0,'انطلاق'],[L,'النهاية']].forEach(([wx,t])=>{const x=sx(wx)+60*U;if(x<-60||x>W+60)return;
   for(let i=0;i<10;i++)rect(x+(i%2)*8*U,GY-(i+1)*16*U,8*U,16*U,i%2?'#A83226':'#fff');rect(x-2,GY-170*U,4,170*U,'#7A1F2B');
-  if(wx===L){landmark(3,x+30*U,U*0.9);rect(x+2,GY-170*U,120*U,40*U,'#C83A62',1,6*U);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=`800 ${Math.max(13,22*U)}px 'Baloo Bhaijaan 2',sans-serif`;ctx.fillText(t,x+62*U,GY-142*U)}});
+  if(wx===L){landmark(3,x+30*U,U*0.9);rect(x+2,GY-170*U,120*U,40*U,'#C83A62',1,6*U);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=`${Math.max(13,22*U)}px 'Lalezar',sans-serif`;ctx.fillText(t,x+62*U,GY-142*U)}});
  // obstacles
  for(const o of track.obs){const x=sx(o.x);if(x>W+60||x+o.w*U<-60)continue;let y=GY;
   obsArt(o.k,x,GY,o.sc*U)}
  // item cups
  for(const b of track.boxes){const x=sx(b.x);if(x>W+60||x<-60)continue;const taken=me()&&me().got.has(b),bob=Math.sin(st.t*4+b.x)*4*U,w=28*U,h=34*U,y=GY-58*U+bob;
-  rect(x-w/2-8*U,y-10*U,w+16*U,h+18*U,'#FBE3E6',taken?0.25:0.9,10*U);hzCup(x-w/2,y,w,h,taken?0.3:1);ctx.globalAlpha=taken?0.3:1;ctx.fillStyle='#962027';ctx.textAlign='center';ctx.font=`800 ${Math.max(12,18*U)}px 'Baloo Bhaijaan 2',sans-serif`;ctx.fillText('؟',x,y-14*U);ctx.globalAlpha=1}
+  rect(x-w/2-8*U,y-10*U,w+16*U,h+18*U,'#FBE3E6',taken?0.25:0.9,10*U);hzCup(x-w/2,y,w,h,taken?0.3:1);ctx.globalAlpha=taken?0.3:1;ctx.fillStyle='#962027';ctx.textAlign='center';ctx.font=`${Math.max(12,18*U)}px 'Lalezar',sans-serif`;ctx.fillText('؟',x,y-14*U);ctx.globalAlpha=1}
  // beans in flight
  beans.forEach(b=>{const x=sx(b.x);rot(x,GY+b.y*U,st.t*14,()=>{ctx.fillStyle='#7A2E1E';ctx.beginPath();ctx.ellipse(0,0,9*U+3,6*U+2,0,0,Math.PI*2);ctx.fill();rect(-6*U,-1,12*U,2,'#E58A7A')})});
  // runners, the player drawn last
@@ -407,13 +555,13 @@ function draw(){
   if(r.boost>0)for(let i=0;i<4;i++)rect(x-30*U-i*14*U,gy-(40+i*22)*U,24*U,4*U,'#DA4131',0.6);
   if(r.shield>0){ctx.strokeStyle='#C83A62';ctx.globalAlpha=0.55+0.25*Math.sin(st.t*8);ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+16*U,gy-185*U,82*U,190*U,30*U);ctx.stroke();ctx.globalAlpha=1}
   if(r.stun>0&&r.stunK==='bean')for(let i=0;i<3;i++){const a=st.t*7+i*2.1;rect(hx+Math.cos(a)*22*U-4,hy+18*U+Math.sin(a)*7*U-4,8,8,['#DA4131','#C83A62','#E2A13A'][i],1,2)}
-  const tag=r.kind==='me'?'أنت':r.name;ctx.font=`700 ${Math.max(12,15*U)}px 'Baloo Bhaijaan 2',sans-serif`;const tw=ctx.measureText(tag).width+14;
+  const tag=r.kind==='me'?'أنت':r.name;ctx.font=`${Math.max(12,15*U)}px 'Lalezar',sans-serif`;const tw=ctx.measureText(tag).width+14;
   rect(hx-tw/2,hy-30,tw,22,r.kind==='me'?'#A83226':ghost?GHOST_C:'#fff',ghost?0.8:1,8);
   if(r.kind==='bot'){ctx.strokeStyle=r.sc;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(hx-tw/2+1,hy-29,tw-2,20,7);ctx.stroke()}
   ctx.fillStyle=r.kind==='bot'?r.sc:'#fff';ctx.fillText(tag,hx,hy-13)}
- fx.forEach(f=>{ctx.globalAlpha=Math.max(0,1-f.t/0.8);ctx.fillStyle=f.c;ctx.font=`800 ${Math.max(14,20*U)}px 'Baloo Bhaijaan 2',sans-serif`;ctx.fillText(f.s,sx(f.x),GY+f.y*U-f.t*50);ctx.globalAlpha=1});
- if(false){const S2=STAGES[THEME],txt='رحلة '+S2.n,fs=Math.min(30,W/14),ty=Math.max(90,GY*0.3);ctx.font=`800 ${fs}px 'Baloo Bhaijaan 2',sans-serif`;const tw=ctx.measureText(txt).width;rect(W/2-tw/2-64,ty-fs-10,tw+128,fs+26,'#FFFFFF',0.92,14);ctx.fillStyle='#A83226';ctx.textAlign='center';ctx.fillText(txt,W/2+22,ty);flag(W/2-tw/2-44,ty-fs+2,38,24,S2.f)}
- if(st.mode==='count'){const n=Math.ceil(st.cd-0.2),txt=n>0?String(n):'انطلق!';ctx.fillStyle='#A83226';ctx.font=`800 ${Math.min(96,W/6)}px 'Baloo Bhaijaan 2',sans-serif`;ctx.fillText(txt,W/2,Math.max(140,GY*0.55))}
+ fx.forEach(f=>{ctx.globalAlpha=Math.max(0,1-f.t/0.8);ctx.fillStyle=f.c;ctx.font=`${Math.max(14,20*U)}px 'Lalezar',sans-serif`;ctx.fillText(f.s,sx(f.x),GY+f.y*U-f.t*50);ctx.globalAlpha=1});
+ if(false){const S2=STAGES[THEME],txt='رحلة '+S2.n,fs=Math.min(30,W/14),ty=Math.max(90,GY*0.3);ctx.font=`${fs}px 'Lalezar',sans-serif`;const tw=ctx.measureText(txt).width;rect(W/2-tw/2-64,ty-fs-10,tw+128,fs+26,'#FFFFFF',0.92,14);ctx.fillStyle='#A83226';ctx.textAlign='center';ctx.fillText(txt,W/2+22,ty);flag(W/2-tw/2-44,ty-fs+2,38,24,S2.f)}
+ if(st.mode==='count'){const n=Math.ceil(st.cd-0.2),txt=n>0?String(n):'انطلق!';ctx.fillStyle='#A83226';ctx.font=`${Math.min(96,W/6)}px 'Lalezar',sans-serif`;ctx.fillText(txt,W/2,Math.max(140,GY*0.55))}
 }
 
 /* ---- race logic ---- */
