@@ -470,7 +470,7 @@ function meow(){
 }
 const GAME_URL='https://anq1433-ai.github.io/Hazaf/';
 function showOver(sc,nb){HZX.prog('score',sc,'max');HZX.addXp(sc);const S2=STAGES[st.stage],E=HZX.esc;
- document.getElementById('overBody').innerHTML=`<h2 id="ovT">${nb?'رقم قياسي جديد! 🏆':'خلصت الجولة!'}</h2><div class="big">${sc}</div><div class="hzx-row"><span class="hzx-pill">الأكواب ${st.got}</span><span class="hzx-pill">حمّى ×${st.rushes}</span><span class="hzx-pill">🔥 ${HZX.streak().n}</span></div>`+
+ document.getElementById('overBody').innerHTML=`<h2 id="ovT">${nb?'رقم قياسي جديد! 🏆':'خلصت الجولة!'}</h2><div class="big">${sc}</div><div class="hzx-row"><span class="hzx-pill">الأكواب ${st.got}</span><span class="hzx-pill">🔥 ${HZX.streak().n}</span></div>`+
  ''+
 
  `<button class="hzx-btn" type="button" id="again">العب مرة ثانية</button><button class="hzx-btn sec" type="button" id="home">الصفحة الرئيسية</button><button class="hzx-btn wa" type="button" id="inv">دعوة صديق 📨</button>`;
@@ -497,7 +497,7 @@ function step(now){
     if(st.y===0&&st.vy>=0){st.vy=0;st.jumps=0;st.spin=0;st.rot=0}
     st.next-=dt;if(st.next<=0){spawn();st.next=0.9+rnd()*1.1-Math.min(0.4,st.speed/3000)}
     st.cnext-=dt;if(st.cnext<=0){st.cnext=spawnCups()?1.6+rnd()*1.6:0.3}
-    st.inext-=dt;if(st.inext<=0){st.inext=7+rnd()*5;const k=['feta','acai','cheese'][Math.floor(rnd()*3)],sz=Math.max(26,cupSize()*1.2);st.items.push({k,x:W+40,y:GY-sz-Math.max(80,H*0.22),s:sz,taken:false})}
+    st.inext-=dt;if(st.inext<=0){st.inext=7+rnd()*5;const k=['feta','cheese'][Math.floor(rnd()*2)],sz=Math.max(26,cupSize()*1.2);st.items.push({k,x:W+40,y:GY-sz-Math.max(80,H*0.22),s:sz,taken:false})}
     st.items.forEach(i=>i.x-=st.speed*dt);st.items=st.items.filter(i=>i.x+i.s>-20);
     if(st.rush>0)st.rush-=dt;if(st.shake>0)st.shake-=dt;if(st.banner)st.banner.t+=dt;
     {const ns=st.stage;if(false){st.stage=ns;const S2=STAGES[ns];st.banner={t:0,txt:ns===3?'وصلت كونتينر هزف! ☕':'رحلة البن: '+S2.n,f:S2.f};HZX.collect(S2.id);HZX.prog('stage',ns+1,'max');blip()}}
@@ -505,7 +505,7 @@ function step(now){
     st.pops.forEach(p=>p.t+=dt);st.pops=st.pops.filter(p=>p.t<0.7);
     {const s2=gscale(),cx1=60+80*s2,cx2=60+262*s2,cy2=GY+st.y,cy1=cy2-420*s2;
      for(const c of st.cups){if(!c.taken&&c.x<cx2&&c.x+c.w>cx1&&c.y<cy2&&c.y+c.h>cy1){c.taken=true;st.got++;const pts=(c.cherry?5:10)*(st.rush>0?2:1);st.score+=pts;st.pops.push({x:c.x+c.w/2,y:c.y,t:0,s:'+'+pts});blip();if(c.cherry)HZX.collect('cherry');else HZX.prog('cups',1);
-       st.combo++;if(st.combo%10===0){st.rush=5;st.rushes++;st.shake=0.35;HZX.prog('rush',1);st.pops.push({x:W/2,y:GY*0.5,t:0,s:'حمّى الكافيين!'})}}}
+       st.combo++}}
      for(const it of st.items){if(!it.taken&&it.x<cx2&&it.x+it.s>cx1&&it.y<cy2&&it.y+it.s>cy1){it.taken=true;st.ate++;HZX.collect(it.k);HZX.prog('items',1);blip();
        if(it.k==='feta'){st.score+=50}else if(it.k==='acai'){st.rush=5;st.rushes++;st.shake=0.35;HZX.prog('rush',1)}else{st.shield=1}
        st.pops.push({x:it.x+it.s/2,y:it.y,t:0,s:ITEMS[it.k]})}}}
