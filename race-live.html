@@ -52,7 +52,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .lbl li{background:#fff!important;border-inline-start:5px solid #E7B9B2}
 .lbl li:nth-child(1){border-color:#E2A13A}.lbl li:nth-child(2){border-color:#A8A3A0}.lbl li:nth-child(3){border-color:#B5703A}
 .lbl li.me{background:#FBE3E6!important}
-</style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style><style id="hzLeg2">.legend{display:grid;gap:8px}.legend li{justify-content:center;padding:6px!important;background:#fff!important;box-shadow:inset 0 0 0 2px #F2D3CC}.legend li img{width:100%;max-width:200px;height:auto;display:block}</style><style id="hzLeg3">#start .legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 14px}#start .legend li{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0}#start .legend li img{max-width:100%;width:100%}.hzTitle h1{white-space:nowrap;font-size:clamp(30px,9vw,42px)!important}</style><style>#mp[hidden],#go[hidden],#fr[hidden]{display:none}</style><style id="hzQR">
+</style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style><style id="hzLeg2">.legend{display:grid;gap:8px}.legend li{justify-content:center;padding:6px!important;background:#fff!important;box-shadow:inset 0 0 0 2px #F2D3CC}.legend li img{width:100%;max-width:200px;height:auto;display:block}</style><style id="hzLeg3">#start .legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 14px}#start .legend li{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0}#start .legend li img{width:auto;max-width:100%;height:66px;margin:0 auto}.hzTitle h1{white-space:nowrap;font-size:clamp(30px,9vw,42px)!important}</style><style>#mp[hidden],#go[hidden],#fr[hidden]{display:none}</style><style id="hzQR">
 #preBox{margin-top:12px}#preBox[hidden]{display:none}.qrbox{display:grid;justify-items:center;gap:4px;margin:6px auto 10px;padding:12px 12px 10px;background:#fff;border-radius:22px;box-shadow:inset 0 0 0 3px #E7B9B2,inset 0 -6px 0 #E7B9B2;max-width:260px}
 .qrbox canvas{position:static;inset:auto;width:180px;height:180px;image-rendering:pixelated;border-radius:10px}
 .qrbox b{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;font-size:20px;color:#A83226}.qrbox small{font-size:13px;color:#8A5A50}
@@ -755,15 +755,15 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||HZX.isOpen())retur
 /* picture legend v2: item on the left, our giraffe on the right showing what happens */
 const LEGPIC=(()=>{
  const g2=(x,gr,s,ph,air)=>giraffe(x,gr,s,ph,air,'#C83A62','#7E3B3A');
- function pic(fn){const c=document.createElement('canvas');c.width=420;c.height=220;const keep=ctx;ctx=c.getContext('2d');ctx.save();ctx.scale(2,2);ctx.translate(-30,0);try{fn()}catch(e){console.warn(e)}ctx.restore();ctx=keep;return c.toDataURL()}
+ let _sw=116;function pic(fn){const c=document.createElement('canvas');c.width=240;c.height=220;const keep=ctx;ctx=c.getContext('2d');ctx.save();ctx.scale(2,2);ctx.translate(-100,0);try{fn()}catch(e){console.warn(e)}ctx.restore();ctx=keep;const o=document.createElement('canvas');o.width=(_sw+4)*2;o.height=220;o.getContext('2d').drawImage(c,0,0);return o.toDataURL()}
  const rr=(x,y,w,h,r,fill,stroke,lw)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||3;ctx.stroke()}};
  const BAND=['#DA4131','#A83226','#C83A62','#D63F6A','#A34D66','#3F718C','#E2533A','#7A1F2B'];
  // item badge (left): white tile like the menu buttons
- function badge(fn){fn()}
+ let _bd=null;function badge(fn,bx=122,by=58,k=0.6){_bd=[fn,bx,by,k]}
  // chevron
  function chev(){}
  // scene (right): soft panel with container ribs + brand-colour ground strip
- function scene(fn){const x=102,y=7,w=132,h=96;ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,16);ctx.clip();ctx.fillStyle='#FFFFFF';ctx.fillRect(x,y,w,h);rect(x,G,w,2.5,'#E7B9B2');for(let k=0;k<9;k++)rect(x+6+k*15,G+7,8,2.5,'#F2D3CC');fn();ctx.restore()}
+ function scene(fn,w=116){_sw=w;const x=102,y=7,h=96;ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,16);ctx.clip();ctx.fillStyle='#FFFFFF';ctx.fillRect(x,y,w,h);rect(x,G,w,2.5,'#E7B9B2');for(let k=0;k<Math.floor(w/15);k++)rect(x+6+k*15,G+7,8,2.5,'#F2D3CC');fn();if(_bd){const [f,bx,by,k]=_bd;ctx.save();ctx.translate(bx,by);ctx.scale(k,k);ctx.translate(-62,-55);f();ctx.restore();_bd=null}ctx.restore()}
  const G=88; // ground line inside scene
  const speed=(x,y)=>{[['#DA4131',0,30],['#C83A62',12,22],['#E2533A',24,30]].forEach(([c,o,l])=>rr(x+(30-l),y+o,l,6,3,c))};
  const star=(x,y,r,c='#E2A13A')=>{ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?r*0.4:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fill()};
@@ -794,17 +794,17 @@ const LEGPIC=(()=>{
  const badgeShield=()=>{[[44,36,22,'#A83226'],[50,36,30,'#C83A62'],[56,36,37,'#D63F6A'],[62,36,37,'#C83A62'],[68,36,30,'#A83226'],[74,36,22,'#7A1F2B']].forEach(([x,y,h,c])=>B(x,y,6,h,c,2));
   B(53,42,18,4,'#7A1F2B',1);B(55,46,14,15,'#FFFFFF',2);B(55,51,14,5,'#F2A094',0);B(57,48,2.5,2.5,'#C83A62',0)};
  const P={
-  boost:()=>{badge(badgeCups);chev();scene(()=>{gg(100,G,1.6,'#3F718C',0.4,GPAL[0]);
-   const C=['#DA4131','#E2533A','#F5C04A','#C83A62','#A83226'];for(let i=0;i<11;i++){const k=i/11,bx=184-k*72,by=G-10-((i*37)%6)*6-Math.sin(i*1.7)*3,sz=8-k*5;rect(bx,by,sz,sz,C[i%5],1-k*0.7,1.5)}
-   giraffe.wob=0.18;gg(182,G-5,0.9,'#C83A62');giraffe.wob=0})},
-  bean:()=>{badge(badgeBean);chev();scene(()=>{
-      const gx=132,px=gx+200*S2,A=1.15,dx=14*S2,dy=-470*S2,hx=px+dx*Math.cos(A)-dy*Math.sin(A),hy=G+dx*Math.sin(A)+dy*Math.cos(A);
+  boost:()=>{badge(badgeCups,120,62,0.62);chev();scene(()=>{
+   const C=['#DA4131','#E2533A','#F5C04A','#C83A62','#A83226'];for(let i=0;i<9;i++){const k=i/9,bx=154-k*26,by=G-10-((i*37)%6)*5-Math.sin(i*1.7)*3,sz=7-k*4;rect(bx,by,sz,sz,C[i%5],1-k*0.6,1.5)}
+   giraffe.wob=0.18;gg(146,G-5,0.9,'#C83A62');giraffe.wob=0},98)},
+  bean:()=>{badge(badgeBean,0,0,0);chev();scene(()=>{
+      const gx=108,px=gx+200*S2,A=1.15,dx=14*S2,dy=-470*S2,hx=px+dx*Math.cos(A)-dy*Math.sin(A),hy=G+dx*Math.sin(A)+dy*Math.cos(A);
    ctx.save();ctx.globalAlpha=0.5;ctx.fillStyle='#E7B9B2';[[px-10,G-2,5],[px+6,G-3,6],[px+22,G-2,4]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()});ctx.restore();
    ctx.save();ctx.translate(px,G);ctx.rotate(A);ctx.translate(-px,-G);gg(gx,G,0.2,'#3F718C',1,GPAL[0]);ctx.restore();
-   ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.2;ctx.setLineDash([4,4]);ctx.globalAlpha=0.85;ctx.beginPath();ctx.moveTo(92,hy-5);ctx.lineTo(hx-26,hy-5);ctx.stroke();ctx.restore();bean(hx-16,hy-5,0.6,0.4);
+   _bd[1]=hx-24;_bd[2]=hy-6;_bd[3]=0.5;
    ctx.save();ctx.fillStyle='#E2A13A';ctx.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8,r=k%2?4:10;ctx.lineTo(hx+2+Math.cos(a)*r,hy-5+Math.sin(a)*r)}ctx.closePath();ctx.globalAlpha=0.9;ctx.fill();ctx.restore();
    [[0,'#DA4131'],[2.1,'#C83A62'],[4.2,'#E2A13A']].forEach(([a,c])=>rect(hx+Math.cos(a)*11-2.5,hy-5+Math.sin(a)*4-2.5,5,5,c,1,1.5))})},
-  shield:()=>{badge(badgeShield);chev();scene(()=>{gg(152,G,0.6,'#C83A62');gameShield(152,G)})}
+  shield:()=>{badge(badgeShield,122,58,0.62);chev();scene(()=>{gg(136,G,0.6,'#C83A62');gameShield(136,G)},88)}
  };
  if(typeof drawItem==='function'){
   const item=(k,x,y,s)=>drawItem({k,x,y,s});
