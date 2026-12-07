@@ -52,7 +52,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .lbl li:nth-child(1){border-color:#E2A13A}.lbl li:nth-child(2){border-color:#A8A3A0}.lbl li:nth-child(3){border-color:#B5703A}
 .lbl li.me{background:#FBE3E6!important}
 </style><style id="hzLeg">.legend li{padding:6px 10px 6px 8px}.legend svg{width:112px!important;height:56px!important;flex:none;background:#fff;border-radius:12px;padding:2px}</style><style id="hzLeg2">.legend{display:grid;gap:8px}.legend li{justify-content:center;padding:6px!important;background:#fff!important;box-shadow:inset 0 0 0 2px #F2D3CC}.legend li img{width:100%;max-width:200px;height:auto;display:block}</style><style id="hzLeg3">#start .legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 14px}#start .legend li{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0}#start .legend li img{max-width:100%;width:100%}.hzTitle h1{white-space:nowrap;font-size:clamp(30px,9vw,42px)!important}</style><style>#mp[hidden],#go[hidden],#fr[hidden]{display:none}</style><style id="hzQR">
-.qrbox{display:grid;justify-items:center;gap:4px;margin:6px auto 10px;padding:12px 12px 10px;background:#fff;border-radius:22px;box-shadow:inset 0 0 0 3px #E7B9B2,inset 0 -6px 0 #E7B9B2;max-width:260px}
+#preBox{margin-top:12px}#preBox[hidden]{display:none}.qrbox{display:grid;justify-items:center;gap:4px;margin:6px auto 10px;padding:12px 12px 10px;background:#fff;border-radius:22px;box-shadow:inset 0 0 0 3px #E7B9B2,inset 0 -6px 0 #E7B9B2;max-width:260px}
 .qrbox canvas{position:static;inset:auto;width:180px;height:180px;image-rendering:pixelated;border-radius:10px}
 .qrbox b{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;font-size:20px;color:#A83226}.qrbox small{font-size:13px;color:#8A5A50}
 .cam{position:relative;width:100%;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#3A160E;margin:10px 0 4px}
@@ -266,6 +266,7 @@ h1{font-size:44px}h2{font-size:34px}
   <input class="mpin" id="pname" maxlength="12" placeholder="اكتب اسمك" autocomplete="nickname">
   <button class="go" id="mp" type="button">سباق جماعي أونلاين 🌍</button>
   <button class="go fr" id="fr" type="button" aria-expanded="false">العب مع أصدقائك 👥</button>
+  <div class="qrbox" id="preBox" hidden><canvas id="preQR" width="220" height="220" aria-label="كود الغرفة"></canvas><b>امسح لدخول الغرفة واللعب 📷</b><small>صاحبك يوجّه كاميرا جواله على الكود ويدخل معك</small></div>
   <div class="frp" id="frp" hidden>
    <div class="frl">كم لاعب في الغرفة؟</div>
    <div class="frs" role="group" aria-label="عدد اللاعبين"><button type="button" data-sz="2">2</button><button type="button" data-sz="3">3</button><button type="button" data-sz="4" aria-pressed="true">4</button></div>
@@ -684,7 +685,7 @@ async function frJoin(code){if(!await prep($('mp')))return;MP.priv=true;
   await joinRoom(code);$('mpnote').textContent=''}catch(e){$('mpnote').textContent='ما قدرت أدخل الغرفة، جرّب مرة ثانية';MP.on=false}}
 function lobbyUI(){if(!MP.on||MP.began)return;const ps=Object.values(MP.players).sort((x,y)=>(x.j||0)-(y.j||0)),cap=MP.priv?MP.size:MAXP;
  const ol=$('lobList');ol.textContent='';ps.forEach((p,i)=>{const li=document.createElement('li');const n=document.createElement('span');n.className='n';n.textContent=i+1;n.style.background=NETC[i%4];const nm=document.createElement('span');nm.textContent=String(p.n||'لاعب');li.append(n,nm);ol.append(li)});
- if(MP.priv){$('lobSub').textContent=ps.length+' من '+cap+' — '+(ps.length>=cap?'اكتملت! نبدأ…':MP.hostId===MP.pid?'ادعُ أصحابك أو ابدأ الحين':'بانتظار صاحب الغرفة يبدأ');$('lobFill').style.width=Math.min(100,ps.length/cap*100)+'%';return}
+ if(MP.priv&&!MP.bots&&ps.length<cap){$('lobSub').textContent='دخل '+ps.length+' — '+(MP.hostId===MP.pid?'اضغط ابدأ لما يدخل الكل':'بانتظار صاحب الغرفة يبدأ');$('lobFill').style.width=Math.min(100,ps.length/cap*100)+'%';return}else if(MP.priv){$('lobSub').textContent=ps.length+' من '+cap+' — '+(ps.length>=cap?'اكتملت! نبدأ…':MP.hostId===MP.pid?'ادعُ أصحابك أو ابدأ الحين':'بانتظار صاحب الغرفة يبدأ');$('lobFill').style.width=Math.min(100,ps.length/cap*100)+'%';return}
  const left=Math.max(0,Math.ceil((MP.created+LOBBY_MS-nowS())/1000));
  $('lobSub').textContent=ps.length+' من '+cap+' لاعبين — '+(ps.length>=cap?'اكتملت! نبدأ…':'يبدأ خلال '+left+' ثانية');
  $('lobFill').style.width=Math.min(100,(1-left*1000/LOBBY_MS)*100)+'%'}
@@ -2106,6 +2107,28 @@ async function scanStart(){$('scan').hidden=false;$('scanNote').textContent='ج�
  catch(e){$('scanNote').textContent='ما قدرت أفتح الكاميرا. افتح كاميرا الجوال وامسح الكود منها مباشرة.'}}
 $('scanBtn').addEventListener('click',scanStart);$('scanX').addEventListener('click',scanStop);
 ['pointerdown','touchstart','keydown'].forEach(ev=>$('scan').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+
+/* ready room on the start screen: friend scans, both land in the room */
+function paintQR(cv,url){const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),pad=3,k=Math.floor(220/(n+pad*2)),off=Math.floor((220-k*n)/2),c=cv.getContext('2d');
+ c.fillStyle='#fff';c.fillRect(0,0,220,220);c.fillStyle='#7A1F2B';for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))c.fillRect(off+col*k,off+r*k,k,k)}
+let PRE=null,preRef=null,preMeta=null;
+async function setupPre(){if(/^#join-/.test(location.hash||'')||MP.on)return;
+ try{await fb();MP.pid=MP.pid||'p'+Math.random().toString(36).slice(2,9);if(preRef){preRef.off();preRef=null}
+  PRE='f'+Math.random().toString(36).slice(2,8);const meta=MP.db.ref('race/rooms/'+PRE+'/meta');preMeta={size:MAXP,bots:false,seed:1+Math.floor(Math.random()*2e9),host:MP.pid,created:nowS()};
+  await meta.set(preMeta);try{meta.onDisconnect().remove()}catch(e){}
+  paintQR($('preQR'),PAGE_URL+'#join-'+PRE);$('preBox').hidden=false;
+  preRef=MP.db.ref('race/rooms/'+PRE+'/players');preRef.on('value',sn=>{const v=sn.val()||{};if(!MP.on&&Object.keys(v).some(k=>k!==MP.pid))hostPre()})}catch(e){$('preBox').hidden=true}}
+async function hostPre(){if(MP.on||!PRE)return;const code=PRE;if(preRef){preRef.off();preRef=null}
+ if(!await prep($('fr')))return;MP.priv=true;
+ try{const m=preMeta||{};MP.size=m.size||MAXP;MP.bots=!!m.bots;MP.seed=m.seed||1+Math.floor(Math.random()*2e9);MP.hostId=MP.pid;MP.created=m.created||nowS();
+  await joinRoom(code);$('mpnote').textContent=''}catch(e){console.error('hostPre',e);$('mpnote').textContent='';MP.on=false}}
+// creating a room from the panel reuses the ready room
+const _frCreate=frCreate;frCreate=async function(){if(PRE&&!MP.on){if(preRef){preRef.off();preRef=null}if(!await prep($('frGo')))return;MP.priv=true;const code=PRE;
+ try{MP.size=FR_SIZE;MP.bots=$('frBots').checked;MP.seed=1+Math.floor(Math.random()*2e9);MP.hostId=MP.pid;MP.created=nowS();
+  await MP.db.ref('race/rooms/'+code+'/meta').set({size:MP.size,bots:MP.bots,seed:MP.seed,host:MP.pid,created:MP.created});await joinRoom(code);$('mpnote').textContent='';
+  invite(PAGE_URL+'#join-'+code,'انضم لغرفتي في فن رن الزرافات 🦒☕')}catch(e){MP.on=false}return}return _frCreate()};
+const _mpLeave=mpLeave;mpLeave=function(){const was=MP.on;_mpLeave();if(was){PRE=null;setTimeout(setupPre,600)}};
+setupPre();
 resize();requestAnimationFrame(step);
 }
 </script>
