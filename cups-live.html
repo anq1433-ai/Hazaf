@@ -524,11 +524,18 @@ function fillLegend(el,keys){if(!el)return;el.innerHTML=keys.map(([k,n])=>`<li><
 
 /* tap guide: one tap = jump, two taps = higher jump */
 function tapPic(n){const c=document.createElement('canvas');c.width=280;c.height=260;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);
- try{const w=140,h=130,G=h-22,S=0.14,lift=n===1?16:44,gx=70-165*S;ctx.save();ctx.beginPath();ctx.roundRect(0,0,w,h,18);ctx.clip();ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,w,h);
-  rect(0,G,w,2.5,'#E7B9B2');for(let k=0;k<9;k++)rect(6+k*15,G+7,8,2.5,'#F2D3CC');
-  ctx.save();ctx.strokeStyle='#C83A62';ctx.lineWidth=2.2;ctx.setLineDash([4,4]);ctx.globalAlpha=0.8;ctx.beginPath();ctx.moveTo(10,G-2);ctx.quadraticCurveTo(38,G-2-lift*2.1,66,G-2-lift);ctx.stroke();ctx.restore();
+ try{const w=140,h=130,G=h-22,S=0.13,lift=n===1?12:34,gx=70-165*S,TC=n===1?['#2E86DE','#5FA8EE']:['#14A39A','#3CC4B8'],BG=n===1?'#EAF3FC':'#E6F6F3';
+  ctx.save();ctx.beginPath();ctx.roundRect(0,0,w,h,18);ctx.clip();ctx.fillStyle=BG;ctx.fillRect(0,0,w,h);
+  [[18,38,'#FFFFFF'],[96,26,'#FFFFFF']].forEach(([x,y,col])=>{rect(x,y,20,6,col,0.9,3);rect(x+5,y-4,11,6,col,0.9,3)});
+  rect(0,G,w,h-G,'#FFFFFF');rect(0,G,w,2.5,'#E7B9B2');const dc=['#2E86DE','#14A39A','#F5C04A','#E2533A','#C83A62'];for(let k=0;k<9;k++)rect(6+k*15,G+7,8,2.5,dc[k%5],0.55,1);
+  const tr=n===1?['#2E86DE','#5FA8EE','#8EC5F4']:['#14A39A','#2E86DE','#F5C04A'];
+  for(let i=0;i<9;i++){const t=i/8,x=(1-t)*(1-t)*10+2*(1-t)*t*38+t*t*62,y=(1-t)*(1-t)*(G-2)+2*(1-t)*t*(G-2-lift*1.9)+t*t*(G-2-lift),sz=2.5+t*3.5;rect(x-sz/2,y-sz/2,sz,sz,tr[i%3],0.4+t*0.6,1.2)}
   giraffe(gx,G-lift,S,0,true);
-  for(let k=0;k<n;k++){const x=16+k*18,y=16;ctx.fillStyle='#C83A62';ctx.beginPath();ctx.arc(x,y,6.5,0,7);ctx.fill();ctx.strokeStyle='#C83A6255';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,10.5,0,7);ctx.stroke()}
+  const cy=n===1?46:12;hzCup(gx+42,cy,14,18,1,n===1?'#3F718C':'#2E7D7A');
+  [[gx+40,cy-3],[gx+60,cy+2],[gx+50,cy-8]].forEach(([x,y],k)=>rect(x,y,3,3,['#F5C04A','#E2533A','#5FA8EE'][k],1,0.8));
+  for(let k=0;k<n;k++){const x=18+k*24,y=18,col=k?TC[1]:TC[0];
+   [[-11,-11],[7,-11],[-11,7],[7,7],[-2,-14],[-14,-2],[10,-2],[-2,10]].forEach(([dx,dy])=>rect(x+dx,y+dy,4,4,col,0.35,1));
+   rect(x-7,y-7,14,14,col,1,4);rect(x-4,y-4,8,8,'#FFFFFF',1,2.5);rect(x-2,y-2,4,4,col,1,1)}
   ctx.restore()}catch(e){console.warn(e)}
  ctx=keep;return c.toDataURL()}
 function fillTap(){const el=document.getElementById('legend1');if(!el)return;el.innerHTML=[[1,'ضغطة = قفزة'],[2,'ضغطتين = قفزة أعلى']].map(([n,t])=>`<li><img alt="${t}" src="${tapPic(n)}"></li>`).join('')}
