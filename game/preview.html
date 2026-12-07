@@ -420,6 +420,7 @@ const LB_EX=['زب','زبي','زبه','كس','كسي','طيز','نيك','خرا'
 function lbName(n){n=String(n||'').trim();if(!/^[A-Za-zء-ي]{2,12}$/.test(n))return null;const k=LBNORM(n);if(LB_EX.includes(k)||LB_IN.some(w=>k.includes(w)))return null;return n}
 async function lbSubmit(name,score){try{await fetch(SBU+'/rest/v1/rpc/submit_score',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({p_name:name,p_score:Math.round(score)})})}catch(e){}}
 async function lbTop(){const r=await fetch(SBU+'/rest/v1/game_scores?select=name,score&order=score.desc,updated_at.asc&limit=4',{headers:{apikey:SBK}});if(!r.ok)throw 0;return r.json()}
+window.lbTop=lbTop;
 async function lbShow(sc){const box=document.getElementById('lbList'),msg=document.getElementById('lbMsg');if(!box)return;
  const raw=pname1(),nm=lbName(raw);
  if(nm)await lbSubmit(nm,sc);else if(msg)msg.textContent='اكتب اسمك في شاشة البداية (كلمة وحدة، حروف بس) عشان تدخل قائمة الأبطال';
@@ -1881,5 +1882,22 @@ resize();requestAnimationFrame(step);
 
 <!--hz-home--><style>#hzHome{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:99990;display:flex;align-items:center;justify-content:center;width:50px;height:46px;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(110,40,30,.18);text-decoration:none;-webkit-tap-highlight-color:transparent}#hzHome svg{width:38px;height:36px;display:block}#hzHome[hidden]{display:none}</style>
 <a id="hzHome" href="/" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 38 36" aria-hidden="true"><rect x="7" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="23" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="2" y="5" width="34" height="29" rx="5" fill="#D3293A"/><rect x="2" y="27" width="34" height="7" rx="3" fill="#962027" opacity=".55"/><path d="M19 10 9 18h3v8h5v-5h4v5h5v-8h3z" fill="#fff"/></svg></a>
-<script>(function(){var h=document.getElementById('hzHome');var ids=["start"];if(!ids.length)return;function u(){var v=ids.some(function(i){var e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none';});h.hidden=!v;}u();setInterval(u,400);})();</script><!--/hz-home--><style>.lb{margin:0 0 12px;text-align:start}.lbt{font-family:Lalezar,Tajawal,sans-serif;color:#A83226;font-size:20px;text-align:center;margin-bottom:4px}.lbl{list-style:none;margin:0;padding:0;display:grid;gap:5px}.lbl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 12px;border-radius:12px;background:#F8F1EF;font-size:15px;font-weight:700}.lbl li.me{background:#FBE3E6;box-shadow:inset 0 0 0 2px #C83A62}.lbl .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#C83A62;color:#fff;font-size:14px}.lbl .n.bst{background:#E2A13A}.lbl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbl li.one{grid-template-columns:1fr;text-align:center}.lbl .pt{color:#A83226;font-weight:800}.lbm{font-size:12px;color:#8A5A50;text-align:center;margin-top:4px}</style></body>
+<script>(function(){var h=document.getElementById('hzHome');var ids=["start"];if(!ids.length)return;function u(){var v=ids.some(function(i){var e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none';});h.hidden=!v;}u();setInterval(u,400);})();</script><!--/hz-home--><style>.lb{margin:0 0 12px;text-align:start}.lbt{font-family:Lalezar,Tajawal,sans-serif;color:#A83226;font-size:20px;text-align:center;margin-bottom:4px}.lbl{list-style:none;margin:0;padding:0;display:grid;gap:5px}.lbl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 12px;border-radius:12px;background:#F8F1EF;font-size:15px;font-weight:700}.lbl li.me{background:#FBE3E6;box-shadow:inset 0 0 0 2px #C83A62}.lbl .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#C83A62;color:#fff;font-size:14px}.lbl .n.bst{background:#E2A13A}.lbl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbl li.one{grid-template-columns:1fr;text-align:center}.lbl .pt{color:#A83226;font-weight:800}.lbm{font-size:12px;color:#8A5A50;text-align:center;margin-top:4px}</style><style>
+#start .lb.mini{margin-top:12px;padding:8px 10px 10px}
+#start .lb.mini .lbt{font-size:17px;margin-bottom:6px}
+#start .lb.mini .lbl{gap:4px}
+#start .lb.mini .lbl li{padding:4px 10px;font-size:14px}
+#start .lb.mini .lbl .n{width:22px;height:22px;font-size:13px}
+</style>
+<script>
+(function(){const card=document.querySelector('#start .card');if(!card||typeof window.lbTop!=='function')return;
+const box=document.createElement('div');box.className='lb mini';box.innerHTML='<div class="lbt">🏆 الأبطال</div><ol class="lbl" id="lbStart"><li class="one"><span class="nm">جاري التحميل…</span></li></ol>';
+const row=document.getElementById('startRow');row&&row.after?row.after(box):card.appendChild(box);
+window.lbStartRefresh=async function(){const L=document.getElementById('lbStart');try{const top=await lbTop();
+L.innerHTML=top.length?top.map((r,i)=>`<li><span class="n${i===0?' bst':''}">${i+1}</span><span class="nm">${HZX.esc(r.name)}</span><span class="pt">${r.score}</span></li>`).join(''):'<li class="one"><span class="nm">كن أول بطل!</span></li>'}catch(e){L.innerHTML='<li class="one"><span class="nm">كن أول بطل!</span></li>'}};
+lbStartRefresh();
+const st=document.getElementById('start');new MutationObserver(()=>{if(!st.hidden)lbStartRefresh()}).observe(st,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+</body>
 </html>
