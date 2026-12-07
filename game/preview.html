@@ -289,10 +289,7 @@ function hzCup(x,y,w,h,alpha=1,col='#C83A62'){const band=/E2533A|F0703A|DA4131|E
   bx(X,by,cw,h1,hzShade(col,sh));bx(X,by+h1+gp,cw,h2,c===1?hzShade(band,-0.08):band);bx(X,by+h1+h2+gp*2,cw,h3-edge,hzShade(col,sh-0.08))}
  const q=Math.max(1.4,cw*0.38);ctx.fillStyle='#FFFFFF';ctx.fillRect(x+cw*0.26,by+h1*0.22,q,q*1.3);ctx.fillStyle='#7A1F2B';ctx.fillRect(x+2*(cw+gp)+cw*0.3,by+h1+h2+gp*2+h3*0.5,q,q);ctx.globalAlpha=1}
 const CUPC=['#DA4131','#C83A62','#3F718C','#E2533A','#A34D66'];
-const HZLOGO=new Image();HZLOGO.src='/img/hazaf_mark.webp';
-function drawCup(c){const t=performance.now()/1000+c.x*0.01,bob=Math.sin(t*2.4)*c.h*0.06,lw=c.h*1.45,lh=lw*0.5,cx=c.x+c.w/2,cy=c.y+c.h/2+bob;
- if(HZLOGO.complete&&HZLOGO.naturalWidth){ctx.save();ctx.globalAlpha=0.18;ctx.fillStyle='#C83A62';ctx.beginPath();ctx.ellipse(cx,c.y+c.h+c.h*0.28,lw*0.32,c.h*0.07,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.drawImage(HZLOGO,cx-lw/2,cy-lh/2,lw,lh);ctx.restore()}
- else{if(c.pal===undefined)c.pal=Math.random()<0.5?0:1;const R=c.h*0.5;hzRing(cx,cy,1,t,R*0.15,R,HZPAL[c.pal])}}
+function drawCup(c){if(c.ci===undefined)c.ci=Math.floor(Math.random()*6);const t=performance.now()/1000+c.x*0.01,bob=Math.sin(t*2.4)*c.h*0.06;hzMark(c.x+c.w/2,c.y+c.h/2+bob,c.h*1.15,1,HZMC[c.ci])}
 function blip(){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(1760,t+0.08);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.15)}catch(e){}}
 function spawn(){
   {const o=OBK[Math.floor(rnd()*OBK.length)],sc=0.85+rnd()*0.35;st.obs.push({t:'art',k:o.k,sc,x:W+20,hw:o.w*sc,hh:o.h*sc})}
@@ -1839,7 +1836,13 @@ function cupsHero(){const c=document.createElement('canvas');c.width=600;c.heigh
  ctx=keep;return c.toDataURL()}
 
 /* animated start logo */
-const HZLOGO2=new Image();HZLOGO2.src='/img/hazaf_mark.webp';function hzLogoAt(x,y,a,w){if(!(HZLOGO2.complete&&HZLOGO2.naturalWidth))return;const h=w*HZLOGO2.naturalHeight/HZLOGO2.naturalWidth;ctx.save();ctx.globalAlpha=a;ctx.drawImage(HZLOGO2,x-w/2,y-h/2,w,h);ctx.restore()}
+const HZMC=['#D3293A','#2E86DE','#C83A62','#14A39A','#F0703A','#962027'];
+function hzMark(cx,cy,w,a,col){const h=w*0.62,x=cx-w/2,y=cy-h/2;ctx.save();ctx.globalAlpha=a;
+ ctx.fillStyle='#FFFFFF';ctx.beginPath();ctx.roundRect(x,y,w,h,h*0.28);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=Math.max(1,w*0.045);ctx.stroke();
+ const fs=w*0.2;ctx.fillStyle=col;ctx.font='800 '+fs+'px Tajawal,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ const L='HAZAF',sp=w*0.165,x0=cx-sp*2;for(let i=0;i<5;i++)ctx.fillText(L[i],x0+i*sp,y+h*0.47);
+ const dw=w*0.6,dx=cx-dw/2,n=6,g=dw*0.04,seg=(dw-g*(n-1))/n;for(let i=0;i<n;i++){ctx.fillStyle=HZMC[(i+HZMC.indexOf(col)+1)%HZMC.length];ctx.beginPath();ctx.roundRect(dx+i*(seg+g),y+h*0.56,seg,h*0.07,h*0.035);ctx.fill()}
+ ctx.fillStyle=col;ctx.font='700 '+(w*0.075)+'px Tajawal,Arial,sans-serif';ctx.fillText('SPECIALTY COFFEE',cx,y+h*0.84);ctx.restore()}
 function heroAnim(draw){const img=document.getElementById('startHero');if(!img)return;const cv=document.createElement('canvas');cv.className=img.className;cv.id='startHeroC';cv.width=600;cv.height=240;cv.setAttribute('role','img');cv.setAttribute('aria-label',img.alt);img.replaceWith(cv);const c2=cv.getContext('2d');const t0=performance.now();
  const fr=now=>{if(cv.isConnected&&cv.offsetParent!==null){const keep=ctx;ctx=c2;ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,300,120);try{draw((now-t0)/1000)}catch(e){}ctx.setTransform(1,0,0,1,0,0);ctx=keep;giraffe.wob=giraffe.jx=giraffe.jy=0}requestAnimationFrame(fr)};requestAnimationFrame(fr)}
 function heroGround(t,G,sp){rect(0,G,300,4,'#E7B9B2');const off=(t*sp)%16;for(let i=0;i<16;i++){const x=8+i*16-off;if(x>-9&&x<232)rect(x,G+8,9,3,'#F2D3CC')}}
@@ -1849,7 +1852,7 @@ heroAnim(t=>{const G=108,S=0.17,gx=34,cx=gx+46,sp=95,cy=G-74,JT=0.36;
  const n0=Math.floor((t*sp-170)/78)-2;let y=0,air=false;
  for(let i=n0;i<n0+6;i++){const tc=(250+i*78-cx)/sp,d=t-tc;if(Math.abs(d)<JT){air=true;y=Math.sin((d+JT)/(2*JT)*Math.PI)*30}}
  for(let i=n0;i<n0+6;i++){const x=250+i*78-t*sp,tc=(250+i*78-cx)/sp,d=t-tc,col=CUPC[((i%5)+5)%5];
-  if(d<0){if(x<250)hzLogoAt(x,cy-((i%2+2)%2)*8+Math.sin(t*2.4+i)*1.5,Math.min(1,(250-x)/24),34)}
+  if(d<0){if(x<250)hzMark(x,cy-((i%2+2)%2)*8+Math.sin(t*2.4+i)*1.5,36,Math.min(1,(250-x)/24),HZMC[((i%6)+6)%6])}
   else if(d<0.6){const k=d/0.6;ctx.globalAlpha=1-k;ctx.fillStyle='#C83A62';ctx.beginPath();ctx.roundRect(cx-2,cy-26-k*16,26,13,6);ctx.fill();ctx.fillStyle='#fff';ctx.font="11px 'Lalezar',sans-serif";ctx.textAlign='center';ctx.fillText('+10',cx+11,cy-16-k*16);
    [[-10,-6],[12,-10],[2,8],[-14,6]].forEach(([dx,dy],j)=>rect(cx+dx*(1+k*1.6)-2,cy+dy*(1+k*1.6)-2,4,4,['#F5C04A','#E2533A','#C83A62','#E2A13A'][j],1-k,1));ctx.globalAlpha=1}}
  giraffe(gx,G-y,S,t*11,air)});
