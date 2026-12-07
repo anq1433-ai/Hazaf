@@ -1821,6 +1821,11 @@ function cupsHero(){const c=document.createElement('canvas');c.width=600;c.heigh
  }catch(e){console.warn(e)}
  ctx=keep;return c.toDataURL()}
 
+const HZL=[['10001','10001','11111','10001','10001'],['01110','10001','11111','10001','10001'],['11111','00010','00100','01000','11111'],['01110','10001','11111','10001','10001'],['11111','10000','11110','10000','10000']],HZLC=['#DA4131','#C83A62','#2E86DE','#F0A13A','#14A39A'];
+function hzLetter(cx,cy,k,a=1,b=5.2){const m=HZL[k],col=HZLC[k],g=b*0.1,sz=5*b,x0=cx-sz/2,y0=cy-sz/2;
+ rect(x0-b*0.6,y0-b*0.6,sz+b*1.2,sz+b*1.2,hzShade(col,0.82),0.9*a,b*1.1);
+ m.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')rect(x0+c*b+g/2,y0+r*b+g/2,b-g,b-g,hzShade(col,((r*3+c*5)%4-1.5)*0.07),a,b*0.3)}));
+ rect(x0+g/2+b*0.22,y0+g/2+b*0.22,b*0.35,b*0.35,'#FFFFFF',0.9*a,0)}
 /* animated start logo */
 function heroAnim(draw){const img=document.getElementById('startHero');if(!img)return;const cv=document.createElement('canvas');cv.className=img.className;cv.id='startHeroC';cv.width=600;cv.height=240;cv.setAttribute('role','img');cv.setAttribute('aria-label',img.alt);img.replaceWith(cv);const c2=cv.getContext('2d');const t0=performance.now();
  const fr=now=>{if(cv.isConnected&&cv.offsetParent!==null){const keep=ctx;ctx=c2;ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,300,120);try{draw((now-t0)/1000)}catch(e){}ctx.setTransform(1,0,0,1,0,0);ctx=keep;giraffe.wob=giraffe.jx=giraffe.jy=0}requestAnimationFrame(fr)};requestAnimationFrame(fr)}
@@ -1831,7 +1836,7 @@ heroAnim(t=>{const G=108,S=0.17,gx=34,cx=gx+46,sp=95,cy=G-74,JT=0.36;
  const n0=Math.floor((t*sp-170)/78)-2;let y=0,air=false;
  for(let i=n0;i<n0+6;i++){const tc=(250+i*78-cx)/sp,d=t-tc;if(Math.abs(d)<JT){air=true;y=Math.sin((d+JT)/(2*JT)*Math.PI)*30}}
  for(let i=n0;i<n0+6;i++){const x=250+i*78-t*sp,tc=(250+i*78-cx)/sp,d=t-tc,col=CUPC[((i%5)+5)%5];
-  if(d<0){if(x<246)hzCup(x-10,cy-13,20,26,Math.min(1,(246-x)/20),col)}
+  if(d<0){if(x<246)hzLetter(x,cy,((i%5)+5)%5,Math.min(1,(246-x)/20))}
   else if(d<0.6){const k=d/0.6;ctx.globalAlpha=1-k;ctx.fillStyle='#C83A62';ctx.beginPath();ctx.roundRect(cx-2,cy-26-k*16,26,13,6);ctx.fill();ctx.fillStyle='#fff';ctx.font="11px 'Lalezar',sans-serif";ctx.textAlign='center';ctx.fillText('+10',cx+11,cy-16-k*16);
    [[-10,-6],[12,-10],[2,8],[-14,6]].forEach(([dx,dy],j)=>rect(cx+dx*(1+k*1.6)-2,cy+dy*(1+k*1.6)-2,4,4,['#F5C04A','#E2533A','#C83A62','#E2A13A'][j],1-k,1));ctx.globalAlpha=1}}
  giraffe(gx,G-y,S,t*11,air)});
