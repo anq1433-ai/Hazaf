@@ -77,6 +77,12 @@ h2::after{content:"";display:block;width:120px;height:6px;margin:8px auto 0;bord
 footer{text-align:center;color:var(--mut);font-weight:700;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
 footer small{display:block;margin-top:6px;font-size:13px}
 
+.tab[hidden]{display:none}
+.nav a[aria-selected=true]{background-color:var(--rd);color:#fff;background-image:none}
+.nav a[aria-selected=true]::before{background:#fff;box-shadow:11px 0 0 -1px #F5C04A}
+.nav a.lock[aria-selected=true] svg rect:first-child,.nav a.lock[aria-selected=true] svg path{fill:#fff;stroke:#fff}
+.top{padding-top:calc(14px + env(safe-area-inset-top))}.hlogo{width:min(250px,64vw)}.top h1{font-size:26px;margin-top:4px}.top p{margin:2px 0 10px;font-size:14px}
+h2{margin-top:22px}
 @media(max-width:700px){.sec{grid-template-columns:minmax(0,1fr)}.sec>.card:last-child:nth-child(odd){width:auto}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{width:280px}.top h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -89,17 +95,37 @@ footer small{display:block;margin-top:6px;font-size:13px}
   <div class="bars" id="topbars" aria-hidden="true"></div>
 </header>
 
-<nav class="nav" aria-label="الأقسام">
-  <a href="#menu">المنيو</a>
-  <a href="#games">الألعاب</a>
-  <a href="#photos">صور المنتجات</a>
-  <a href="#gallery">المعرض</a>
-  <a href="#team">ملف الهوية</a>
-  <a class="lock" href="#team"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#A83226"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#A83226" stroke-width="2.4" fill="none"/><rect x="11" y="13.5" width="2" height="4" rx="1" fill="#fff"/></svg>لوحة التحكم</a>
+<nav class="nav" aria-label="الأقسام" role="tablist">
+  <a href="#photos" data-t="photos" role="tab">صور المنتجات</a>
+  <a href="#menu" data-t="menu" role="tab">المنيو</a>
+  <a href="#games" data-t="games" role="tab">الألعاب</a>
+  <a href="#gallery" data-t="gallery" role="tab">المعرض</a>
+  <a class="lock" href="#team" data-t="team" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#A83226"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#A83226" stroke-width="2.4" fill="none"/><rect x="11" y="13.5" width="2" height="4" rx="1" fill="#fff"/></svg>للفريق</a>
 </nav>
 
 <main>
-  <h2 id="menu">المنيو</h2>
+  <section class="tab" id="t-photos" role="tabpanel" hidden>
+  <h2>صور المنتجات</h2>
+  <section class="phbox">
+    <div class="pgrid">
+      <figure class="ph"><img src="/p/s/cheesecake.jpg" alt="مدريد تشيز كيك" loading="lazy"><figcaption>مدريد تشيز كيك</figcaption></figure>
+      <figure class="ph"><img src="/p/s/chococake.jpg" alt="كيك الشوكولاتة" loading="lazy"><figcaption>كيك الشوكولاتة</figcaption></figure>
+      <figure class="ph"><img src="/p/s/pottery.jpg" alt="فخار كوكيز" loading="lazy"><figcaption>فخار كوكيز</figcaption></figure>
+      <figure class="ph"><img src="/p/s/pecan.jpg" alt="دولتشي بيكان" loading="lazy"><figcaption>دولتشي بيكان</figcaption></figure>
+      <figure class="ph"><img src="/p/s/mango.jpg" alt="مانجو بلوم" loading="lazy"><figcaption>مانجو بلوم</figcaption></figure>
+      <figure class="ph"><img src="/p/s/datecake.jpg" alt="كيكة تمر" loading="lazy"><figcaption>كيكة تمر</figcaption></figure>
+      <figure class="ph"><img src="/p/s/cookies.jpg" alt="كوكيز" loading="lazy"><figcaption>كوكيز</figcaption></figure>
+      <figure class="ph"><img src="/p/s/rockyroad.jpg" alt="روكي رود" loading="lazy"><figcaption>روكي رود</figcaption></figure>
+      <figure class="ph"><img src="/p/s/feta.jpg" alt="بريوش فيتا" loading="lazy"><figcaption>بريوش فيتا</figcaption></figure>
+      <figure class="ph"><img src="/p/s/turkey.jpg" alt="بريوش تيركي" loading="lazy"><figcaption>بريوش تيركي</figcaption></figure>
+      <figure class="ph"><img src="/p/s/acai.jpg" alt="آساي" loading="lazy"><figcaption>آساي</figcaption></figure>
+    </div>
+    <div class="phfoot"><a class="ib" href="/menu.html" style="text-decoration:none">الأسعار في المنيو</a></div>
+  </section>
+  </section>
+
+  <section class="tab" id="t-menu" role="tabpanel" hidden>
+  <h2>المنيو</h2>
   <div class="sec">
     <a class="card" href="/menu.html">
       <div class="thumb"><img src="/img/thumb_menu.jpg" alt=""></div>
@@ -108,8 +134,10 @@ footer small{display:block;margin-top:6px;font-size:13px}
       <div class="acts"><span class="ib"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="5" fill="#D3293A"/><rect x="14" y="13" width="20" height="4" rx="2" fill="#fff"/><rect x="14" y="21" width="20" height="4" rx="2" fill="#fff"/><rect x="14" y="29" width="12" height="4" rx="2" fill="#fff"/></svg>افتح المنيو</span></div>
     </a>
   </div>
+  </section>
 
-  <h2 id="games">الألعاب</h2>
+  <section class="tab" id="t-games" role="tabpanel" hidden>
+  <h2>الألعاب</h2>
   <div class="sec">
     <a class="card" href="/game/">
       <div class="thumb"><iframe src="/play/collect.html?v=VER" title="" tabindex="-1" loading="lazy" data-live></iframe></div>
@@ -124,23 +152,10 @@ footer small{display:block;margin-top:6px;font-size:13px}
       <div class="acts"><span class="ib"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="4" height="36" rx="2" fill="#7A1F2B"/><g fill="#A83226"><rect x="14" y="8" width="8" height="7"/><rect x="30" y="8" width="8" height="7"/><rect x="22" y="15" width="8" height="7"/><rect x="14" y="22" width="8" height="7"/><rect x="30" y="22" width="8" height="7"/></g><rect x="14" y="8" width="24" height="21" fill="none" stroke="#A83226" stroke-width="1.5"/></svg>ابدأ السباق</span></div>
     </a>
   </div>
-
-  <h2 id="photos">صور المنتجات</h2>
-  <section class="phbox">
-    <div class="pgrid">
-      <figure class="ph"><img src="/p/s/cheesecake.jpg" alt="مدريد تشيز كيك" loading="lazy"><figcaption>مدريد تشيز كيك</figcaption></figure>
-      <figure class="ph"><img src="/p/s/chococake.jpg" alt="كيك الشوكولاتة" loading="lazy"><figcaption>كيك الشوكولاتة</figcaption></figure>
-      <figure class="ph"><img src="/p/s/pottery.jpg" alt="فخار كوكيز" loading="lazy"><figcaption>فخار كوكيز</figcaption></figure>
-      <figure class="ph"><img src="/p/s/pecan.jpg" alt="دولتشي بيكان" loading="lazy"><figcaption>دولتشي بيكان</figcaption></figure>
-      <figure class="ph"><img src="/p/s/mango.jpg" alt="مانجو بلوم" loading="lazy"><figcaption>مانجو بلوم</figcaption></figure>
-      <figure class="ph"><img src="/p/s/datecake.jpg" alt="كيكة تمر" loading="lazy"><figcaption>كيكة تمر</figcaption></figure>
-      <figure class="ph"><img src="/p/s/feta.jpg" alt="بريوش فيتا" loading="lazy"><figcaption>بريوش فيتا</figcaption></figure>
-      <figure class="ph"><img src="/p/s/acai.jpg" alt="آساي" loading="lazy"><figcaption>آساي</figcaption></figure>
-    </div>
-    <div class="phfoot"><a class="ib" href="/hawiya.html#photos" style="text-decoration:none">كل الصور بالدقة الكاملة</a></div>
   </section>
 
-  <h2 id="gallery">معرض هزف الفني</h2>
+  <section class="tab" id="t-gallery" role="tabpanel" hidden>
+  <h2>معرض هزف الفني</h2>
   <div class="sec">
     <div class="card">
       <span class="tag">قريبًا</span>
@@ -149,8 +164,10 @@ footer small{display:block;margin-top:6px;font-size:13px}
       <div class="meta">لوحات بأسلوب هزف: بلوكات ومستطيلات وقطع ملوّنة</div>
     </div>
   </div>
+  </section>
 
-  <h2 id="team">للفريق</h2>
+  <section class="tab" id="t-team" role="tabpanel" hidden>
+  <h2>للفريق</h2>
   <div class="sec">
     <a class="card" href="/hawiya.html">
       <div class="thumb"><img src="/img/thumb_hawiya.jpg" alt=""></div>
@@ -166,6 +183,7 @@ footer small{display:block;margin-top:6px;font-size:13px}
       <div class="acts"><span class="ib"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="20" width="28" height="22" rx="5" fill="#A83226"/><path d="M16 20v-5a8 8 0 0 1 16 0v5" stroke="#A83226" stroke-width="4.5" fill="none"/><rect x="22" y="27" width="4" height="8" rx="2" fill="#fff"/></svg>دخول</span></div>
     </a>
   </div>
+  </section>
 </main>
 
 <footer>
@@ -184,7 +202,15 @@ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const P=['#962027','#D3293A','#F5354A','#E2533A','#F0703A','#EA5169','#C83A62','#2E86DE','#14A39A','#F5C04A'];
 document.getElementById('frames').innerHTML=Array.from({length:3},(_,f)=>`<div class="frame"><div>${Array.from({length:16},(_,i)=>`<i style="background:${P[(i*3+f*5)%P.length]};opacity:${.55+rnd()*.45};${rnd()<.2?'grid-column:span 2;':''}"></i>`).join('')}</div></div>`).join('');
 const fit=()=>document.querySelectorAll('iframe[data-live]').forEach(f=>{const b=f.parentElement.getBoundingClientRect(),z=b.width/360;f.style.transform=`translate(${(b.width-430*z)/2}px,${-200*z}px) scale(${z})`;});
-fit();addEventListener('resize',fit);
+addEventListener('resize',fit);
+const tabs=['photos','menu','games','gallery','team'];
+const show=()=>{let t=location.hash.slice(1);if(!tabs.includes(t))t='photos';
+  tabs.forEach(k=>{document.getElementById('t-'+k).hidden=k!==t;});
+  document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-selected',String(a.dataset.t===t)));
+  fit();};
+addEventListener('hashchange',()=>{show();scrollTo({top:0});});
+show();
+
 document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
