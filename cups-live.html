@@ -1829,8 +1829,8 @@ function hzLetter(cx,cy,k,a=1,b=5.2){const m=HZL[k],col=HZLC[k],g=b*0.1,sz=5*b,x
 function hzWord(cx,cy,a=1,b=1.7){const W=29*b,x0=cx-W/2,y0=cy-2.5*b,bob=0;
  HZL.forEach((m,k)=>{const col=HZLC[k],lx=x0+k*6*b;m.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')rect(lx+c*b,y0+r*b,b*0.86,b*0.86,hzShade(col,((r+c)%3-1)*0.08),a,b*0.25)}))});
  rect(x0-2*b,y0+6.4*b,W+4*b,b*0.8,'#F2D3CC',0.9*a,b*0.4)}
-function hzRing(cx,cy,a=1,t=0,b=1.75,R=12.5){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*2)*0.12);
- ctx.globalAlpha=0.9*a;ctx.fillStyle='#FFF6F4';ctx.beginPath();ctx.arc(0,0,R+5*b,0,7);ctx.fill();ctx.globalAlpha=1;
+function hzRing(cx,cy,a=1,t=0,b=1.45,R=10.5){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*2)*0.12);
+ 
  const st=Math.PI*2/6;HZL.forEach((m,k)=>{const ang=-Math.PI/2+(k-2)*st;ctx.save();ctx.rotate(ang+Math.PI/2);ctx.translate(-2.5*b,-R-2.5*b);
   m.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')rect(c*b,r*b,b*0.86,b*0.86,hzShade(HZLC[k],((r+c)%3-1)*0.08),a,b*0.25)}));ctx.restore()});
  [Math.PI/2-st*0.5,Math.PI/2,Math.PI/2+st*0.5].forEach((q,i)=>{ctx.save();ctx.rotate(q);rect(R-b*0.6,-b*0.6,b*1.2,b*1.2,['#F5C04A','#C83A62','#2E86DE'][i],a,b*0.3);ctx.restore()});
