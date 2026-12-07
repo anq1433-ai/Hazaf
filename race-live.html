@@ -505,14 +505,14 @@ function rot(cx,cy,ang,f){ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);f();ct
 function seg(x1,y1,x2,y2,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
 // the Hazaf giraffe, drawn in its own 320x474 design space
 function giraffe(x,ground,s,phase,air,scarf,horn){
- ctx.save();ctx.translate(x,ground-474*s);ctx.scale(s,s);
+ ctx.save();ctx.translate(x+(giraffe.jx||0),ground-474*s+(giraffe.jy||0));ctx.scale(s,s);
  const sw=air?0:Math.sin(phase),legA=air?[0.9,0.7,-1.0,-0.8]:[sw*0.5,-sw*0.5,-sw*0.5,sw*0.5];
  [96,114,178,196].forEach((lx,i)=>rot(lx+4,402,legA[i],()=>{rect(-3,0,7,64,[R[3],R[0],R[4],R[1]][i]);rect(-4,26,9,7,'#F2A094');rect(-5,60,11,10,'#3A160E',1,2)}));
  rot(72,352,0.5+sw*0.2,()=>{rect(-2,0,4,40,'#A34D66');rect(-6,34,12,16,'#5E2A1A',1,4)});
  rect(80,338,142,70,'#F6C9A6',1,16);ctx.strokeStyle='#A83226';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(81.5,339.5,139,67,16);ctx.stroke();
  [[84,350,70,56,0],[130,342,86,60,2],[100,372,120,34,4],[176,360,40,46,6]].forEach(b=>rect(b[0],b[1],b[2],b[3],R[b[4]],0.75,6));
  [[92,356,16,12],[118,362,20,14],[146,350,14,12],[170,370,18,14],[196,352,14,12],[104,384,16,12],[140,386,18,12],[188,388,16,10]].forEach((p,i)=>rect(p[0],p[1],p[2],p[3],i%2?'#A83226':'#7A2E1E',0.85,3));
- rot(204,344,air?-0.12:0.04*Math.sin(phase*2),()=>{ctx.translate(-204,-344);
+ rot(204,344,(air?-0.12:0.04*Math.sin(phase*2))+(giraffe.wob||0),()=>{ctx.translate(-204,-344);
   const zz=[[204,344],[186,286],[212,240],[198,196],[210,150]];
   for(let i=0;i<4;i++){seg(zz[i][0],zz[i][1],zz[i+1][0],zz[i+1][1],11,'#A34D66');const mx=(zz[i][0]+zz[i+1][0])/2,my=(zz[i][1]+zz[i+1][1])/2;rect(mx-10,my-4,7,7,'#7A2E1E',1,2);rect(mx+5,my+4,6,10,'#EF6B5A',0.9)}
   rect(186,316,38,18,scarf,1,5);rect(186,321,38,4,'#FFFFFF');rect(178,326,12,26,scarf,1,4);
@@ -608,7 +608,8 @@ function draw(){
    BA=e<0.28?1.42*(1-Math.pow(1-e/0.28,3))+Math.sin(e/0.28*Math.PI)*0.12:(r.stun<up?1.42*Math.pow(r.stun/up,2):1.42);
    const hop=r.stun<up?Math.sin((1-r.stun/up)*Math.PI)*14*U:(e<0.4&&e>0.28?Math.sin((e-0.28)/0.12*Math.PI)*6*U:0);
    bpx=x+200*S;bpy=gy-hop;ctx.translate(bpx,bpy);ctx.rotate(BA);ctx.translate(-bpx,-gy)}
-  giraffe(x,gy,S,r.x*0.05,air,r.kind==='me'?SK.scarf:r.sc,r.kind==='me'?SK.horn:null);ctx.restore();
+  if(r.stun>0&&r.stunK==='bean'){const e=(r.stunD||1.6)-r.stun,d=e<0.2?0:Math.max(0,1-(e-0.2)/0.9);giraffe.wob=Math.sin(e*38)*0.42*d;giraffe.jx=Math.sin(e*61)*4*U*d;giraffe.jy=Math.cos(e*53)*3*U*d}
+  giraffe(x,gy,S,r.x*0.05,air,r.kind==='me'?SK.scarf:r.sc,r.kind==='me'?SK.horn:null);giraffe.wob=giraffe.jx=giraffe.jy=0;ctx.restore();
   const hx=x+75*U,hy=gy-474*S;
   if(r.boost>0)for(let i=0;i<4;i++)rect(x-30*U-i*14*U,gy-(40+i*22)*U,24*U,4*U,'#DA4131',0.6);
   if(r.shield>0){ctx.strokeStyle='#C83A62';ctx.globalAlpha=0.55+0.25*Math.sin(st.t*8);ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+16*U,gy-185*U,82*U,190*U,30*U);ctx.stroke();ctx.globalAlpha=1}
