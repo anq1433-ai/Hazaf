@@ -81,7 +81,8 @@ footer small{display:block;margin-top:6px;font-size:13px}
 .nav a[aria-selected=true]{background-color:var(--rd);color:#fff;background-image:none}
 .nav a[aria-selected=true]::before{background:#fff;box-shadow:11px 0 0 -1px #F5C04A}
 .nav a.lock[aria-selected=true] svg rect:first-child,.nav a.lock[aria-selected=true] svg path{fill:#fff;stroke:#fff}
-.top{padding-top:calc(14px + env(safe-area-inset-top))}.hlogo{width:min(250px,64vw)}.top h1{font-size:26px;margin-top:4px}.top p{margin:2px 0 10px;font-size:14px}
+.top{padding:calc(22px + env(safe-area-inset-top)) 16px 0}.hlogo{margin:0 auto 18px}
+.intro{text-align:center;padding:12px 16px 0}.intro h1{margin:0;font:400 26px/1.2 'Lalezar','Tajawal',sans-serif;color:var(--dr)}.intro p{margin:2px 0 0;color:var(--mut);font-size:14px;font-weight:700}.hlogo{width:min(250px,64vw)}.top h1{font-size:26px;margin-top:4px}.top p{margin:2px 0 10px;font-size:14px}
 h2{margin-top:22px}
 @media(max-width:700px){.sec{grid-template-columns:minmax(0,1fr)}.sec>.card:last-child:nth-child(odd){width:auto}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{width:280px}.top h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -90,10 +91,9 @@ h2{margin-top:22px}
 <body>
 <header class="top">
   <img class="hlogo" src="/img/hazaf_logo_l.webp" width="1200" height="607" alt="هزف — HAZAF Specialty Coffee">
-  <h1>هزف — قهوة مختصة</h1>
-  <p>من الخرج — قهوة وحلا ولعب وفن بأسلوب هزف</p>
   <div class="bars" id="topbars" aria-hidden="true"></div>
 </header>
+<div class="intro"><h1>هزف — قهوة مختصة</h1><p>من الخرج — قهوة وحلا ولعب وفن بأسلوب هزف</p></div>
 
 <nav class="nav" aria-label="الأقسام" role="tablist">
   <a href="#photos" data-t="photos" role="tab">صور المنتجات</a>
@@ -201,7 +201,7 @@ document.getElementById('botbars').innerHTML=bars(40);
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const P=['#962027','#D3293A','#F5354A','#E2533A','#F0703A','#EA5169','#C83A62','#2E86DE','#14A39A','#F5C04A'];
 document.getElementById('frames').innerHTML=Array.from({length:3},(_,f)=>`<div class="frame"><div>${Array.from({length:16},(_,i)=>`<i style="background:${P[(i*3+f*5)%P.length]};opacity:${.55+rnd()*.45};${rnd()<.2?'grid-column:span 2;':''}"></i>`).join('')}</div></div>`).join('');
-const fit=()=>document.querySelectorAll('iframe[data-live]').forEach(f=>{const b=f.parentElement.getBoundingClientRect(),z=b.width/360;f.style.transform=`translate(${(b.width-430*z)/2}px,${-200*z}px) scale(${z})`;});
+const fit=()=>document.querySelectorAll('iframe[data-live]').forEach(f=>{const b=f.parentElement.getBoundingClientRect(),z=Math.min(b.width/430,b.height/330);f.style.transform=`translate(${(b.width-430*z)/2}px,${-(240*z-(b.height-330*z)/2)}px) scale(${z})`;});
 addEventListener('resize',fit);
 const tabs=['photos','menu','games','gallery','team'];
 const show=()=>{let t=location.hash.slice(1);if(!tabs.includes(t))t='photos';
