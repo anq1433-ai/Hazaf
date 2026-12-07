@@ -504,25 +504,32 @@ function rect(x,y,w,h,c,a=1,r=0){ctx.globalAlpha=a;ctx.fillStyle=c;if(r){ctx.beg
 function rot(cx,cy,ang,f){ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);f();ctx.restore()}
 function seg(x1,y1,x2,y2,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
 // the Hazaf giraffe, drawn in its own 320x474 design space
-function giraffe(x,ground,s,phase,air,scarf,horn){
+const GP0={R,skin:'#F6C9A6',line:'#A83226',sp1:'#A83226',sp2:'#7A2E1E',neck:'#A34D66',nk2:'#EF6B5A',h1:'#E5604D',h2:'#C8553D',h3:'#F0624A',knee:'#F2A094'};
+const GPAL=[
+ {...GP0,skin:'#F3E6DA',neck:'#2E5A72',nk2:'#8DB3C7',h1:'#5B8FAA',h2:'#3F718C',h3:'#7FA9C0',sp1:'#2E5A72',sp2:'#1E3A4A',line:'#3F718C',knee:'#BFD6E2',R:['#5B8FAA','#3F718C','#7FA9C0','#2E5A72','#6E9DB8','#8DB3C7','#4F82A0','#9EC0D2','#BFD6E2','#D6E5EE']},
+ {...GP0,neck:'#8E3A5E',nk2:'#E07AAA',h1:'#D63F6A',h2:'#B83A6A',h3:'#EA5169',sp1:'#8E3A5E',sp2:'#5E2A4A',line:'#A34D66',R:['#D63F6A','#C83A62','#E07AAA','#A34D66','#EA5169','#F06A8E','#B83A6A','#E58AAE','#F2A0BE','#F7C0D2']},
+ {...GP0,neck:'#C8402C',nk2:'#F5A15A',h1:'#F0703A',h2:'#E2533A',h3:'#F28A4A',sp1:'#C8402C',sp2:'#8E3A1E',line:'#E2533A',R:['#F0703A','#E2533A','#F28A4A','#C8402C','#F5A15A','#E2A13A','#EF8B5A','#F2B06A','#F2A094','#F7C49A']},
+ {...GP0,skin:'#F1E7D2',neck:'#1F5F5C',nk2:'#7CC4B8',h1:'#3CB4AA',h2:'#2E7D7A',h3:'#5FA89C',sp1:'#1F5F5C',sp2:'#163E3C',line:'#2E7D7A',knee:'#B4DDD5',R:['#3CB4AA','#2E7D7A','#5FA89C','#1F5F5C','#4FA39A','#7CC4B8','#368A85','#94D0C6','#B4DDD5','#CDE9E3']}];
+function palOf(r){if(!r||r.kind==='me')return GP0;const i=runners.indexOf(r);return GPAL[((i<1?1:i)-1)%GPAL.length]}
+function giraffe(x,ground,s,phase,air,scarf,horn,P){P=P||GP0;
  ctx.save();ctx.translate(x+(giraffe.jx||0),ground-474*s+(giraffe.jy||0));ctx.scale(s,s);
  const sw=air?0:Math.sin(phase),legA=air?[0.9,0.7,-1.0,-0.8]:[sw*0.5,-sw*0.5,-sw*0.5,sw*0.5];
- [96,114,178,196].forEach((lx,i)=>rot(lx+4,402,legA[i],()=>{rect(-3,0,7,64,[R[3],R[0],R[4],R[1]][i]);rect(-4,26,9,7,'#F2A094');rect(-5,60,11,10,'#3A160E',1,2)}));
- rot(72,352,0.5+sw*0.2,()=>{rect(-2,0,4,40,'#A34D66');rect(-6,34,12,16,'#5E2A1A',1,4)});
- rect(80,338,142,70,'#F6C9A6',1,16);ctx.strokeStyle='#A83226';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(81.5,339.5,139,67,16);ctx.stroke();
- [[84,350,70,56,0],[130,342,86,60,2],[100,372,120,34,4],[176,360,40,46,6]].forEach(b=>rect(b[0],b[1],b[2],b[3],R[b[4]],0.75,6));
- [[92,356,16,12],[118,362,20,14],[146,350,14,12],[170,370,18,14],[196,352,14,12],[104,384,16,12],[140,386,18,12],[188,388,16,10]].forEach((p,i)=>rect(p[0],p[1],p[2],p[3],i%2?'#A83226':'#7A2E1E',0.85,3));
+ [96,114,178,196].forEach((lx,i)=>rot(lx+4,402,legA[i],()=>{rect(-3,0,7,64,[P.R[3],P.R[0],P.R[4],P.R[1]][i]);rect(-4,26,9,7,P.knee);rect(-5,60,11,10,'#3A160E',1,2)}));
+ rot(72,352,0.5+sw*0.2,()=>{rect(-2,0,4,40,P.neck);rect(-6,34,12,16,'#5E2A1A',1,4)});
+ rect(80,338,142,70,P.skin,1,16);ctx.strokeStyle=P.line;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(81.5,339.5,139,67,16);ctx.stroke();
+ [[84,350,70,56,0],[130,342,86,60,2],[100,372,120,34,4],[176,360,40,46,6]].forEach(b=>rect(b[0],b[1],b[2],b[3],P.R[b[4]],0.75,6));
+ [[92,356,16,12],[118,362,20,14],[146,350,14,12],[170,370,18,14],[196,352,14,12],[104,384,16,12],[140,386,18,12],[188,388,16,10]].forEach((p,i)=>rect(p[0],p[1],p[2],p[3],i%2?P.sp1:P.sp2,0.85,3));
  rot(204,344,(air?-0.12:0.04*Math.sin(phase*2))+(giraffe.wob||0),()=>{ctx.translate(-204,-344);
   const zz=[[204,344],[186,286],[212,240],[198,196],[210,150]];
-  for(let i=0;i<4;i++){seg(zz[i][0],zz[i][1],zz[i+1][0],zz[i+1][1],11,'#A34D66');const mx=(zz[i][0]+zz[i+1][0])/2,my=(zz[i][1]+zz[i+1][1])/2;rect(mx-10,my-4,7,7,'#7A2E1E',1,2);rect(mx+5,my+4,6,10,'#EF6B5A',0.9)}
+  for(let i=0;i<4;i++){seg(zz[i][0],zz[i][1],zz[i+1][0],zz[i+1][1],11,P.neck);const mx=(zz[i][0]+zz[i+1][0])/2,my=(zz[i][1]+zz[i+1][1])/2;rect(mx-10,my-4,7,7,'#7A2E1E',1,2);rect(mx+5,my+4,6,10,P.nk2,0.9)}
   rect(186,316,38,18,scarf,1,5);rect(186,321,38,4,'#FFFFFF');rect(178,326,12,26,scarf,1,4);
   const Hc=210;
-  [[Hc-12,44],[Hc+6,52]].forEach(([px,ph])=>{const top=112-ph;rect(px,top,7,ph,'#A34D66');rect(px-4.5,top-15,16,15,horn||'#7E3B3A',1,2);rect(px-2,top-12,5,5,'#FFFFFF',0.35)});
+  [[Hc-12,44],[Hc+6,52]].forEach(([px,ph])=>{const top=112-ph;rect(px,top,7,ph,P.neck);rect(px-4.5,top-15,16,15,horn||'#7E3B3A',1,2);rect(px-2,top-12,5,5,'#FFFFFF',0.35)});
   rot(Hc-39,109,0.24,()=>rect(0,-5,38,11,'#3C6E8C',1,6));rot(Hc+20,114,-0.24,()=>rect(0,-5,38,11,'#D9402F',1,6));
-  rect(Hc-24,106,48,28,'#E5604D',1,12);rect(Hc-14,128,28,62,'#C8553D',0.9,6);rect(Hc-5,136,10,46,'#F0624A',0.9);
+  rect(Hc-24,106,48,28,P.h1,1,12);rect(Hc-14,128,28,62,P.h2,0.9,6);rect(Hc-5,136,10,46,P.h3,0.9);
   seg(Hc-22,112,Hc-8,194,8,'#D9402F');seg(Hc+22,112,Hc+8,194,8,'#D63F6A');rect(Hc+6,142,10,14,'#3CB4AA',0.7);
   rect(Hc-27,124,15,15,'#141413');rect(Hc-22,129,6,6,'#FFFFFF');rect(Hc+14,125,13,13,'#A93226');rect(Hc+18,129,5,5,'#FFFFFF');
-  rect(Hc-11,184,22,14,'#F0624A',1,5);rect(Hc-10,193,20,16,'#141413',1,7)});
+  rect(Hc-11,184,22,14,P.h3,1,5);rect(Hc-10,193,20,16,'#141413',1,7)});
  ctx.restore()}
 const sx=wx=>(wx-st.camX)*U;
 
@@ -609,7 +616,7 @@ function draw(){
    const hop=r.stun<up?Math.sin((1-r.stun/up)*Math.PI)*14*U:(e<0.4&&e>0.28?Math.sin((e-0.28)/0.12*Math.PI)*6*U:0);
    bpx=x+200*S;bpy=gy-hop;ctx.translate(bpx,bpy);ctx.rotate(BA);ctx.translate(-bpx,-gy)}
   if(r.stun>0&&r.stunK==='bean'){const e=(r.stunD||1.6)-r.stun,d=e<0.2?0:Math.max(0,1-(e-0.2)/0.9);giraffe.wob=Math.sin(e*38)*0.42*d;giraffe.jx=Math.sin(e*61)*4*U*d;giraffe.jy=Math.cos(e*53)*3*U*d}
-  giraffe(x,gy,S,r.x*0.05,air,r.kind==='me'?SK.scarf:r.sc,r.kind==='me'?SK.horn:null);giraffe.wob=giraffe.jx=giraffe.jy=0;ctx.restore();
+  giraffe(x,gy,S,r.x*0.05,air,r.kind==='me'?SK.scarf:r.sc,r.kind==='me'?SK.horn:null,palOf(r));giraffe.wob=giraffe.jx=giraffe.jy=0;ctx.restore();
   const hx=x+75*U,hy=gy-474*S;
   if(r.boost>0)for(let i=0;i<4;i++)rect(x-30*U-i*14*U,gy-(40+i*22)*U,24*U,4*U,'#DA4131',0.6);
   if(r.shield>0){ctx.strokeStyle='#C83A62';ctx.globalAlpha=0.55+0.25*Math.sin(st.t*8);ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+16*U,gy-185*U,82*U,190*U,30*U);ctx.stroke();ctx.globalAlpha=1}
@@ -799,7 +806,7 @@ function showResults(){const m=me(),list=runners.map(r=>({r,t:r.fin!==null?r.fin
   const n=document.createElement('span');n.className='n';n.textContent=i+1;n.style.background=e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc;
   const nm=document.createElement('span');nm.className='nm';nm.textContent=e.r===m?nameOf():e.r.name;
   const t0=list[0].t,span=Math.max(3,list[list.length-1].t-t0),pc=i===0?100:Math.max(14,100-(e.t-t0)/span*78);
-  const lane=document.createElement('span');lane.className='lane';lane.dir='ltr';lane.innerHTML='<i class="trk"></i><i class="fin"></i><img alt="" src="'+miniGir(e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc)+'" style="left:calc('+pc+'% - 30px)">';
+  const lane=document.createElement('span');lane.className='lane';lane.dir='ltr';lane.innerHTML='<i class="trk"></i><i class="fin"></i><img alt="" src="'+miniGir(e.r===m?'#C83A62':e.r.kind==='ghost'?GHOST_C:e.r.sc,palOf(e.r))+'" style="left:calc('+pc+'% - 30px)">';
   li.append(n,nm,lane);ol.append(li)});
  $('plain2').hidden=!challenge;document.querySelector('#res .share').hidden=true;
 
@@ -2204,7 +2211,7 @@ $('exitB').addEventListener('click',e=>{e.stopPropagation();try{if(typeof mpLeav
 ['pointerdown','touchstart'].forEach(ev=>$('exitB').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 
 /* results: mini giraffe markers + invite sheet */
-const _mg={};function miniGir(sc){if(_mg[sc])return _mg[sc];const c=document.createElement('canvas');c.width=72;c.height=72;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);try{giraffe(-2,35,0.072,0.8,false,sc,'#7E3B3A')}catch(e){}ctx=keep;return _mg[sc]=c.toDataURL()}
+const _mg={};function miniGir(sc,P){const key=sc+'|'+(P&&P.h1||'');if(_mg[key])return _mg[key];const c=document.createElement('canvas');c.width=72;c.height=72;const keep=ctx;ctx=c.getContext('2d');ctx.scale(2,2);try{giraffe(-2,35,0.072,0.8,false,sc,'#7E3B3A',P)}catch(e){}ctx=keep;return _mg[key]=c.toDataURL()}
 function joinLink(){if(MP.priv&&MP.room)return PAGE_URL+'#join-'+MP.room;if(typeof MINE!=='undefined'&&MINE&&MINE.c)return PAGE_URL+'#join-'+MINE.c;return PAGE_URL}
 function resInviteWire(){const b=$('resInvite'),sh=$('invS');b.onclick=()=>{const o=sh.hidden;sh.hidden=!o;b.setAttribute('aria-expanded',String(o))};
  $('invShare').onclick=()=>invite(joinLink(),'تعال نتسابق في سباق الزرافات 🦒☕');
