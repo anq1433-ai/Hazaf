@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هزف — قهوة مختصة | HAZAF Specialty Coffee</title>
+<meta name="description" content="هزف — قهوة مختصة في الخرج. المنيو، ألعاب هزف، ومعرض هزف الفني.">
+<meta property="og:title" content="هزف — HAZAF Specialty Coffee">
+<meta property="og:description" content="قهوة مختصة في الخرج — المنيو والألعاب ومعرض هزف الفني">
+<meta property="og:image" content="https://hazafart.com/img/og.jpg">
+<meta property="og:url" content="https://hazafart.com/">
+<meta name="theme-color" content="#FDF0EC">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+:root{--dr:#962027;--rd:#D3293A;--br:#F5354A;--or:#E2533A;--org:#F0703A;--co:#EA5169;--pk:#C83A62;--soft:#FDF0EC;--line:#F2D3CC;--ink:#3A160E;--mut:#8A5A50}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.6 'Tajawal',sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+h1,h2,h3{font-family:'El Messiri','Tajawal',sans-serif;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;background:#fff;padding:calc(28px + env(safe-area-inset-top)) 0 0;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.logo{display:block;width:min(520px,86vw);height:auto;margin:10px auto 0}
+.tag{margin:14px 0 6px;font:600 clamp(20px,3.4vw,28px)/1.4 'El Messiri',sans-serif;color:var(--dr)}
+.sub{margin:0 auto 26px;max-width:520px;color:var(--mut);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:34px}
+.b{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:10px 26px;border-radius:18px;text-decoration:none;font-weight:800;font-size:18px;background:var(--dr);color:#fff;box-shadow:0 6px 0 #6E1219;transition:transform .12s,box-shadow .12s}
+.b:active{transform:translateY(4px);box-shadow:0 2px 0 #6E1219}
+.b.alt{background:#fff;color:var(--dr);box-shadow:inset 0 0 0 3px var(--rd),0 6px 0 var(--line)}
+.b.alt:active{box-shadow:inset 0 0 0 3px var(--rd),0 2px 0 var(--line)}
+/* block confetti in hero corners — the café's own blocky style */
+.blocks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.blocks i{position:absolute;border-radius:5px;opacity:.9}
+.stripe{display:flex;gap:4px;height:14px}
+.stripe i{flex:1;border-radius:4px 4px 0 0}
+.city{display:flex;align-items:flex-end;gap:3px;height:70px;padding:0 10px}
+.city i{flex:1;border-radius:4px 4px 0 0;opacity:.85}
+
+/* sections */
+section{padding:46px 0}
+.h2{text-align:center;margin-bottom:26px}
+.h2 h2{font-size:clamp(28px,4.5vw,38px);color:var(--dr);line-height:1.2}
+.h2 p{margin:6px 0 0;color:var(--mut);font-weight:700}
+.h2 .bar{display:flex;gap:5px;justify-content:center;margin-top:10px}
+.h2 .bar i{width:22px;height:7px;border-radius:3px}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:230px;padding:22px 16px 20px;border-radius:26px;text-decoration:none;background:#fff;box-shadow:0 8px 0 var(--line),0 16px 28px rgba(150,32,39,.10);overflow:hidden;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .art{position:static;height:104px;margin-bottom:16px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:0 20px}
+.tile .art i{display:block;border-radius:6px}
+.tile h3{font-size:25px;color:var(--dr);position:relative}
+.tile p{margin:4px 0 0;color:var(--mut);font-weight:700;font-size:15px;position:relative}
+.tile .go{margin-top:12px;font-weight:800;color:#fff;background:var(--rd);border-radius:12px;padding:6px 16px;font-size:15px;position:relative}
+
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ph{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 6px 0 var(--line)}
+.ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.ph figcaption{padding:8px 10px 10px;text-align:center;font-weight:800;color:var(--dr)}
+.more{text-align:center;margin-top:24px}
+
+.gallery{position:relative;border-radius:30px;background:var(--dr);color:#fff;padding:40px 26px;overflow:hidden;text-align:center}
+.gallery h2{font-size:clamp(28px,4.5vw,40px)}
+.gallery p{margin:8px auto 0;max-width:560px;font-weight:700;opacity:.92}
+.gallery .soon{display:inline-block;margin-top:18px;background:#fff;color:var(--dr);font-weight:800;border-radius:14px;padding:6px 18px}
+.frames{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.frame{width:118px;height:148px;border-radius:12px;background:#fff;padding:9px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.frame div{width:100%;height:100%;border-radius:6px;display:grid;gap:4px;padding:6px;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.frame div i{border-radius:3px}
+
+footer{background:#fff;padding:26px 0 calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-weight:700}
+footer img{width:150px;height:auto;display:block;margin:0 auto 10px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0}
+footer nav a{text-decoration:none;color:var(--dr);font-weight:800}
+footer small{display:block;margin-top:8px;font-size:13px}
+
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hero .blocks{display:none}.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:200px}.b{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="blocks" id="blocks" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1><img class="logo" src="img/hazaf_logo_l.webp" width="1200" height="607" alt="هزف — HAZAF Specialty Coffee"></h1>
+    <p class="tag">قهوة مختصة، بمزاج هزف</p>
+    <p class="sub">من الخرج — قهوة، حلا، ولعب، وفن بأسلوب البلوكات والألوان.</p>
+    <div class="cta">
+      <a class="b" href="menu.html">☰ شوف المنيو</a>
+      <a class="b alt" href="game/">▶ العب واجمع هزف</a>
+    </div>
+  </div>
+  <div class="city" id="city" aria-hidden="true"></div>
+  <div class="stripe" id="stripe1" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="explore">
+    <div class="wrap">
+      <div class="h2"><h2>عالم هزف</h2><p>كل شي في مكان واحد</p><div class="bar" aria-hidden="true"></div></div>
+      <div class="tiles">
+        <a class="tile" href="menu.html">
+          <span class="art" aria-hidden="true" data-art="menu"></span>
+          <h3>المنيو</h3><p>القهوة والحلا وصباح هزف</p><span class="go">افتح المنيو</span>
+        </a>
+        <a class="tile" href="game/">
+          <span class="art" aria-hidden="true" data-art="game"></span>
+          <h3>اجمع هزف</h3><p>اقفز واجمع الأكواب</p><span class="go">العب الحين</span>
+        </a>
+        <a class="tile" href="race.html">
+          <span class="art" aria-hidden="true" data-art="race"></span>
+          <h3>سباق الزرافات</h3><p>تحدَّ أصدقاءك</p><span class="go">ابدأ السباق</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="h2"><h2>من مطبخ هزف</h2><p>حلا وفطور يتحضّر كل يوم</p><div class="bar" aria-hidden="true"></div></div>
+      <div class="strip">
+        <figure class="ph"><img src="p/s/cheesecake.jpg" alt="مدريد تشيز كيك" loading="lazy"><figcaption>مدريد تشيز كيك</figcaption></figure>
+        <figure class="ph"><img src="p/s/pottery.jpg" alt="فخار كوكيز" loading="lazy"><figcaption>فخار كوكيز</figcaption></figure>
+        <figure class="ph"><img src="p/s/pecan.jpg" alt="دولتشي بيكان" loading="lazy"><figcaption>دولتشي بيكان</figcaption></figure>
+        <figure class="ph"><img src="p/s/feta.jpg" alt="بريوش فيتا" loading="lazy"><figcaption>بريوش فيتا</figcaption></figure>
+      </div>
+      <div class="more"><a class="b alt" href="menu.html">المنيو كامل</a></div>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:10px">
+    <div class="wrap">
+      <div class="gallery">
+        <div class="blocks" id="gblocks" aria-hidden="true"></div>
+        <h2 style="position:relative">معرض هزف الفني</h2>
+        <p style="position:relative">لوحات مرسومة بأسلوب هزف: بلوكات، مستطيلات، وقطع ملوّنة — تُعرض هنا قريبًا.</p>
+        <span class="soon" style="position:relative">قريبًا</span>
+        <div class="frames" id="frames" aria-hidden="true" style="position:relative"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/hazaf_logo.webp" width="795" height="402" alt="هزف">
+  <nav aria-label="روابط">
+    <a href="menu.html">المنيو</a>
+    <a href="game/">اجمع هزف</a>
+    <a href="race.html">سباق الزرافات</a>
+    <a href="#gallery">المعرض</a>
+    <a href="hawiya.html">ملف الهوية</a>
+  </nav>
+  <div>الخرج — المملكة العربية السعودية</div>
+  <small>© <span id="yr"></span> هزف · HAZAF Specialty Coffee</small>
+</footer>
+
+<script>
+(()=>{
+const C=['#962027','#D3293A','#F5354A','#E2533A','#F0703A','#EA5169','#C83A62'];
+const pick=i=>C[(i*5+3)%C.length];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const bars=(el,n,w)=>{el.innerHTML=Array.from({length:n},(_,i)=>`<i style="background:${pick(i)}${w?';width:'+w+'px':''}"></i>`).join('');};
+bars(document.getElementById('stripe1'),48);
+document.querySelectorAll('.h2 .bar').forEach((b,j)=>bars(b,5));
+/* city skyline of blocks */
+document.getElementById('city').innerHTML=Array.from({length:40},(_,i)=>`<i style="height:${20+Math.round(rnd()*80)}%;background:${pick(i+2)};opacity:${.25+rnd()*.35}"></i>`).join('');
+/* scattered blocks in hero corners */
+const scatter=(el,n,box)=>{let h='';for(let i=0;i<n;i++){const left=rnd()<.5?rnd()*18:82+rnd()*16,top=rnd()*box,w=8+rnd()*26,hh=8+rnd()*18;
+  h+=`<i style="left:${left}%;top:${top}%;width:${w}px;height:${hh}px;background:${pick(i)};opacity:${.25+rnd()*.5}"></i>`;}el.innerHTML=h;};
+scatter(document.getElementById('blocks'),26,70);
+scatter(document.getElementById('gblocks'),22,95);
+document.querySelectorAll('#gblocks i').forEach(i=>i.style.background='rgba(255,255,255,'+(.08+Math.random()*.14)+')');
+/* tile art */
+const art={menu:[[26,70],[26,95],[26,60],[26,82]],game:[[18,40],[30,88],[18,55],[30,72],[18,34]],race:[[22,66],[22,90],[22,50],[22,76],[22,98]]};
+document.querySelectorAll('[data-art]').forEach((el,k)=>{el.innerHTML=art[el.dataset.art].map(([w,h],i)=>`<i style="width:${w}px;height:${h}px;background:${pick(i+k*2)}"></i>`).join('');});
+/* gallery frames */
+document.getElementById('frames').innerHTML=Array.from({length:4},(_,f)=>`<div class="frame"><div>${Array.from({length:20},(_,i)=>`<i style="background:${pick(i*3+f)};opacity:${.55+rnd()*.45};${rnd()<.18?'grid-column:span 2;':''}"></i>`).join('')}</div></div>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
