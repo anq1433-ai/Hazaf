@@ -504,9 +504,13 @@ function draw(){
    const hop=r.stun<up?Math.sin((1-r.stun/up)*Math.PI)*14*U:(e<0.4&&e>0.28?Math.sin((e-0.28)/0.12*Math.PI)*6*U:0);
    bpx=x+200*S;bpy=gy-hop;ctx.translate(bpx,bpy);ctx.rotate(BA);ctx.translate(-bpx,-gy)}
   if(r.stun>0&&r.stunK==='bean'){const e=(r.stunD||1.6)-r.stun,d=e<0.2?0:Math.max(0,1-(e-0.2)/0.9);giraffe.wob=Math.sin(e*38)*0.42*d;giraffe.jx=Math.sin(e*61)*4*U*d;giraffe.jy=Math.cos(e*53)*3*U*d}
+  else if(r.boost>0&&!air){giraffe.wob=Math.sin(st.t*22)*0.22;giraffe.jy=-Math.abs(Math.sin(st.t*16))*7*U;giraffe.jx=Math.sin(st.t*31)*1.5*U}
   giraffe(x,gy,S,r.x*0.05,air,r.kind==='me'?SK.scarf:r.sc,r.kind==='me'?SK.horn:null,palOf(r));giraffe.wob=giraffe.jx=giraffe.jy=0;ctx.restore();
   const hx=x+75*U,hy=gy-474*S;
-  if(r.boost>0)for(let i=0;i<4;i++)rect(x-30*U-i*14*U,gy-(40+i*22)*U,24*U,4*U,'#DA4131',0.6);
+  if(r.boost>0){const C=['#DA4131','#E2533A','#F5C04A','#C83A62','#A83226'],t=st.t;
+   for(let i=0;i<12;i++){const k=(t*2.6+i/12)%1,bx=x+60*S-k*190*U,by=gy-(18+((i*37)%6)*22)*U-Math.sin(t*20+i)*5*U,sz=(18-k*11)*U;rect(bx,by,sz,sz,C[i%5],1-k*0.85,3*U)}
+   const hx2=x+300*S,hy2=gy-474*S+10*U-Math.abs(Math.sin(t*9))*12*U;hzCup(hx2-9*U,hy2-12*U,18*U,22*U,1,'#E2533A');
+   [[-14,-4],[14,-6],[0,-18]].forEach(([dx,dy],i)=>rect(hx2+dx*U-2*U,hy2+dy*U-2*U-((t*6+i)%1)*8*U,4*U,4*U,'#F5C04A',1-((t*6+i)%1),U))}
   if(r.shield>0){ctx.strokeStyle='#C83A62';ctx.globalAlpha=0.55+0.25*Math.sin(st.t*8);ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+16*U,gy-185*U,82*U,190*U,30*U);ctx.stroke();ctx.globalAlpha=1}
   if(r.stun>0&&r.stunK==='bean'){const D=r.stunD||1.6,e=D-r.stun,lx=x+210*S-bpx,ly=-430*S,c=Math.cos(BA),sn=Math.sin(BA),qx=bpx+lx*c-ly*sn,qy=bpy+lx*sn+ly*c;
    if(e<0.5){const k=e/0.5;ctx.save();ctx.globalAlpha=0.55*(1-k);ctx.fillStyle='#E7B9B2';[[-30,6,10],[0,10,13],[34,6,10],[66,9,8]].forEach(([dx,dy,rr])=>{ctx.beginPath();ctx.arc(bpx+dx*U*(1+k),gy-dy*U*(0.4+k),rr*U*(0.6+k),0,7);ctx.fill()});ctx.restore()}
