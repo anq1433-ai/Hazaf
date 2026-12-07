@@ -1852,7 +1852,7 @@ heroAnim(t=>{const G=108,S=0.17,gx=34,cx=gx+46,sp=95,cy=G-74,JT=0.36;
  const n0=Math.floor((t*sp-170)/78)-2;let y=0,air=false;
  for(let i=n0;i<n0+6;i++){const tc=(250+i*78-cx)/sp,d=t-tc;if(Math.abs(d)<JT){air=true;y=Math.sin((d+JT)/(2*JT)*Math.PI)*30}}
  for(let i=n0;i<n0+6;i++){const x=250+i*78-t*sp,tc=(250+i*78-cx)/sp,d=t-tc,col=CUPC[((i%5)+5)%5];
-  if(d<0){if(x<250)hzMark(x,cy-((i%2+2)%2)*8+Math.sin(t*2.4+i)*1.5,36,Math.min(1,(250-x)/24),HZMC[((i%6)+6)%6])}
+  if(d<0){if(x<250)hzMark(x,cy-((i%2+2)%2)*8+Math.sin(t*2.4+i)*1.5,44,Math.min(1,(250-x)/24),HZMC[((i%6)+6)%6])}
   else if(d<0.6){const k=d/0.6;ctx.globalAlpha=1-k;ctx.fillStyle='#C83A62';ctx.beginPath();ctx.roundRect(cx-2,cy-26-k*16,26,13,6);ctx.fill();ctx.fillStyle='#fff';ctx.font="11px 'Lalezar',sans-serif";ctx.textAlign='center';ctx.fillText('+10',cx+11,cy-16-k*16);
    [[-10,-6],[12,-10],[2,8],[-14,6]].forEach(([dx,dy],j)=>rect(cx+dx*(1+k*1.6)-2,cy+dy*(1+k*1.6)-2,4,4,['#F5C04A','#E2533A','#C83A62','#E2A13A'][j],1-k,1));ctx.globalAlpha=1}}
  giraffe(gx,G-y,S,t*11,air)});
