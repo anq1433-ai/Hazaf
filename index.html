@@ -485,7 +485,7 @@ function jump(force){
   if(st.mode==='ready'){restart();}
   else if(st.mode==='over'){if(!force)return;restart()}
   if(st.y>=-0.5)st.jumps=0;
-  if(st.jumps<2){meow();const g=Math.max(2000,H*7);st.vy=-Math.sqrt(2*g*Math.max(95,H*0.24))*(st.jumps?0.9:1);st.jumps++;st.spin+=Math.PI*2}
+  if(st.jumps<2){meow();const g=Math.max(2000,H*7);st.vy=-Math.sqrt(2*g*Math.max(95,H*0.24))*(st.jumps?0.9:1);st.jumps++}
 }
 let last=performance.now();
 function step(now){
