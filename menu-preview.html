@@ -28,7 +28,14 @@ a{color:#A83226}a:hover{color:#7A2418}
 </style>
 
 <style>html,body{margin:0;background:#fff}body{width:1024px;height:1366px;overflow:hidden}</style>
-<style id=&quot;hzTypo&quot;>h2[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important;font-size:24px!important}span[style*=&quot;Baloo&quot;]+span{font-family:'Tajawal',sans-serif!important;font-weight:500!important}</style></head>
+<style id=&quot;hzTypo&quot;>h2[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important;font-size:24px!important}span[style*=&quot;Baloo&quot;]+span{font-family:'Tajawal',sans-serif!important;font-weight:500!important}</style><style id=&quot;hzZoom&quot;>#hzZ{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(253,240,236,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .18s}
+#hzZ.on{opacity:1}#hzZ img{width:min(62vw,620px);aspect-ratio:auto;border-radius:28px;box-shadow:0 24px 60px rgba(90,30,20,.28);transform:scale(.86);transition:transform .2s}#hzZ.on img{transform:scale(1)}
+img[src^=&quot;data:image/jpeg&quot;]{cursor:zoom-in;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}</style>
+<script id=&quot;hzZoomJs&quot;>addEventListener('DOMContentLoaded',()=>{const z=document.createElement('div');z.id='hzZ';const zi=new Image();z.appendChild(zi);document.body.appendChild(z);
+const open=e=>{const t=e.target.closest('img[src^=&quot;data:image/jpeg&quot;]');if(!t)return;e.preventDefault();zi.src=t.src;zi.alt=t.alt;z.classList.add('on')};
+const close=()=>z.classList.remove('on');
+addEventListener('pointerdown',open);addEventListener('pointerup',close);addEventListener('pointercancel',close);addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.preventDefault()});
+document.addEventListener('dragstart',e=>e.preventDefault())});</script></head>
 <body>
 <div dir=&quot;rtl&quot; style=&quot;width: 1024px; height: 1366px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Tajawal', sans-serif; color: #3A160E&quot;>
 <div aria-hidden=&quot;true&quot; style=&quot;position: absolute; right: 22px; top: 190px; width: 16px; height: 3px; background: #BFDDEE&quot;></div>
@@ -1804,7 +1811,14 @@ a{color:#A83226}a:hover{color:#7A2418}
 </style>
 
 <style>html,body{margin:0;background:#fff}body{width:1024px;height:1366px;overflow:hidden}</style>
-<style id=&quot;hzTypo&quot;>h2[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important;font-size:32px!important}span[style*=&quot;Baloo&quot;]+span{font-family:'Tajawal',sans-serif!important;font-weight:500!important}</style></head>
+<style id=&quot;hzTypo&quot;>h2[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important}span[style*=&quot;Baloo&quot;]{font-family:'Tajawal',sans-serif!important;font-weight:700!important;font-size:32px!important}span[style*=&quot;Baloo&quot;]+span{font-family:'Tajawal',sans-serif!important;font-weight:500!important}</style><style id=&quot;hzZoom&quot;>#hzZ{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(253,240,236,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .18s}
+#hzZ.on{opacity:1}#hzZ img{width:min(62vw,620px);aspect-ratio:auto;border-radius:28px;box-shadow:0 24px 60px rgba(90,30,20,.28);transform:scale(.86);transition:transform .2s}#hzZ.on img{transform:scale(1)}
+img[src^=&quot;data:image/jpeg&quot;]{cursor:zoom-in;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}</style>
+<script id=&quot;hzZoomJs&quot;>addEventListener('DOMContentLoaded',()=>{const z=document.createElement('div');z.id='hzZ';const zi=new Image();z.appendChild(zi);document.body.appendChild(z);
+const open=e=>{const t=e.target.closest('img[src^=&quot;data:image/jpeg&quot;]');if(!t)return;e.preventDefault();zi.src=t.src;zi.alt=t.alt;z.classList.add('on')};
+const close=()=>z.classList.remove('on');
+addEventListener('pointerdown',open);addEventListener('pointerup',close);addEventListener('pointercancel',close);addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.preventDefault()});
+document.addEventListener('dragstart',e=>e.preventDefault())});</script></head>
 <body>
 <div dir=&quot;rtl&quot; style=&quot;width: 1024px; height: 1366px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Tajawal', sans-serif; color: #3A160E&quot;>
 <div aria-hidden=&quot;true&quot; style=&quot;position: absolute; right: 22px; top: 190px; width: 16px; height: 3px; background: #BFDDEE&quot;></div>
