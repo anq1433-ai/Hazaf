@@ -456,13 +456,12 @@ async function lbShow(sc){const box=document.getElementById('lbList'),msg=docume
   box.innerHTML=top.length?top.map((r,i)=>`<li class="${LBNORM(r.name)===me?'me':''}"><span class="n${i===0?' bst':''}">${i+1}</span><span class="nm">${HZX.esc(r.name)}</span><span class="pt">${r.score}</span></li>`).join(''):'<li class="one"><span class="nm">كن أول بطل!</span></li>';
  }catch(e){box.innerHTML='<li class="one"><span class="nm">ما قدرت أجيب القائمة</span></li>'}}
 
+const FC=['#EF6B5A','#2E86DE','#F5A623','#14A39A','#C83A62','#E2533A'];function festNum(str,cx,by,size,suf,sufSize){ctx.save();ctx.direction='ltr';ctx.textAlign='left';ctx.font="800 "+size+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";const ws=[...str].map(ch=>ctx.measureText(ch).width);let sw=0;if(suf){ctx.font="800 "+sufSize+"px 'Baloo Bhaijaan 2',Lalezar,sans-serif";sw=ctx.measureText(suf).width+10}const tot=ws.reduce((a,b)=>a+b,0)+sw;let x=cx-tot/2;ctx.font="800 "+size+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";[...str].forEach((ch,i)=>{ctx.fillStyle='rgba(122,24,32,.15)';ctx.fillText(ch,x+6,by+10);ctx.fillStyle=FC[i%FC.length];ctx.fillText(ch,x,by);x+=ws[i]});if(suf){ctx.font="800 "+sufSize+"px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillStyle='#E7B9B2';ctx.fillText(suf,x+10,by)}ctx.restore()}
 function resultCard(sc,got){const c=document.createElement('canvas'),Wc=1080,Hc=1350;c.width=Wc;c.height=Hc;const keep=ctx;ctx=c.getContext('2d');
  try{ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,Wc,Hc);
   let x=0,i=0;while(x<Wc){const w=60+((i*37)%70);ctx.fillStyle=BAND[i%BAND.length];ctx.fillRect(x,0,w,26);ctx.fillRect(x,Hc-26,w,26);x+=w;i++}
-  hzMark(Wc/2,150,420,1,'#A83226');
-  ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle='#D3293A';ctx.font="800 300px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";ctx.fillText(String(sc),Wc/2,560);
-  const nm=pname1();ctx.direction='rtl';ctx.fillStyle='#3A160E';ctx.font="64px Lalezar,Tajawal,sans-serif";if(nm)ctx.fillText(nm,Wc/2,670);
-  hzMark(Wc/2+70,760,190,1,'#C83A62');ctx.direction='ltr';ctx.fillStyle='#A83226';ctx.font="800 84px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.textAlign='right';ctx.fillText(got+' ×',Wc/2-40,792);ctx.textAlign='center';
+  festNum(String(sc),Wc/2,520,340);ctx.textAlign='center';
+  const nm=pname1();ctx.direction='rtl';ctx.fillStyle='#3A160E';ctx.font="64px Lalezar,Tajawal,sans-serif";if(nm)ctx.fillText(nm,Wc/2,660);
   ctx.fillStyle='#E7B9B2';ctx.fillRect(60,1180,Wc-120,6);
   giraffe(110,1180,0.62,0.8,false);
   const q=document.createElement('canvas');q.width=220;q.height=220;paintQR(q,GAME_URL);ctx.fillStyle='#FFFFFF';ctx.fillRect(650,860,300,300);ctx.strokeStyle='#E7B9B2';ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(650,860,300,300,28);ctx.stroke();ctx.drawImage(q,670,880,260,260);
