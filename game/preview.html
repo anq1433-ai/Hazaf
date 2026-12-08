@@ -464,7 +464,7 @@ function cardMark(cx,by){ctx.save();ctx.direction='ltr';ctx.textAlign='center';c
  ctx.fillStyle='#C83A62';ctx.font="700 22px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('SPECIALTY COFFEE',cx,by+50);ctx.restore()}
 function cardBands(Wc,Hc){const BC=['#DA4131','#E2533A','#D63F6A','#A83226','#C8402C','#C83A62','#E0483A','#A34D66'];let x=0,i=0;while(x<Wc){const w=60+((i*37)%70);ctx.fillStyle=BC[i%BC.length];ctx.fillRect(x,0,w,26);ctx.fillRect(x,Hc-26,w,26);x+=w;i++}}
 function cardQR(url,txt,x,y){const q=document.createElement('canvas');q.width=220;q.height=220;try{paintQR(q,url)}catch(e){}ctx.fillStyle='#FFFFFF';ctx.fillRect(x,y,300,300);ctx.strokeStyle='#E7B9B2';ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(x,y,300,300,28);ctx.stroke();ctx.drawImage(q,x+20,y+20,260,260);
- ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.fillStyle='#C83A62';ctx.font="58px Lalezar,Tajawal,sans-serif";ctx.fillText(txt,x+150,y-28);ctx.restore()}
+ ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.fillStyle='#C83A62';ctx.font="58px Lalezar,Tajawal,sans-serif";ctx.fillText(txt,x+150,y+408);ctx.restore()}
 function cardStones(x0,g,k){[[0,1],[1,2],[2,3]].forEach(([i,n])=>{const w=(62+i*6)*k,hh=58*k,x=x0+i*95*k;for(let j=0;j<n;j++){const ww=w*(1-j*0.1);rock(x+(w-ww)/2,g-hh*(j+1),ww,hh,11+i*3+j)}})}
 function resultCard(sc,got){const c=document.createElement('canvas'),Wc=1080,Hc=1350;c.width=Wc;c.height=Hc;const keep=ctx;ctx=c.getContext('2d');
  try{ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,Wc,Hc);cardBands(Wc,Hc);
@@ -472,7 +472,7 @@ function resultCard(sc,got){const c=document.createElement('canvas'),Wc=1080,Hc=
   const G=1150;ctx.fillStyle='#E7B9B2';ctx.fillRect(60,G,Wc-120,6);
   giraffe(70,G,0.6,0.8,false);cardStones(300,G,1);
   cardQR(GAME_URL,'تقدر تغلبني؟',700,G-310);
-  cardMark(Wc/2,G+95);
+  cardMark(170,G+95);
  }finally{ctx=keep}return c}
 async function shareResult(sc,got){const t='جبت '+sc+' في «اجمع هزف» 🦒 تقدر تغلبني؟';
  try{const c=resultCard(sc,got);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'hazaf-'+sc+'.png',{type:'image/png'});
