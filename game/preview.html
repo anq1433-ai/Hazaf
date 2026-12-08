@@ -97,7 +97,7 @@ h1{font-size:50px;line-height:1.1}h2{font-size:38px;line-height:1.1}
 .loyOk{display:flex;gap:8px;align-items:center;font-size:14px;color:#8A5A50;margin:2px 0 8px;text-align:start}.loyOk input{width:20px;height:20px;accent-color:#A83226}.loyErr{color:#D3293A;font-size:14px;min-height:18px;margin-bottom:6px}
 #loyCv{width:100%;height:auto;border-radius:18px;display:block;margin-top:34px;box-shadow:0 10px 24px #7A1F2B33}
 .loyStamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 12px}.loyStamps svg{width:100%;height:auto}
-.loyQR{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid #F2D3CC;border-radius:18px;padding:10px;width:170px;margin:0 auto}.loyQR canvas{width:140px;height:140px}.loyQR small{font:700 13px 'Baloo Bhaijaan 2',sans-serif;color:#A83226;letter-spacing:2px}.loyHint{font-size:13px;color:#8A5A50;margin:10px 0 0}</style></head>
+.loyQR{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid #F2D3CC;border-radius:18px;padding:10px;width:170px;margin:0 auto}.loyQR canvas{width:140px;height:140px}.loyQR small{font:700 13px 'Baloo Bhaijaan 2',sans-serif;color:#A83226;letter-spacing:2px}.loyHint{font-size:13px;color:#8A5A50;margin:10px 0 0}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="اجمع هزف"><link rel="apple-touch-icon" href="/icon-180.png"></head>
 <body>
 <title>اجمع هزف</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -453,7 +453,9 @@ const SBU='https://lymbjsfstfzhyfjajlge.supabase.co',SBK='sb_publishable__EGeWxr
 const LBNORM=n=>String(n).toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 const LB_EX=['زب','زبي','زبه','كس','كسي','طيز','نيك','خرا','خره','سكس','sex','ass','dick','fuck','shit','porn'],LB_IN=['مكوي','مكوه','كسم','كسخت','شرموط','قحب','منيوك','نياك','متناك','عرص','خول','لوطي','ديوث','زبر','طيزك','سناب','snap','insta','انستا','تيكتوك','tiktok','fuck','shit','bitch','pussy','porn','sex'];
 function lbName(n){n=String(n||'').trim();if(!/^[A-Za-zء-ي]{2,12}$/.test(n))return null;const k=LBNORM(n);if(LB_EX.includes(k)||LB_IN.some(w=>k.includes(w)))return null;return n}
-async function lbSubmit(name,score){try{await fetch(SBU+'/rest/v1/rpc/submit_score',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({p_name:name,p_score:Math.round(score)})})}catch(e){}}
+async function lbSubmit(name,score){const Q='hazaf-lb-pending';try{const r=await fetch(SBU+'/rest/v1/rpc/submit_score',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({p_name:name,p_score:Math.round(score)})});if(!r.ok)throw 0;try{const q=JSON.parse(localStorage.getItem(Q)||'null');if(q&&q.name===name&&q.score<=score)localStorage.removeItem(Q)}catch(_){}}catch(e){try{const q=JSON.parse(localStorage.getItem(Q)||'null');if(!q||q.name!==name||q.score<score)localStorage.setItem(Q,JSON.stringify({name,score:Math.round(score)}))}catch(_){}}}
+function lbFlush(){try{const q=JSON.parse(localStorage.getItem('hazaf-lb-pending')||'null');if(q&&navigator.onLine!==false)lbSubmit(q.name,q.score)}catch(e){}}
+addEventListener('online',lbFlush);addEventListener('load',()=>setTimeout(lbFlush,1500));
 async function lbTop(){const r=await fetch(SBU+'/rest/v1/game_scores?select=name,score&order=score.desc,updated_at.asc&limit=4',{headers:{apikey:SBK}});if(!r.ok)throw 0;return r.json()}
 window.lbTop=lbTop;window.lbName=lbName;
 async function lbShow(sc){const box=document.getElementById('lbList'),msg=document.getElementById('lbMsg');if(!box)return;
@@ -2019,5 +2021,5 @@ const st=document.getElementById('start');new MutationObserver(()=>{if(!st.hidde
  <div class="loyQR"><canvas id="loyQRc" width="220" height="220"></canvas><small id="loyId" dir="ltr"></small></div>
  <p class="loyHint">مع كل زيارة ختم، و١٠ أختام = قهوة مجانية. وأحياناً تطلع لك مفاجأة من هزف</p>
 </div></div></div>
-</body>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('/game/sw.js',{scope:'/game/'}).catch(()=>{})});</script></body>
 </html>
