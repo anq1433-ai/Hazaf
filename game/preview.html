@@ -456,6 +456,7 @@ async function lbShow(sc){const box=document.getElementById('lbList'),msg=docume
   box.innerHTML=top.length?top.map((r,i)=>`<li class="${LBNORM(r.name)===me?'me':''}"><span class="n${i===0?' bst':''}">${i+1}</span><span class="nm">${HZX.esc(r.name)}</span><span class="pt">${r.score}</span></li>`).join(''):'<li class="one"><span class="nm">كن أول بطل!</span></li>';
  }catch(e){box.innerHTML='<li class="one"><span class="nm">ما قدرت أجيب القائمة</span></li>'}}
 
+try{document.fonts&&["58px Lalezar","800 66px 'Baloo Bhaijaan 2'","700 22px 'Baloo Bhaijaan 2'"].forEach(f=>document.fonts.load(f))}catch(e){}
 function cardNum(str,cx,by,size,suf,sufSize){ctx.save();ctx.direction='ltr';ctx.textAlign='left';const F=z=>"800 "+z+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";ctx.font=F(size);const w1=ctx.measureText(str).width;let w2=0;if(suf){ctx.font=F(sufSize);w2=ctx.measureText(suf).width+8}const x=cx-(w1+w2)/2;
  ctx.globalAlpha=0.3;ctx.font=F(size);ctx.fillStyle='rgba(122,24,32,.18)';ctx.fillText(str,x,by+10);ctx.fillStyle='#D3293A';ctx.fillText(str,x,by);
  if(suf){ctx.font=F(sufSize);ctx.fillStyle='rgba(122,24,32,.18)';ctx.fillText(suf,x+w1+8,by+6);ctx.fillStyle='#D3293A';ctx.fillText(suf,x+w1+8,by)}ctx.restore()}
@@ -475,7 +476,7 @@ function resultCard(sc,got){const c=document.createElement('canvas'),Wc=1080,Hc=
   cardMark(170,G+95);
  }finally{ctx=keep}return c}
 async function shareResult(sc,got){const t='جبت '+sc+' في «اجمع هزف» 🦒 تقدر تغلبني؟';
- try{const c=resultCard(sc,got);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'hazaf-'+sc+'.png',{type:'image/png'});
+ try{const c=resultCard(sc,got);const du=c.toDataURL('image/png'),bs=atob(du.split(',')[1]),ua=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)ua[i]=bs.charCodeAt(i);const blob=new Blob([ua],{type:'image/png'});const f=new File([blob],'hazaf-'+sc+'.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t+' '+GAME_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{if(navigator.share){await navigator.share({title:'اجمع هزف',text:t,url:GAME_URL});return}}catch(e){return}
  try{await navigator.clipboard.writeText(t+' '+GAME_URL);HZX.toast('✓')}catch(e){}}

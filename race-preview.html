@@ -759,6 +759,7 @@ function hzMark(cx,cy,w,a,col){const h=w*0.62,x=cx-w/2,y=cy-h/2;ctx.save();ctx.g
  const L='HAZAF',sp=w*0.165,x0=cx-sp*2;for(let i=0;i<5;i++)ctx.fillText(L[i],x0+i*sp,y+h*0.47);
  const dw=w*0.6,dx=cx-dw/2,n=6,g=dw*0.04,seg=(dw-g*(n-1))/n;for(let i=0;i<n;i++){ctx.fillStyle=HZMC[(i+HZMC.indexOf(col)+1)%HZMC.length];ctx.beginPath();ctx.roundRect(dx+i*(seg+g),y+h*0.56,seg,h*0.07,h*0.035);ctx.fill()}
  ctx.fillStyle=col;ctx.font='700 '+(w*0.075)+'px Tajawal,Arial,sans-serif';ctx.fillText('SPECIALTY COFFEE',cx,y+h*0.84);ctx.restore()}
+try{document.fonts&&["58px Lalezar","800 66px 'Baloo Bhaijaan 2'","700 22px 'Baloo Bhaijaan 2'"].forEach(f=>document.fonts.load(f))}catch(e){}
 function cardNum(str,cx,by,size,suf,sufSize){ctx.save();ctx.direction='ltr';ctx.textAlign='left';const F=z=>"800 "+z+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";ctx.font=F(size);const w1=ctx.measureText(str).width;let w2=0;if(suf){ctx.font=F(sufSize);w2=ctx.measureText(suf).width+8}const x=cx-(w1+w2)/2;
  ctx.globalAlpha=0.3;ctx.font=F(size);ctx.fillStyle='rgba(122,24,32,.18)';ctx.fillText(str,x,by+10);ctx.fillStyle='#D3293A';ctx.fillText(str,x,by);
  if(suf){ctx.font=F(sufSize);ctx.fillStyle='rgba(122,24,32,.18)';ctx.fillText(suf,x+w1+8,by+6);ctx.fillStyle='#D3293A';ctx.fillText(suf,x+w1+8,by)}ctx.restore()}
@@ -781,7 +782,7 @@ function resultCard(p,t){const c=document.createElement('canvas'),Wc=1080,Hc=135
   cardMark(214,G+95);
  }finally{ctx=keep}return c}
 async function shareResult(p,t){const txt='خلصت «سباق الزرافات» بالمركز '+p+' 🦒 تقدر تسبقني؟';
- try{const c=resultCard(p,t);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'hazaf-race.png',{type:'image/png'});
+ try{const c=resultCard(p,t);const du=c.toDataURL('image/png'),bs=atob(du.split(',')[1]),ua=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)ua[i]=bs.charCodeAt(i);const blob=new Blob([ua],{type:'image/png'});const f=new File([blob],'hazaf-race.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt+' '+PAGE_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{if(navigator.share){await navigator.share({title:'سباق الزرافات',text:txt,url:PAGE_URL});return}}catch(e){return}
  try{await navigator.clipboard.writeText(txt+' '+PAGE_URL);HZX.toast('✓')}catch(e){}}
