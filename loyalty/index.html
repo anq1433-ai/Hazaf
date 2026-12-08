@@ -55,9 +55,9 @@ input.t{width:100%;height:52px;border:2px solid var(--line);border-radius:14px;p
   <button class="go" type="button" id="mk">أنشئ بطاقتي</button>
  </div>
  <div id="me-card" hidden>
-  <canvas id="cv" width="1000" height="640" aria-label="بطاقة نقاط هزف"></canvas>
+  <canvas id="cv" width="1000" height="631" aria-label="بطاقة نقاط هزف"></canvas>
   <div class="prog"><i id="pg"></i></div><div class="nxt" id="nx"></div>
-  <div class="card" style="margin-top:12px"><div class="qrw"><canvas id="myqr" width="220" height="220"></canvas><small id="myid" dir="ltr"></small><span style="font-size:13px;color:var(--mut)">ورّ هذا الباركود عند الكاشير</span></div></div>
+  <p class="nxt" style="margin-top:6px">ورّ البطاقة عند الكاشير ومرّر الباركود</p><canvas id="myqr" width="10" height="10" hidden></canvas><small id="myid" hidden></small>
   <h2>اختر مكافأتك</h2>
   <div class="card" id="rl"></div>
  </div>
@@ -1418,14 +1418,21 @@ function scene(c2,Wc,Hc,bandH,seed){ctx=c2;
  let x=-10;while(x<Wc){const w=40+Rn()*70,h=60+Rn()*Hc*0.22;ctx.globalAlpha=0.55+Rn()*0.35;ctx.fillStyle=BC[Math.floor(Rn()*BC.length)];ctx.fillRect(x,Hc-bandH-h,w,h);ctx.fillStyle='#fff';ctx.globalAlpha=0.25;ctx.fillRect(x+8,Hc-bandH-h+14,8,10);ctx.fillRect(x+w/2,Hc-bandH-h+14,8,10);x+=w-12+Rn()*10}ctx.globalAlpha=1;
  x=0;let i=0;const BBb=['#DA4131','#C83A62','#A83226','#E2533A','#A34D66','#D63F6A','#F2A094'];while(x<Wc){const w=26+((i*13)%14);rect(x,Hc-bandH,w,bandH,BBb[i%BBb.length],1,8);x+=w+6;i++}
  rect(0,Hc-bandH-8,Wc,10,'#F2D3CC')}
+
+const C128P=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+function c128(t){const v=[104];for(const ch of t)v.push(ch.charCodeAt(0)-32);let sum=104;for(let i=1;i<v.length;i++)sum+=v[i]*i;v.push(sum%103);v.push(106);return v.map(x=>C128P[x]).join('')}
+const bcText=id=>id.replace('-','');
+function drawBarcode(text,px,py,pw,ph){const pat=c128(text);let tot=0;for(const d of pat)tot+=+d;rect(px,py,pw,ph,'#FFFFFF',1,16);
+ const m=Math.max(1,Math.floor((pw-40)/tot));let bx=px+Math.floor((pw-m*tot)/2);ctx.fillStyle='#000';[...pat].forEach((d,i)=>{const w=+d*m;if(i%2===0)ctx.fillRect(bx,py+12,w,ph-24);bx+=w})}
 function drawCard(c,pts){const cv=$('cv'),c2=cv.getContext('2d'),Wc=cv.width,Hc=cv.height;c2.save();c2.clearRect(0,0,Wc,Hc);c2.beginPath();c2.roundRect(0,0,Wc,Hc,44);c2.clip();
- scene(c2,Wc,Hc,120,7);giraffe(Wc-300,Hc-128,0.6,1.2,false);
+ scene(c2,Wc,Hc,150,7);giraffe(Wc-290,Hc-158,0.56,1.2,false);
  ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font="800 80px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillText('HAZAF',52,112);
  [[54,'#DA4131'],[27,'#F2A094'],[68,'#C83A62'],[30,'#F2D3CC'],[46,'#A34D66'],[27,'#3F718C']].reduce((px,b)=>{rect(px,130,b[0],12,b[1],1,5);return px+b[0]+7},54);
  ctx.fillStyle='#F2D3CC';ctx.font="700 23px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('SPECIALTY COFFEE',54,176);
  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font="54px Lalezar,Tajawal,sans-serif";ctx.fillText(c.name,Wc-52,104);ctx.fillStyle='#F2D3CC';ctx.font="28px Lalezar,Tajawal,sans-serif";ctx.fillText('صديق هزف',Wc-52,148);
- ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='rgba(58,22,14,.35)';ctx.font="800 170px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillText(fmt(pts),60,410);ctx.fillStyle='#FFFFFF';ctx.fillText(fmt(pts),52,398);
- const w=ctx.measureText(fmt(pts)).width;ctx.fillStyle='#F2D3CC';ctx.font="40px Lalezar,sans-serif";ctx.direction='rtl';ctx.textAlign='left';ctx.fillText('نقطة',52+w+20,396);
+ ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='rgba(58,22,14,.35)';ctx.font="800 170px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillText(fmt(pts),60,380);ctx.fillStyle='#FFFFFF';ctx.fillText(fmt(pts),52,368);
+ const w=ctx.measureText(fmt(pts)).width;ctx.fillStyle='#FFFFFF';ctx.font="44px Lalezar,sans-serif";ctx.direction='rtl';ctx.textAlign='left';ctx.fillText('نقطة',52+w+20,366);
+ drawBarcode(bcText(c.id),Wc/2-300,Hc-128,600,104);
  c2.restore()}
 
 /* customer */
@@ -1453,7 +1460,7 @@ function beep(kind){try{const a=new (window.AudioContext||window.webkitAudioCont
 function show(kind,title,big,sub){const z=$('kz');z.className='kz '+kind;$('kT').textContent=title;$('kB').hidden=!big;$('kB').textContent=big||'';$('kS').textContent=sub;$('kbtns').hidden=true;beep(kind);clearTimeout(kt);
  kt=setTimeout(()=>{z.className='kz';$('kT').textContent='مرّر بطاقتك';$('kB').hidden=true;$('kS').textContent='وخذ نقاطك من هزف';$('kbtns').hidden=false;focusWedge()},kind==='gift'?6000:3500)}
 const today=t=>new Date(t).toDateString();
-function handle(code){code=String(code||'').trim();
+function handle(code){code=String(code||'').trim();if(/^HZ[A-Z0-9]{6}$/.test(code))code='HZC:HZ-'+code.slice(2);
  if(code.startsWith('HZC:')){const c=D.cards[code.slice(4)];if(!c){show('no','بطاقة غير معروفة','','جرّب مرة ثانية');return}
   const now=Date.now(),scans=c.log.filter(l=>l.k==='visit');const last=scans[scans.length-1];
   if(last&&now-last.t<60000){show('no','أهلاً '+c.name,fmt(c.points),'انحسبت قبل شوي ✓');return}
