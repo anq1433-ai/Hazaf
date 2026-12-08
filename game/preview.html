@@ -456,17 +456,23 @@ async function lbShow(sc){const box=document.getElementById('lbList'),msg=docume
   box.innerHTML=top.length?top.map((r,i)=>`<li class="${LBNORM(r.name)===me?'me':''}"><span class="n${i===0?' bst':''}">${i+1}</span><span class="nm">${HZX.esc(r.name)}</span><span class="pt">${r.score}</span></li>`).join(''):'<li class="one"><span class="nm">كن أول بطل!</span></li>';
  }catch(e){box.innerHTML='<li class="one"><span class="nm">ما قدرت أجيب القائمة</span></li>'}}
 
-const FC=['#EF6B5A','#2E86DE','#F5A623','#14A39A','#C83A62','#E2533A'];function festNum(str,cx,by,size,suf,sufSize){ctx.save();ctx.direction='ltr';ctx.textAlign='left';ctx.font="800 "+size+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";const ws=[...str].map(ch=>ctx.measureText(ch).width);let sw=0;if(suf){ctx.font="800 "+sufSize+"px 'Baloo Bhaijaan 2',Lalezar,sans-serif";sw=ctx.measureText(suf).width+10}const tot=ws.reduce((a,b)=>a+b,0)+sw;let x=cx-tot/2;ctx.font="800 "+size+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";[...str].forEach((ch,i)=>{ctx.fillStyle='rgba(122,24,32,.15)';ctx.fillText(ch,x+6,by+10);ctx.fillStyle=FC[i%FC.length];ctx.fillText(ch,x,by);x+=ws[i]});if(suf){ctx.font="800 "+sufSize+"px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillStyle='#E7B9B2';ctx.fillText(suf,x+10,by)}ctx.restore()}
+function cardNum(str,cx,by,size,suf,sufSize){ctx.save();ctx.direction='ltr';ctx.textAlign='left';const F=z=>"800 "+z+"px 'Baloo Bhaijaan 2',Lalezar,'Arial Black',sans-serif";ctx.font=F(size);const w1=ctx.measureText(str).width;let w2=0;if(suf){ctx.font=F(sufSize);w2=ctx.measureText(suf).width+8}const x=cx-(w1+w2)/2;
+ ctx.globalAlpha=0.3;ctx.font=F(size);ctx.fillStyle='rgba(122,24,32,.18)';ctx.fillText(str,x,by+10);ctx.fillStyle='#D3293A';ctx.fillText(str,x,by);
+ if(suf){ctx.font=F(sufSize);ctx.fillStyle='rgba(122,24,32,.18)';ctx.fillText(suf,x+w1+8,by+6);ctx.fillStyle='#D3293A';ctx.fillText(suf,x+w1+8,by)}ctx.restore()}
+function cardMark(cx,by){ctx.save();ctx.direction='ltr';ctx.textAlign='center';ctx.fillStyle='#A83226';ctx.font="800 66px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillText('HAZAF',cx,by);
+ const S=[[34,'#DA4131'],[17,'#A83226'],[44,'#C83A62'],[20,'#D63F6A'],[31,'#A34D66'],[17,'#3F718C']],tw=S.reduce((a,q)=>a+q[0]+6,-6);S.reduce((px,q)=>{rect(px,by+12,q[0],9,q[1],1,3);return px+q[0]+6},cx-tw/2);
+ ctx.fillStyle='#C83A62';ctx.font="700 22px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('SPECIALTY COFFEE',cx,by+50);ctx.restore()}
+function cardBands(Wc,Hc){const BC=['#DA4131','#E2533A','#D63F6A','#A83226','#C8402C','#C83A62','#E0483A','#A34D66'];let x=0,i=0;while(x<Wc){const w=60+((i*37)%70);ctx.fillStyle=BC[i%BC.length];ctx.fillRect(x,0,w,26);ctx.fillRect(x,Hc-26,w,26);x+=w;i++}}
+function cardQR(url,txt,x,y){const q=document.createElement('canvas');q.width=220;q.height=220;try{paintQR(q,url)}catch(e){}ctx.fillStyle='#FFFFFF';ctx.fillRect(x,y,300,300);ctx.strokeStyle='#E7B9B2';ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(x,y,300,300,28);ctx.stroke();ctx.drawImage(q,x+20,y+20,260,260);
+ ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.fillStyle='#C83A62';ctx.font="58px Lalezar,Tajawal,sans-serif";ctx.fillText(txt,x+150,y-28);ctx.restore()}
+function cardStones(x0,g,k){[[0,1],[1,2],[2,3]].forEach(([i,n])=>{const w=(62+i*6)*k,hh=58*k,x=x0+i*95*k;for(let j=0;j<n;j++){const ww=w*(1-j*0.1);rock(x+(w-ww)/2,g-hh*(j+1),ww,hh,11+i*3+j)}})}
 function resultCard(sc,got){const c=document.createElement('canvas'),Wc=1080,Hc=1350;c.width=Wc;c.height=Hc;const keep=ctx;ctx=c.getContext('2d');
- try{ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,Wc,Hc);
-  let x=0,i=0;while(x<Wc){const w=60+((i*37)%70);ctx.fillStyle=BAND[i%BAND.length];ctx.fillRect(x,0,w,26);ctx.fillRect(x,Hc-26,w,26);x+=w;i++}
-  festNum(String(sc),Wc/2,520,340);ctx.textAlign='center';
-  const nm=pname1();ctx.direction='rtl';ctx.fillStyle='#3A160E';ctx.font="64px Lalezar,Tajawal,sans-serif";if(nm)ctx.fillText(nm,Wc/2,660);
-  ctx.fillStyle='#E7B9B2';ctx.fillRect(60,1180,Wc-120,6);
-  giraffe(110,1180,0.62,0.8,false);
-  const q=document.createElement('canvas');q.width=220;q.height=220;paintQR(q,GAME_URL);ctx.fillStyle='#FFFFFF';ctx.fillRect(650,860,300,300);ctx.strokeStyle='#E7B9B2';ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(650,860,300,300,28);ctx.stroke();ctx.drawImage(q,670,880,260,260);
-  ctx.direction='rtl';ctx.fillStyle='#C83A62';ctx.font="58px Lalezar,Tajawal,sans-serif";ctx.fillText('تقدر تغلبني؟',800,1250);
-  ctx.direction='ltr';ctx.fillStyle='#A83226';ctx.font="800 44px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('hazafart.com',300,1255);
+ try{ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,Wc,Hc);cardBands(Wc,Hc);
+  cardNum(String(sc),Wc/2,560,380);
+  const G=1150;ctx.fillStyle='#E7B9B2';ctx.fillRect(60,G,Wc-120,6);
+  giraffe(70,G,0.6,0.8,false);cardStones(300,G,1);
+  cardQR(GAME_URL,'تقدر تغلبني؟',700,G-310);
+  cardMark(Wc/2,G+95);
  }finally{ctx=keep}return c}
 async function shareResult(sc,got){const t='جبت '+sc+' في «اجمع هزف» 🦒 تقدر تغلبني؟';
  try{const c=resultCard(sc,got);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'hazaf-'+sc+'.png',{type:'image/png'});
