@@ -507,21 +507,29 @@ let loyBack=false;function loyOpen(){loyWire();const L=document.getElementById('
  if(c)loyShow(c,false);else{const n=document.getElementById('loyName');if(!n.value){const v=(pname1()||'');if(!/^HAZAF/i.test(v))n.value=v.slice(0,24)}}}
 const C128P=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
 function c128(t){const v=[104];for(const ch of t)v.push(ch.charCodeAt(0)-32);let sum=104;for(let i=1;i<v.length;i++)sum+=v[i]*i;v.push(sum%103);v.push(106);return v.map(x=>C128P[x]).join('')}
-function drawLoyCard(cv,c,pts){const keep=ctx;ctx=cv.getContext('2d');const Wc=cv.width,Hc=cv.height,band=150;
+const LOYLOGO=new Image();LOYLOGO.src='../img/hazaf_logo_l.webp';
+let LOYGIR=null;function loyGir(){if(LOYGIR)return LOYGIR;const W0=300,H0=480,base=document.createElement('canvas');base.width=W0;base.height=H0;const keep=ctx;ctx=base.getContext('2d');try{giraffe(10,476,1,1.2,false)}finally{ctx=keep}
+ const COLS=['#DA4131','#C83A62','#3F718C','#A34D66','#E5604D','#D63F6A','#2E7D7A','#E2A13A'];LOYGIR=COLS.map(c=>{const t=document.createElement('canvas');t.width=W0;t.height=H0;const x=t.getContext('2d');x.drawImage(base,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,W0,H0);return t});return LOYGIR}
+function drawLoyCard(cv,c,pts){const keep=ctx;ctx=cv.getContext('2d');const Wc=cv.width,Hc=cv.height;
  try{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,Wc,Hc);ctx.save();ctx.beginPath();ctx.roundRect(0,0,Wc,Hc,44);ctx.clip();
-  ctx.fillStyle='#7A1F2B';ctx.fillRect(0,0,Wc,Hc);for(let x=0;x<Wc;x+=26){ctx.fillStyle=(x/26)%2?'#83232F':'#731C27';ctx.fillRect(x,0,13,Hc)}
-  let q=7;const R2=()=>((q=q*16807%2147483647)/2147483647);const BC=['#F2A094','#E7B9B2','#3F718C','#C83A62','#DA4131','#A34D66','#F2D3CC'];
-  let x=-10;while(x<Wc){const w=40+R2()*70,h=60+R2()*140;ctx.globalAlpha=0.55+R2()*0.35;ctx.fillStyle=BC[Math.floor(R2()*BC.length)];ctx.fillRect(x,Hc-band-h,w,h);ctx.fillStyle='#fff';ctx.globalAlpha=0.25;ctx.fillRect(x+8,Hc-band-h+14,8,10);ctx.fillRect(x+w/2,Hc-band-h+14,8,10);x+=w-12+R2()*10}ctx.globalAlpha=1;
-  const BB=['#DA4131','#C83A62','#A83226','#E2533A','#A34D66','#D63F6A','#F2A094'];x=0;let i=0;while(x<Wc){const w=26+((i*13)%14);rect(x,Hc-band,w,band,BB[i%BB.length],1,8);x+=w+6;i++}
-  rect(0,Hc-band-8,Wc,10,'#F2D3CC');giraffe(Wc-290,Hc-band-8,0.56,1.2,false);
-  ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font="800 80px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillText('HAZAF',52,112);
-  [[54,'#DA4131'],[27,'#F2A094'],[68,'#C83A62'],[30,'#F2D3CC'],[46,'#A34D66'],[27,'#3F718C']].reduce((px,b)=>{rect(px,130,b[0],12,b[1],1,5);return px+b[0]+7},54);
-  ctx.fillStyle='#F2D3CC';ctx.font="700 23px 'Baloo Bhaijaan 2',sans-serif";ctx.fillText('SPECIALTY COFFEE',54,176);
-  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#FFFFFF';ctx.font="54px Lalezar,Tajawal,sans-serif";ctx.fillText(c.name,Wc-52,104);ctx.fillStyle='#F2D3CC';ctx.font="28px Lalezar,Tajawal,sans-serif";ctx.fillText('صديق هزف',Wc-52,148);
-  const P=Math.round(pts).toLocaleString('en-US');ctx.direction='ltr';ctx.textAlign='left';ctx.font="800 170px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillStyle='rgba(58,22,14,.35)';ctx.fillText(P,60,380);ctx.fillStyle='#FFFFFF';ctx.fillText(P,52,368);
-  const w=ctx.measureText(P).width;ctx.font="44px Lalezar,sans-serif";ctx.fillText('نقطة',52+w+20,366);
-  const pat=c128(c.id.replace('-',''));let tot=0;for(const d of pat)tot+=+d;const pw=600,ph=104,px=Wc/2-300,py=Hc-128;rect(px,py,pw,ph,'#FFFFFF',1,16);
-  const m=Math.max(1,Math.floor((pw-40)/tot));let bx=px+Math.floor((pw-m*tot)/2);ctx.fillStyle='#000';[...pat].forEach((d,k)=>{const ww=+d*m;if(k%2===0)ctx.fillRect(bx,py+12,ww,ph-24);bx+=ww});
+  ctx.fillStyle='#FCEDE9';ctx.fillRect(0,0,Wc,Hc);
+  const LG={x:48,y:46,w:300,h:152};
+  let q=11;const R2=()=>((q=q*16807%2147483647)/2147483647);const G=loyGir();ctx.globalAlpha=0.17;
+  for(let r=0,y=52;y<Hc-60;y+=104,r++)for(let x=46+(r%2)*58;x<Wc-60;x+=116){const gx=x+(R2()-.5)*14,gy=y+(R2()-.5)*10,gw=44,gh=70,fl=R2()<.5,g=G[Math.floor(R2()*G.length)];
+   if([[LG.x,LG.y,LG.w,LG.h],[Wc-330,60,280,110]].some(z=>gx+gw>z[0]-10&&gx<z[0]+z[2]+10&&gy+gh>z[1]-10&&gy<z[1]+z[3]+10))continue;
+   ctx.save();ctx.translate(gx+(fl?gw:0),gy);ctx.scale(fl?-1:1,1);ctx.drawImage(g,0,0,gw,gh);ctx.restore()}
+  ctx.globalAlpha=1;
+  const DASH=['#DA4131','#A34D66','#C83A62','#E5604D','#7A1F2B','#D63F6A','#E2533A','#A83226'],LS=[12,18,26,32,9];let k=3;
+  const dl=(x0,y0,x1,y1)=>{const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L;let d=0;while(d<L){const l=Math.min(LS[k%5],L-d);ctx.fillStyle=DASH[(k*5)%8];ctx.fillRect(x0+ux*d-(uy?3:0),y0+uy*d-(ux?3:0),ux?l:6,uy?l:6);d+=l+8;k++}};
+  const I=24;dl(I,I,Wc-I,I);dl(I,Hc-I,Wc-I,Hc-I);dl(I,I+14,I,Hc-I-14);dl(Wc-I,I+14,Wc-I,Hc-I-14);
+  if(LOYLOGO.complete&&LOYLOGO.naturalWidth)ctx.drawImage(LOYLOGO,LG.x,LG.y,LG.w,LG.h);else LOYLOGO.onload=()=>drawLoyCard(cv,c,pts);
+  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#A83226';ctx.font="54px Lalezar,Tajawal,sans-serif";ctx.fillText(c.name,Wc-60,112);ctx.fillStyle='#C83A62';ctx.font="28px Lalezar,Tajawal,sans-serif";ctx.fillText('صديق هزف',Wc-60,154);
+  const P=Math.round(pts).toLocaleString('en-US');ctx.direction='ltr';ctx.textAlign='center';ctx.font="800 150px 'Baloo Bhaijaan 2',Lalezar,sans-serif";const w=ctx.measureText(P).width;ctx.font="44px Lalezar,sans-serif";const w2=ctx.measureText('نقطة').width;const sx=Wc/2-(w+18+w2)/2;
+  ctx.textAlign='left';ctx.font="800 150px 'Baloo Bhaijaan 2',Lalezar,sans-serif";ctx.fillStyle='rgba(168,50,38,.18)';ctx.fillText(P,sx+5,392);ctx.fillStyle='#C83A62';ctx.fillText(P,sx,386);
+  ctx.font="44px Lalezar,sans-serif";ctx.fillStyle='#A83226';ctx.fillText('نقطة',sx+w+18,384);
+  const pat=c128(c.id.replace('-',''));let tot=0;for(const d of pat)tot+=+d;const pw=600,ph=110,px=Wc/2-300,py=Hc-ph-58;
+  rect(px,py,pw,ph,'#FFFFFF',1,18);ctx.strokeStyle='#F2D3CC';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(px+1.5,py+1.5,pw-3,ph-3,17);ctx.stroke();
+  const m=Math.max(1,Math.floor((pw-40)/tot));let bx=px+Math.floor((pw-m*tot)/2);ctx.fillStyle='#000';[...pat].forEach((d,k2)=>{const ww=+d*m;if(k2%2===0)ctx.fillRect(bx,py+14,ww,ph-28);bx+=ww});
   ctx.restore()}finally{ctx=keep}}
 function loyPickRender(c){const box=document.getElementById('loyPick'),L=document.getElementById('loyPL');box.hidden=false;
  if(c.choice){document.getElementById('loyPT').textContent='';L.innerHTML='<div class="loyDone"><b>هديتك جاهزة: '+HZX.esc(c.choice)+'</b>ورّ البطاقة للكاشير ويمسح الباركود</div>';return}
