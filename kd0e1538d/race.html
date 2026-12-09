@@ -285,6 +285,7 @@ h1{font-size:44px}h2{font-size:34px}
 <script src="faces.js"></script>
 <script src="core.js"></script>
 <script src="gate.js"></script>
+<script src="voice.js"></script>
 <script>
 /* family race glue: which child I am, the family's private corner of the live database, photos unlocked by the link key */
 window.FAMK=(function(){const P=new URLSearchParams(location.hash.slice(1)),KEY=P.get('k')||'',ME=P.get('p')||'a';
@@ -2277,6 +2278,7 @@ resize();requestAnimationFrame(step);
 <a id="hzHome" href="/" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 38 36" aria-hidden="true"><rect x="7" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="23" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="2" y="5" width="34" height="29" rx="5" fill="#D3293A"/><rect x="2" y="27" width="34" height="7" rx="3" fill="#962027" opacity=".55"/><path d="M19 10 9 18h3v8h5v-5h4v5h5v-8h3z" fill="#fff"/></svg></a>
 <script>(function(){var h=document.getElementById('hzHome');var ids=["start","lob","res","scan"];if(!ids.length)return;function u(){var v=ids.some(function(i){var e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none';});h.hidden=!v;}u();setInterval(u,400);})();</script><!--/hz-home--><script>
 document.getElementById('hzHome').href='index.html#k='+encodeURIComponent(FAMK.KEY);
+VOICE.arm(()=>FAMK.RP.includes('pending-')?null:FAMK.RP,'left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top))');
 (async()=>{const rp=await GATE.open();FAMK.RP=rp;try{const d=await GATE.DB();d.ref(rp+'faces').on('value',s=>FAMK.applyRemote(s.val()));}catch(e){}})();
 </script>
 </body></html>

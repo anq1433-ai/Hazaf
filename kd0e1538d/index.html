@@ -140,6 +140,7 @@ button:focus-visible{outline:3px solid #7a7d82;outline-offset:3px}
 </div>
 <script src="faces.js"></script>
 <script src="gate.js"></script>
+<script src="voice.js"></script>
 <script>
 {
 const cv=document.getElementById('c');let cx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -804,6 +805,7 @@ let last=performance.now();
 function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;if($('pick').hidden&&$('edit').hidden&&$('items').hidden){try{step(dt/2);step(dt/2);}catch(e){console.error(e);}try{sendPresence(!s.over);}catch(e){}}try{draw();}catch(e){console.error(e);}if(!$('edit').hidden){try{drawPreview(dt);}catch(e){console.error(e);}}requestAnimationFrame(loop);}
 tokIcon();chipIcons();requestAnimationFrame(loop);
 window.DEF_META=DEF;$('pick').hidden=true;
+VOICE.arm(()=>RP.includes('pending-')?null:RP);
 (async()=>{RP=await GATE.open();FACES_OK=true;loadPlayers();KID=KIDS.find(k=>k.id===store.get('hzKidCur'))||KIDS[0];setWho();start();showPick();fbInit();if(await GATE.isAdmin()){$('pinB').hidden=false;}})();
 
 }
