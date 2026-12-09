@@ -284,11 +284,12 @@ h1{font-size:44px}h2{font-size:34px}
 <div class="hzx-ov" id="hzxPanel" hidden role="dialog" aria-modal="true" aria-labelledby="hzxPT"><div class="hzx-card" dir="rtl" id="hzxPanelBody"></div></div>
 <script src="faces.js"></script>
 <script src="core.js"></script>
+<script src="gate.js"></script>
 <script>
 /* family race glue: which child I am, the family's private corner of the live database, photos unlocked by the link key */
 window.FAMK=(function(){const P=new URLSearchParams(location.hash.slice(1)),KEY=P.get('k')||'',ME=P.get('p')||'a';
  const fnv=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
- const FAM=fnv(KEY).toString(36)+fnv(KEY+'|hzfam').toString(36),RP='race/'+'rooms/'+FAM+'-';
+ let RP=GATE.BASE+'pending-';
  const KIDS=KC.DEF.map(d=>({...d}));let ok=false;
  const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
  const img=k=>{k.im=new Image();k.im.src=k.src||'';};
@@ -297,7 +298,7 @@ window.FAMK=(function(){const P=new URLSearchParams(location.hash.slice(1)),KEY=
    KIDS.forEach(k=>{k.src=f[k.id]||'';img(k)});ok=true;}catch(e){ok=false}return ok}
  function applyRemote(faces){for(const id in faces||{}){const v=faces[id];if(!v||!v.src)continue;let k=KIDS.find(x=>x.id===id);if(!k){k={id};KIDS.push(k)}Object.assign(k,v);img(k)}}
  const kid=id=>KIDS.find(k=>k.id===id)||KIDS[0];
- return{KEY,ME,RP,KIDS,unlock,applyRemote,kid,get ok(){return ok}};})();
+ return{KEY,ME,get RP(){return RP},set RP(v){RP=v},KIDS,unlock,applyRemote,kid,get ok(){return ok}};})();
 </script>
 <script>
 window.HZX=(()=>{
@@ -2276,10 +2277,6 @@ resize();requestAnimationFrame(step);
 <a id="hzHome" href="/" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 38 36" aria-hidden="true"><rect x="7" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="23" y="1" width="8" height="5" rx="1.6" fill="#E14456"/><rect x="2" y="5" width="34" height="29" rx="5" fill="#D3293A"/><rect x="2" y="27" width="34" height="7" rx="3" fill="#962027" opacity=".55"/><path d="M19 10 9 18h3v8h5v-5h4v5h5v-8h3z" fill="#fff"/></svg></a>
 <script>(function(){var h=document.getElementById('hzHome');var ids=["start","lob","res","scan"];if(!ids.length)return;function u(){var v=ids.some(function(i){var e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none';});h.hidden=!v;}u();setInterval(u,400);})();</script><!--/hz-home--><script>
 document.getElementById('hzHome').href='index.html#k='+encodeURIComponent(FAMK.KEY);
-FAMK.unlock().then(async ok=>{if(!ok){document.body.innerHTML='<div style="font-size:90px;text-align:center;margin-top:30vh">🔒</div>';return}
-  try{const L=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e)});
-    if(!window.firebase)await L('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');if(typeof firebase.database!=='function')await L('https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js');
-    const app=firebase.apps.find(a=>a.name==='famr')||firebase.initializeApp({databaseURL:'https://hazaf-a8ce3-default-rtdb.europe-west1.firebasedatabase.app',projectId:'hazaf-a8ce3'},'famr');
-    app.database().ref(FAMK.RP+'faces').on('value',s=>FAMK.applyRemote(s.val()));}catch(e){}});
+(async()=>{const rp=await GATE.open();FAMK.RP=rp;try{const d=await GATE.DB();d.ref(rp+'faces').on('value',s=>FAMK.applyRemote(s.val()));}catch(e){}})();
 </script>
 </body></html>

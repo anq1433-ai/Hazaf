@@ -109,6 +109,7 @@ button:focus-visible{outline:3px solid #7a7d82;outline-offset:3px}
   <div class="row" style="gap:18px"><button class="btn lite" id="swap" aria-label="لاعب ثاني">👥</button><button class="btn" id="again" aria-label="العب مرة ثانية">▶</button></div>
 </div>
 <div class="ov" id="pick">
+  <button class="pen" id="pinB" hidden aria-label="غيّر الرقم السري" style="position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;bottom:auto;background:#fff;color:#2e3033;box-shadow:0 3px 0 #e1e3e6">🔑</button>
   <h1 class="sect">نط الحبال</h1>
   <div class="kids" id="kids"></div>
   <h1 class="sect">سباق الأبناء</h1>
@@ -138,6 +139,7 @@ button:focus-visible{outline:3px solid #7a7d82;outline-offset:3px}
   <button class="ib go" id="imOk" aria-label="تم">✓</button>
 </div>
 <script src="faces.js"></script>
+<script src="gate.js"></script>
 <script>
 {
 const cv=document.getElementById('c');let cx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -391,7 +393,7 @@ const CITY=[
 const FB_URL='https://hazaf-a8ce3-default-rtdb.europe-west1.firebasedatabase.app';
 const HASHP=new URLSearchParams(location.hash.slice(1)),KEY=HASHP.get('k')||'';
 const fnv=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const FAM=fnv(KEY).toString(36)+fnv(KEY+'|hzfam').toString(36),RP='race/rooms/'+FAM+'-';
+let RP=GATE.BASE+'pending-';
 const PID='p'+Math.random().toString(36).slice(2,9);
 let FDB=null,PEERS={};
 function loadJS(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
@@ -446,7 +448,7 @@ function showPick(){sendPresence(false);const top=Math.max(0,...KIDS.map(k=>totO
   if(KIDS.length<10){const a=document.createElement('button');a.className='kid add';a.setAttribute('aria-label','لاعب جديد');a.innerHTML='<span>＋</span>';a.onclick=()=>openEd(null);$('kids').appendChild(a);}
   const rk=$('rkids');rk.innerHTML='';for(const k of KIDS){const a=document.createElement('a');a.className='rk';a.href='race.html#k='+encodeURIComponent(KEY)+'&p='+encodeURIComponent(k.id);a.setAttribute('aria-label','سباق');const im=document.createElement('img');im.src=k.src;im.alt='';const sp=document.createElement('span');sp.textContent=k.name||'';a.append(im,sp);rk.appendChild(a);}
   $('end').hidden=true;$('pick').hidden=false;}
-$('who').addEventListener('pointerdown',e=>e.stopPropagation());$('ex').addEventListener('pointerdown',e=>e.stopPropagation());$('ex').addEventListener('click',()=>{ptr=null;creakStop();humStop(true);showPick();});$('who').addEventListener('click',showPick);
+$('pinB').addEventListener('click',async()=>{const v=await GATE.change();if(v)location.reload();});$('who').addEventListener('pointerdown',e=>e.stopPropagation());$('ex').addEventListener('pointerdown',e=>e.stopPropagation());$('ex').addEventListener('click',()=>{ptr=null;creakStop();humStop(true);showPick();});$('who').addEventListener('click',showPick);
 $('swap').addEventListener('click',showPick);
 
 /* editor: drop a photo, fit the head in the oval, pick outfit + size, see it live */
@@ -801,7 +803,8 @@ function draw(){
 let last=performance.now();
 function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;if($('pick').hidden&&$('edit').hidden&&$('items').hidden){try{step(dt/2);step(dt/2);}catch(e){console.error(e);}try{sendPresence(!s.over);}catch(e){}}try{draw();}catch(e){console.error(e);}if(!$('edit').hidden){try{drawPreview(dt);}catch(e){console.error(e);}}requestAnimationFrame(loop);}
 tokIcon();chipIcons();requestAnimationFrame(loop);
-(async()=>{FACES_OK=await unlockFaces();if(!FACES_OK){$('pick').hidden=true;$('lock').hidden=false;return}loadPlayers();KID=KIDS.find(k=>k.id===store.get('hzKidCur'))||KIDS[0];setWho();start();showPick();fbInit();})();
+window.DEF_META=DEF;$('pick').hidden=true;
+(async()=>{RP=await GATE.open();FACES_OK=true;loadPlayers();KID=KIDS.find(k=>k.id===store.get('hzKidCur'))||KIDS[0];setWho();start();showPick();fbInit();if(await GATE.isAdmin()){$('pinB').hidden=false;}})();
 
 }
 </script>
