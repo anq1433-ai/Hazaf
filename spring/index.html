@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملف الهوية الربيعية</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a brand book page, warm and tidy. IDEA: the café's own identity binder. PICTURE: the story strip itself. COLOUR: white with the spring palette as accents. TYPE: El Messiri. LAYOUT: sections stacked, cards in a grid. */
+:root{color-scheme:light;--bg:#fbf8f4;--ink:#2a1517;--red:#C82030;--line:#eadfd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "El Messiri",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,14px) 48px}
+.bars{display:flex;height:14px}.bars i{flex:1}
+h1{font-size:40px;line-height:1.1;margin:28px 0 6px;color:var(--red)}
+h2{font-size:24px;margin:36px 0 10px}
+p{margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.card img{width:100%;display:block;border-radius:10px;cursor:zoom-in}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.row b{font-size:18px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff}.btn.ghost{background:#fff;color:var(--red)}.btn:focus-visible{outline:3px solid #E2533A;outline-offset:2px}button.ghost{background:#fff;color:var(--red)}
+button:focus-visible{outline:3px solid #EF8A3C;outline-offset:2px}
+.msg{min-height:22px;font-size:14px;color:var(--red)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:#fdeceb;color:var(--red)}
+#zoom{position:fixed;inset:0;background:rgba(20,10,10,.85);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="bars" aria-hidden="true"><i style="background:#D93A45"></i><i style="background:#EF8A3C"></i><i style="background:#F0B23C"></i><i style="background:#3FB09E"></i><i style="background:#3A93C9"></i><i style="background:#EA6A50"></i><i style="background:#D93A45"></i><i style="background:#F0B23C"></i><i style="background:#EF8A3C"></i><i style="background:#3A93C9"></i><i style="background:#3FB09E"></i><i style="background:#EA6A50"></i></div>
+<div class="wrap"><p style="margin:14px 0 0"><a href="/#team" style="color:var(--red);font-weight:700;text-decoration:none">→ الرجوع لهزف</a></p>
+<h1>ملف الهوية الربيعية</h1>
+<p><span class="tag">المسودة الثانية — تطوير المسودة الأولى</span></p>
+<p>عماير منسوخة من الصورة المرجعية، والزرافة المعتمدة بدون تغيير، وقصة «صديق هزف» على أربع زرافات حول الكوب. التصميم كله تحت نص الكوب.</p>
+
+<h2>قصة «صديق هزف»</h2>
+<p>1 لحالها · 2 اللقاء · 3 مع بعض · 4 كوب واحد</p>
+<div class="card"><img src="img/scenes.jpg" alt="الفصول الأربعة لقصة صديق هزف"><div class="row"><b>الفصول الأربعة</b><a class="btn ghost" href="f/Hazaf_Spring_Story_Scenes.png" download>تنزيل صورة</a></div></div>
+<div class="card"><img src="img/wrap.jpg" alt="غلاف الكوب الكامل بطول الكوب"><div class="row"><b>الغلاف الكامل (لنانو)</b><a class="btn ghost" href="f/Hazaf_Spring_Story_Wrap.png" download>تنزيل صورة</a></div></div>
+
+<h2>قوالب الأكواب</h2>
+<p>الخط الوردي حد القص، والمتقطع الأزرق مكان اللزق، والرمادي هامش الأمان 3 مم. التصميم يبدأ 6 مم فوق حافة الكوب السفلية عشان ما تنقص الأشرطة.</p>
+<div class="grid" id="cups"></div>
+
+<h2>اقتراحات علب الحلا</h2>
+<p>علبة 15 × 15 × 3 سم: الغطاء على اليمين، والعلبة كاملة على اليسار.</p>
+<div class="grid" id="boxes"></div>
+</div>
+<div id="zoom" role="dialog" aria-label="عرض مكبّر"><img alt=""></div>
+<script>
+{
+const cups=[['4oz','4 أونص'],['7oz','7 أونص'],['8oz','8 أونص'],['10oz','10 أونص'],['12oz','12 أونص']];
+document.getElementById('cups').innerHTML=cups.map(([k,n])=>`<div class="card"><img src="img/cup_${k}.jpg" alt="قالب كوب ${n}"><div class="row"><b>كوب ${n}</b><a class="btn" href="f/Hazaf_Spring_Cup_${k}.pdf" download>تنزيل PDF</a></div></div>`).join('');
+const boxes=[['A','قصة على الغطاء والجوانب'],['B','القصة كاملة على الغطاء'],['C','غطاء الأشرطة'],['D','غطاء الشبابيك']];
+document.getElementById('boxes').innerHTML=boxes.map(([k,n])=>`<div class="card"><img src="img/box_${k}.jpg" alt="اقتراح ${k}"><div class="row"><b>${k} · ${n}</b></div></div>`).join('');
+document.addEventListener('click',e=>{
+  const im=e.target.closest('.card img');const z=document.getElementById('zoom');
+  if(im){z.querySelector('img').src=im.src;z.classList.add('on');return}
+  if(e.target.closest('#zoom'))z.classList.remove('on');
+});
+}
+</script>
+</body>
+</html>
