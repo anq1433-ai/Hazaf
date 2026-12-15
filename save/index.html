@@ -2,31 +2,33 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>حفظ صور الصف</title>
+<title>حفظ صور هزف آرت</title>
 <style>
 body{margin:0;background:#FBEFE6;color:#7A1A22;font:17px/1.6 system-ui,-apple-system,sans-serif;text-align:center;padding:24px 16px}
 h1{font-size:24px;margin:8px 0 18px}
 .row{display:flex;gap:4px;max-width:720px;margin:0 auto 22px}
-.row img{width:33.33%;min-width:0;display:block}
+.row img{flex:1;width:0;min-width:0;display:block}
 button{font:inherit;font-size:20px;font-weight:700;background:#7A1A22;color:#fff;border:0;border-radius:14px;padding:16px 28px;width:100%;max-width:420px;min-height:56px}
 p{color:#5a3a3a;font-size:15px}
 </style></head><body>
 <h1>صور الصف العلوي · HAZAF ART</h1>
 <div class="row"><img src="../art-posts/classic/row1.jpg" alt="1"><img src="../art-posts/classic/row2.jpg" alt="2"><img src="../art-posts/classic/row3.jpg" alt="3"></div>
-<button id="b">حفظ الصور الثلاث</button>
-<p id="m">اضغط الزر ثم اختر «حفظ ٣ صور» (Save 3 Images).<br>ترتيب النشر: 3 ثم 2 ثم 1</p>
+<button data-f="row3,row2,row1">حفظ الصور الثلاث</button>
+<p>ترتيب النشر: 3 ثم 2 ثم 1</p>
+<h1>البوست المعدّل · «تُصنع»</h1>
+<div class="row"><img src="../art-posts/classic/c5b.jpg" alt="" style="width:50%;margin:auto"></div>
+<button data-f="c5b">حفظ البوست</button>
+<h1>أغلفة الهايلايت</h1>
+<div class="row"><img src="../art-posts/classic/hl1.jpg" alt=""><img src="../art-posts/classic/hl2.jpg" alt=""><img src="../art-posts/classic/hl3.jpg" alt=""><img src="../art-posts/classic/hl4.jpg" alt=""></div>
+<button data-f="hl1,hl2,hl3,hl4">حفظ الأغلفة الأربعة</button>
+<p id="m">اضغط الزر ثم اختر «حفظ الصور» (Save Images).</p>
 <script>
 {
-const b=document.getElementById('b'),m=document.getElementById('m');
-let files=null;
-const load=Promise.all([3,2,1].map(async n=>{const r=await fetch('../art-posts/classic/row'+n+'.jpg');const bl=await r.blob();return new File([bl],'hazafart-'+n+'.jpg',{type:'image/jpeg'})})).then(f=>files=f);
-b.addEventListener('click',async()=>{
-  try{
-    if(!files)await load;
-    if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});}
-    else{m.textContent='اضغط مطوّلاً على كل صورة واختر «حفظ في الصور».';}
-  }catch(e){if(e.name!=='AbortError')m.textContent='اضغط مطوّلاً على كل صورة واختر «حفظ في الصور».';}
-});
+const m=document.getElementById('m');
+async function get(n){const r=await fetch('../art-posts/classic/'+n+'.jpg');return new File([await r.blob()],'hazafart-'+n+'.jpg',{type:'image/jpeg'})}
+const cache={};
+document.querySelectorAll('button[data-f]').forEach(b=>{const names=b.dataset.f.split(',');cache[b.dataset.f]=Promise.all(names.map(get));
+b.addEventListener('click',async()=>{try{const files=await cache[b.dataset.f];if(navigator.canShare&&navigator.canShare({files}))await navigator.share({files});else m.textContent='اضغط مطوّلاً على كل صورة واختر «حفظ في الصور».'}catch(e){if(e.name!=='AbortError')m.textContent='اضغط مطوّلاً على كل صورة واختر «حفظ في الصور».'}})});
 }
 </script>
 </body></html>
