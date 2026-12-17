@@ -524,6 +524,7 @@ function route(){
   const id=(location.hash||'#home').slice(1).split('?')[0];
   const pg=$('#p-'+id)?id:'home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+pg));
+  const hd=$('#p-'+pg+' header'),rv=$('.rv'); if(hd&&rv) hd.after(rv);
   document.body.classList.toggle('nobar',noBar.includes(pg));
   $$('#rv a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pg));
   const on=$('#rv a.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
