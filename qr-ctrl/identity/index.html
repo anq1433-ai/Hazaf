@@ -162,7 +162,7 @@ footer{margin-top:56px;background:var(--d);color:var(--l);text-align:center;padd
 <li><b>أيقونة التطبيق:</b> خلفية بيضاء، والشعار بنسخة الأبيض (R غامقة)، وحوله ٤ دوائر كاملة صفراء وليلكي بالتناوب وكواكب.</li>
 <li><b>صورة العرض في انستغرام:</b> شعار المجرة البنفسجي بدوائر صفراء وليلكي.</li>
 <li><b>شاشة الافتتاح:</b> شعار المجرة يدور قرابة ثانيتين ثم يختفي بهدوء.</li>
-<li><b>حركة البطاقة:</b> كواكب صغيرة تتمايل على الأمواج حول حلقة الـR الكبيرة في بطاقة الرئيسية.</li>
+<li><b>الحركة (هادئة):</b> الحركة لحظة مقصودة، مو شي شغّال دايم. شاشة الافتتاح تتحرك كاملة. شعار الشريط العلوي يتحرك ثانيتين عند فتح الصفحة ثم يوقف، ويتحرك من جديد عند الضغط عليه. شعار البطاقة يدور ببطء شديد بدون نبض، ولمسة البطاقة تحركه ثانيتين. الشريط المتحرك بطيء. باقي الشعارات ثابتة. ومع «تقليل الحركة» في الجهاز كل شي ثابت.</li>
 <li><b>الشعار في الموقع:</b> شعار المجرة في كل مكان: البنفسجي على الغامق، ونسخة الأبيض على الأبيض.</li>
 <li><b>المقاسات الصغيرة:</b> الشعار الأساسي بدون دوائر، وشعار المجرة للأحجام الكبيرة.</li>
 <li><b>الأيقونات في الموقع:</b> بدون إطار، صغيرة وفي صف واحد.</li></ul></section>
@@ -174,6 +174,7 @@ footer{margin-top:56px;background:var(--d);color:var(--l);text-align:center;padd
 • بدون تدرج: كل الألوان سادة، واللمعة خط أبيض رفيع.
 • الخطوط: IBM Plex Sans Arabic (400 و 600) للنصوص، و Outfit 600 لاسم QR-CTRL.
 • الإطار: ثلاث أشرطة عائمة بنفس المقاس (٦٠ بكسل) وزوايا دائرية: فوق الشعار وتسجيل الدخول، تحته شريط متحرك ثابت فيه عنوان الصفحة وجملتها، وتحت شريط الصفحات. المحتوى يمر تحتها بدون أي حركة.
+• الحركة هادئة: شاشة الافتتاح فقط تتحرك كاملة، شعار الشريط العلوي يتحرك ثانيتين عند الفتح ثم يثبت، شعار البطاقة يدور ببطء، الشريط المتحرك بطيء، وباقي الشعارات ثابتة. احترام إعداد «تقليل الحركة».
 • النقشة: نص حلقة الشعار كبيرة وخفيفة من اليسار وأمواج ذهبية خفيفة تطلع منها (في الشريط العلوي، البطاقة، المطبوعات، منشورات انستغرام). ألغينا الأقواس القديمة من الزاوية.
 • البطاقة: بنفسجي سادة بالنقشة، الشعار الصغير فوق يمين، وشريط الباركود أصفر.
 • البيجر: ثلاث أشكال يختار منها التاجر، والأساسي بشكل حلقة الشعار (نص أصفر ونص ليلكي بالخطوط) والرقم في الوسط.
@@ -203,11 +204,20 @@ document.querySelectorAll('.gpl').forEach(g=>{const R=g.dataset.r.split(',').map
  const BASE=[30,24,36,22,20,16];
  COLS.forEach((c,i)=>{const gg=document.createElementNS(NS,'g'),ci=document.createElementNS(NS,'circle'),sh=document.createElementNS(NS,'path');ci.setAttribute('fill',c);sh.setAttribute('fill','none');sh.setAttribute('stroke','#fff');sh.setAttribute('stroke-linecap','round');gg.append(ci,sh);g.append(gg);
   all.push({R,ri:card?i%R.length:Math.min(RI[i],R.length-1),a:card?CA[i]:ST[i],ph:i*1.13,ci,sh,light:c!=='#FFFFFF',base:BASE[i],i,CX,CY,card});});});
-function f(t){t/=1000;const still=red.matches;all.forEach(p=>{const sp=still?0:26/(1+p.ri*0.9);
- const ang=(p.card?(p.a+(still?0:14*Math.sin(t*0.5+p.i))):(p.a+sp*t))*Math.PI/180,r=p.R[p.ri];
- const cx=p.CX+r*Math.cos(ang),cy=p.CY+r*Math.sin(ang),s=(Math.sin(t*0.9+p.ph)+1)/2,size=still?p.base:p.base*(1+0.5*s);
+// calm mode: splash full, top-bar burst on load/tap, card slow + burst on tap, others still
+all.forEach(p=>{const el=p.ci.closest('svg');p.ctx=p.ci.closest('#splash')?'sp':(el&&(el.classList.contains('blive')||el.classList.contains('hgal')))?'bar':p.card||p.ci.closest('.cglogo')?'card':'still';p.ang=0;p.e=p.ctx==='sp'?1:0;p.burst=p.ctx==='bar'?2600:0;p.svg=el;p.pt=0;});
+const now0=performance.now();
+document.querySelectorAll('svg.blive,svg.hgal,svg.cglogo,.cwrap').forEach(el=>el.addEventListener('click',()=>{const T=performance.now();all.forEach(p=>{if(p.svg===el||(el.classList.contains('cwrap')&&p.ctx==='card'))p.burst=T-now0+2600;});}));
+let tp=0;
+function f(T){const t=(T-now0)/1000,dt=Math.min(.05,t-tp);tp=t;const still=red.matches;all.forEach(p=>{
+ let tgt=p.ctx==='sp'?1:p.ctx==='card'?0.18:0;if(t*1000<p.burst)tgt=1;if(still)tgt=0;
+ p.e+=(tgt-p.e)*Math.min(1,dt*2.2);
+ const sp=26/(1+p.ri*0.9);p.ang+=sp*dt*p.e;
+ const pe=p.ctx==='card'?Math.max(0,(p.e-0.18)/0.82):p.e;p.pt+=dt*pe;
+ const ang=(p.card?(p.a+14*Math.sin(p.pt*0.5*4+p.i)*pe+p.ang*0.6):(p.a+p.ang))*Math.PI/180,r=p.R[p.ri];
+ const cx=p.CX+r*Math.cos(ang),cy=p.CY+r*Math.sin(ang),s=(Math.sin(t*0.9+p.ph)+1)/2,size=p.base*(1+0.5*s*pe);
  p.ci.setAttribute('cx',cx);p.ci.setAttribute('cy',cy);p.ci.setAttribute('r',size);
- const a0=(t*120+p.i*60)*Math.PI/180,a1=a0+1.1,rs=size*.62;
+ const a0=(-130+p.i*8+(t*120)*pe)*Math.PI/180,a1=a0+1.1,rs=size*.62;
  p.sh.setAttribute('d',`M${cx+rs*Math.cos(a0)},${cy+rs*Math.sin(a0)}A${rs},${rs} 0 0 1 ${cx+rs*Math.cos(a1)},${cy+rs*Math.sin(a1)}`);p.sh.setAttribute('stroke-width',Math.max(2.5,size*.16));p.sh.style.display=p.light?'':'none';});
  requestAnimationFrame(f);}
 requestAnimationFrame(f);
