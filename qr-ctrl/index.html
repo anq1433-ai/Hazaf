@@ -350,7 +350,17 @@ header.hd h1,header.hd p,header.hd svg.arcs{display:none!important}
 header.hd .wrap{padding:0!important}
 .rv a{height:30px!important;font-size:12.5px!important;padding:0 10px!important;border-radius:10px!important}.rv .wrap{padding:7px!important}
 .rv{background-image:none!important}
-#rod{display:none!important}#veil{box-shadow:none!important}.rv{height:60px!important;box-sizing:border-box}.rv .wrap{height:60px;display:flex;align-items:center;padding:0 13px!important;box-sizing:border-box}.rv a{height:34px!important}.roll{transform:none!important;opacity:1!important}</style>
+#rod{display:none!important}#veil{box-shadow:none!important}.rv{height:60px!important;box-sizing:border-box}.rv .wrap{height:60px;display:flex;align-items:center;padding:0 13px!important;box-sizing:border-box}.rv a{height:34px!important}.roll{transform:none!important;opacity:1!important}
+/* ثبات مثل التطبيق */
+html,body{overscroll-behavior-y:none}
+.fx{top:calc(10px + env(safe-area-inset-top))!important;height:60px;transform:translateZ(0)}
+#mq{top:calc(78px + env(safe-area-inset-top))!important;transform:translateZ(0)}
+#veil{height:calc(140px + env(safe-area-inset-top))!important;transform:translateZ(0)}
+.rv{transform:translateZ(0)}
+header.hd{padding-top:calc(158px + env(safe-area-inset-top))!important}
+.m,.roll{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+.on-enter,.on-enter *{animation:none!important}
+</style>
 </head>
 <body>
 <div id="mq"><div class="tk"></div></div><div id="veil"></div><div id="rod"><b></b></div>
@@ -823,40 +833,11 @@ function arm(root){const els=[...document.querySelectorAll(sel)];els.forEach(e=>
  const hd=document.querySelector('.page.on .hd');if(hd){hd.classList.remove('on-enter');void hd.offsetWidth;hd.classList.add('on-enter')}}
 function setMo(k){document.body.dataset.mo=k;document.querySelectorAll('#mv button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));scrollTo(0,0);setTimeout(arm,30)}
 document.querySelectorAll('#mv button').forEach(b=>b.onclick=()=>setMo(b.dataset.k));
-addEventListener('hashchange',()=>setTimeout(arm,40));
-setMo('6');
+document.body.dataset.mo='0';document.body.classList.add('armed');
 })();
 </script>
 
-<script>
-(function(){
-const B=document.body;B.dataset.mo='6';B.dataset.b='2';B.dataset.l='1';
-function mark(){document.querySelectorAll('#mv button').forEach(x=>{if(x.dataset.b)x.classList.toggle('on',x.dataset.b==B.dataset.b);if(x.dataset.l)x.classList.toggle('on',x.dataset.l==B.dataset.l)})}
-document.querySelectorAll('#mv button').forEach(x=>x.onclick=()=>{if(x.dataset.b)B.dataset.b=x.dataset.b;if(x.dataset.l)B.dataset.l=x.dataset.l;mark();q()});mark();
-const red=matchMedia('(prefers-reduced-motion: reduce)');
-const pick='.page.on main>*:not(footer), .page.on .icg .it, .page.on .steps li, .page.on .list li, .page.on .plan, .page.on details, .page.on .facts>div, .page.on .item, .page.on .ord, .page.on .pr, .page.on .post, .page.on .hd>*';
-const fx=document.getElementById('fx'),veil=document.getElementById('veil'),rod=document.getElementById('rod');
-let tick=false;
-function run(){tick=false;
- const mqe=document.getElementById('mq');const fb=mqe?mqe.getBoundingClientRect().bottom:fx.getBoundingClientRect().bottom;const rt=fb+5;rod.style.top=rt+'px';
- const rh=rod.offsetHeight;const edge=rh?rt+rh:fb+4;veil.style.height=edge+'px';
- const zone=64;
- document.querySelectorAll(pick).forEach(e=>{
-  if(e.querySelector(':scope .roll')&&e.matches('main>*')){e.style.transform='';e.style.opacity='';return}
-  e.classList.add('roll');
-  const r=e.getBoundingClientRect();
-  // roll only the part touching the rod: use element top relative to edge
-  let p=(edge+zone-r.top)/zone;p=Math.max(0,Math.min(1,p));
-  if(red.matches||p<=0||r.height>zone*3.2){e.style.transform='';e.style.opacity='';return}
-  const a=p*p*(3-2*p);
-  e.style.transformOrigin='50% 0';
-  e.style.transform=`perspective(420px) translateY(${-a*10}px) rotateX(${a*88}deg)`;
-  e.style.opacity=String(1-a*.85);
- });}
-function q(){if(!tick){tick=true;requestAnimationFrame(run)}}
-addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('hashchange',()=>setTimeout(q,60));q();setTimeout(q,300);
-})();
-</script>
+
 <script>
 (function(){
 const mq=document.getElementById('mq'),tk=mq.querySelector('.tk'),fx=document.getElementById('fx'),rod=document.getElementById('rod');
@@ -869,10 +850,9 @@ function fill(){const h=document.querySelector('.page.on header.hd');if(!h)retur
 function place(){const fb=fx.getBoundingClientRect().bottom;mq.style.top=(fb+8)+'px';
  const mb=fb+8+mq.offsetHeight;rod.style.top=(mb+5)+'px';
  document.documentElement.style.setProperty('--top',(mb+5+rod.offsetHeight+18)+'px');}
-fill();place();
-addEventListener('hashchange',()=>setTimeout(()=>{fill();place()},40));addEventListener('resize',()=>{last='';fill();place()});
-addEventListener('scroll',place,{passive:true});
-document.fonts&&document.fonts.ready.then(()=>{last='';fill();place()});
+fill();let w0=innerWidth;
+addEventListener('hashchange',()=>setTimeout(fill,40));addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;last='';fill()}});
+document.fonts&&document.fonts.ready.then(()=>{last='';fill()});
 })();
 </script>
 </body>
