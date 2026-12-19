@@ -32,7 +32,8 @@ const f=document.getElementById('f'),bs=[...document.querySelectorAll('header bu
 function pick(b){bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!f.src.endsWith(b.dataset.t))f.src=b.dataset.t;try{localStorage.setItem('qr3t',b.id)}catch(e){}}
 bs.forEach(b=>b.addEventListener('click',()=>pick(b)));
 let s=null;try{s=localStorage.getItem('qr3t')}catch(e){}
-pick(document.getElementById(s)||bs[0]);
+pick(document.getElementById(location.hash.slice(1))||document.getElementById(s)||bs[0]);
+addEventListener('hashchange',()=>{const b=document.getElementById(location.hash.slice(1));b&&pick(b)});
 }
 </script>
 </body>
