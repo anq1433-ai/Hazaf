@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta property="og:image" content="https://hazafart.com/qr-ctrl/og.png"><title>كيو آر كنترول — ثلاث ثيمات</title>
+<meta name="claude:search" content="معاينة لموقع كيو آر كنترول بثلاث ثيمات يبدّل بينها الزائر من شريط علوي صغير. الثيم الأول بأسلوب البكسل والنقاط، والثاني بألوان شعار كيو آر كنترول الأصلية، والثالث النسخة الحالية بالبنفسجي والأصفر.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#F4F1FA;font:15px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#2D1B4E}
+header{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:8px 10px;background:#fff;border-bottom:1px solid #E6E0F2;overflow-x:auto}
+header button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #DDD6EA;background:#fff;color:#2D1B4E;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+header button[aria-pressed=true]{background:#2D1B4E;border-color:#2D1B4E;color:#fff}
+header button:focus-visible{outline:3px solid #F7C548;outline-offset:2px}
+main{display:flex;justify-content:center;height:calc(100dvh - 57px)}
+iframe{border:0;width:100%;max-width:460px;height:100%;background:#fff;box-shadow:0 0 0 1px #E6E0F2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header role="group" aria-label="اختيار الثيم">
+<button type="button" data-t="t1.html" id="b1">١ · البكسل</button>
+<button type="button" data-t="t2.html" id="b2">٢ · ألوان الشعار الأصلية</button>
+<button type="button" data-t="t3.html" id="b3">٣ · النسخة الحالية</button>
+</header>
+<main><iframe id="f" title="معاينة الثيم" src="t1.html"></iframe></main>
+<script>
+{
+const f=document.getElementById('f'),bs=[...document.querySelectorAll('header button')];
+function pick(b){bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!f.src.endsWith(b.dataset.t))f.src=b.dataset.t;try{localStorage.setItem('qr3t',b.id)}catch(e){}}
+bs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+let s=null;try{s=localStorage.getItem('qr3t')}catch(e){}
+pick(document.getElementById(s)||bs[0]);
+}
+</script>
+</body>
+</html>
